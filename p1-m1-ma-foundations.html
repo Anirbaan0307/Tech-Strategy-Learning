@@ -6,15 +6,11 @@
   <title>M&A Technology Fundamentals - Tech Strategy Learning</title>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #0d1117;
-      color: #e6edf3;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-    }
+    body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
     a { color: #58a6ff; text-decoration: none; }
     a:hover { text-decoration: underline; }
 
+    /* ── GLOBAL NAV ── */
     #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
     #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
     #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
@@ -26,213 +22,139 @@
     .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
     .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
 
-    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    /* ── LAYOUT ── */
+    .container { max-width: 920px; margin: 0 auto; padding: 40px 20px; }
 
-    .hero {
-      margin-bottom: 40px;
-      padding: 40px;
-      background: linear-gradient(135deg, rgba(247,129,102,.1), rgba(247,129,102,.05));
-      border: 1px solid rgba(247,129,102,.15);
-      border-radius: 12px;
-    }
+    /* ── HERO ── */
+    .hero { padding: 40px; background: linear-gradient(135deg, rgba(247,129,102,.12), rgba(247,129,102,.03)); border: 1px solid rgba(247,129,102,.2); border-radius: 12px; margin-bottom: 48px; }
+    .badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(247,129,102,.15); color: #f78166; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: .5px; margin-bottom: 16px; }
+    .hero h1 { font-size: 36px; font-weight: 800; color: #e6edf3; margin-bottom: 8px; }
+    .hero-sub { color: #8b949e; font-size: 15px; margin-bottom: 24px; }
+    .meta-row { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: #8b949e; border-top: 1px solid rgba(255,255,255,.07); padding-top: 16px; }
+    .meta-row span { display: flex; align-items: center; gap: 5px; }
 
-    .badge {
-      display: inline-block;
-      background: rgba(247,129,102,.2);
-      color: #f78166;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
+    /* ── OBJECTIVES ── */
+    .obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 0; }
+    @media(max-width:600px){ .obj-grid { grid-template-columns: 1fr; } }
+    .obj-item { background: rgba(255,255,255,.04); border-left: 3px solid #f78166; padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #c9d1d9; }
 
-    .hero h1 {
-      font-size: 42px;
-      margin-bottom: 16px;
-      color: #e6edf3;
-    }
+    /* ── SECTION ── */
+    .section { margin-bottom: 52px; }
+    .section-label { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #f78166; text-transform: uppercase; margin-bottom: 8px; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: rgba(247,129,102,.2); }
+    .section h2 { font-size: 22px; font-weight: 700; color: #e6edf3; margin-bottom: 20px; }
 
-    .objectives {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 24px 0;
-    }
+    /* ── STAT PILLS ── */
+    .stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    .stat-pill { background: #161b22; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 14px 20px; flex: 1; min-width: 140px; }
+    .stat-num { font-size: 26px; font-weight: 800; color: #f78166; line-height: 1; }
+    .stat-label { font-size: 12px; color: #8b949e; margin-top: 4px; }
 
-    @media (max-width: 768px) {
-      .objectives { grid-template-columns: 1fr; }
-    }
+    /* ── TIMELINE FLOW ── */
+    .timeline { display: flex; gap: 0; margin: 24px 0; overflow-x: auto; padding-bottom: 8px; }
+    .tl-step { flex: 1; min-width: 120px; position: relative; cursor: pointer; }
+    .tl-step::after { content: ''; position: absolute; top: 20px; right: -1px; width: 24px; height: 2px; background: rgba(247,129,102,.3); z-index: 1; }
+    .tl-step:last-child::after { display: none; }
+    .tl-header { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-right: none; padding: 14px 16px; transition: all .2s; }
+    .tl-step:last-child .tl-header { border-right: 1px solid rgba(255,255,255,.07); }
+    .tl-step:hover .tl-header, .tl-step.active .tl-header { background: rgba(247,129,102,.1); border-color: rgba(247,129,102,.3); }
+    .tl-num { font-size: 10px; font-weight: 700; color: #f78166; letter-spacing: .5px; }
+    .tl-title { font-size: 13px; font-weight: 600; color: #e6edf3; margin-top: 4px; }
+    .tl-dur { font-size: 11px; color: #8b949e; margin-top: 2px; }
+    .tl-detail { display: none; background: rgba(247,129,102,.05); border: 1px solid rgba(247,129,102,.2); border-top: none; padding: 16px; }
+    .tl-step.active .tl-detail { display: block; }
+    .tl-detail p { font-size: 13px; color: #c9d1d9; margin-bottom: 8px; }
+    .tl-detail p:last-child { margin-bottom: 0; }
+    .tl-detail strong { color: #f78166; }
+    .tl-hint { font-size: 12px; color: #8b949e; margin-bottom: 12px; font-style: italic; }
 
-    .objective-item {
-      background: rgba(255,255,255,.03);
-      padding: 12px;
-      border-radius: 8px;
-      border-left: 3px solid #f78166;
-      font-size: 14px;
-    }
+    /* ── COMPARE GRID ── */
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+    @media(max-width:600px){ .compare { grid-template-columns: 1fr; } }
+    .compare-card { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-radius: 8px; padding: 20px; }
+    .compare-card.highlight { border-color: rgba(247,129,102,.4); background: rgba(247,129,102,.05); }
+    .compare-tag { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 10px; }
+    .compare-card h4 { font-size: 16px; color: #e6edf3; margin-bottom: 10px; }
+    .compare-card .problem { font-size: 13px; color: #8b949e; margin-bottom: 12px; }
+    .compare-row { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .compare-row:last-child { border-bottom: none; }
+    .compare-row .label { color: #8b949e; }
+    .compare-row .val { color: #e6edf3; font-weight: 600; }
 
-    .time-estimate {
-      color: #8b949e;
-      font-size: 14px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255,255,255,.07);
-    }
+    /* ── ACCORDION ── */
+    .accordion { margin: 0 0 8px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.07); }
+    .acc-header { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; background: #161b22; transition: background .2s; user-select: none; }
+    .acc-header:hover { background: #1c2128; }
+    .acc-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: rgba(247,129,102,.15); }
+    .acc-title { font-size: 15px; font-weight: 600; color: #e6edf3; flex: 1; }
+    .acc-arrow { color: #8b949e; font-size: 12px; transition: transform .2s; }
+    .accordion.open .acc-arrow { transform: rotate(90deg); }
+    .acc-body { display: none; padding: 20px; background: #0d1117; border-top: 1px solid rgba(255,255,255,.05); }
+    .accordion.open .acc-body { display: block; }
+    .acc-body p { font-size: 14px; color: #c9d1d9; margin-bottom: 10px; }
+    .acc-body p:last-child { margin-bottom: 0; }
+    .acc-body strong { color: #79c0ff; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .pill { font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #c9d1d9; padding: 4px 10px; border-radius: 20px; }
+    .pill.warn { background: rgba(255,123,114,.1); border-color: rgba(255,123,114,.3); color: #ff7b72; }
 
-    .section {
-      margin-bottom: 48px;
-    }
+    /* ── PROCESS FLOW ── */
+    .flow { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+    .flow-step { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .flow-step:last-child { border-bottom: none; }
+    .flow-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(247,129,102,.15); border: 2px solid rgba(247,129,102,.4); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #f78166; flex-shrink: 0; margin-top: 2px; }
+    .flow-content h4 { font-size: 14px; font-weight: 600; color: #e6edf3; margin-bottom: 4px; }
+    .flow-content p { font-size: 13px; color: #8b949e; }
 
-    .section-title {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: #e6edf3;
-      padding-bottom: 12px;
-      border-bottom: 2px solid rgba(247,129,102,.3);
-    }
+    /* ── CASE STUDY CARD ── */
+    .case-card { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; margin: 20px 0; }
+    .case-header { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: rgba(247,129,102,.07); border-bottom: 1px solid rgba(255,255,255,.07); }
+    .case-logo { width: 36px; height: 36px; border-radius: 8px; background: rgba(247,129,102,.2); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+    .case-meta { flex: 1; }
+    .case-company { font-size: 15px; font-weight: 700; color: #e6edf3; }
+    .case-type { font-size: 12px; color: #8b949e; }
+    .case-outcome { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+    .case-outcome.bad { background: rgba(255,123,114,.15); color: #ff7b72; }
+    .case-outcome.good { background: rgba(86,211,100,.15); color: #56d364; }
+    .case-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+    @media(max-width:600px){ .case-body { grid-template-columns: 1fr; } }
+    .case-col h5 { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #8b949e; margin-bottom: 8px; }
+    .case-col p { font-size: 13px; color: #c9d1d9; line-height: 1.5; }
+    .case-col p strong { color: #f78166; }
 
-    .concept-box {
-      background: #161b22;
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 24px;
-      margin-bottom: 24px;
-      border-radius: 8px;
-      border-left: 4px solid #f78166;
-    }
+    /* ── WARNING CARDS ── */
+    .warn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media(max-width:600px){ .warn-grid { grid-template-columns: 1fr; } }
+    .warn-card { background: rgba(255,123,114,.06); border: 1px solid rgba(255,123,114,.2); border-radius: 8px; padding: 16px; }
+    .warn-title { font-size: 13px; font-weight: 700; color: #ff7b72; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .warn-text { font-size: 13px; color: #8b949e; line-height: 1.5; }
 
-    .concept-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #e6edf3;
-      margin-bottom: 12px;
-    }
+    /* ── TIME TABLE ── */
+    .time-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .time-table th { background: #161b22; padding: 10px 14px; text-align: left; color: #8b949e; font-weight: 600; border-bottom: 1px solid rgba(255,255,255,.07); }
+    .time-table td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,.04); color: #c9d1d9; }
+    .time-table tr:last-child td { border-bottom: none; }
+    .time-table td:first-child { font-weight: 600; color: #e6edf3; }
+    .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; }
+    .tag-t { background: rgba(86,211,100,.15); color: #56d364; }
+    .tag-i { background: rgba(88,166,255,.15); color: #58a6ff; }
+    .tag-m { background: rgba(255,166,87,.15); color: #ffa657; }
+    .tag-e { background: rgba(255,123,114,.15); color: #ff7b72; }
 
-    .concept-text {
-      color: #8b949e;
-      line-height: 1.8;
-      margin-bottom: 12px;
-    }
+    /* ── QUICK REF ── */
+    .glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    @media(max-width:600px){ .glossary { grid-template-columns: 1fr; } }
+    .gloss-item { background: #161b22; border: 1px solid rgba(255,255,255,.06); border-radius: 6px; padding: 10px 14px; }
+    .gloss-term { font-size: 12px; font-weight: 700; color: #f78166; }
+    .gloss-def { font-size: 12px; color: #8b949e; margin-top: 2px; }
 
-    .concept-text:last-child {
-      margin-bottom: 0;
-    }
-
-    .diagram {
-      background: #21262d;
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 24px;
-      border-radius: 8px;
-      margin: 24px 0;
-      font-family: 'Courier New', monospace;
-      font-size: 13px;
-      line-height: 1.8;
-      color: #79c0ff;
-      overflow-x: auto;
-    }
-
-    .mistakes-list {
-      background: rgba(255,123,114,.1);
-      border: 1px solid rgba(255,123,114,.2);
-      padding: 24px;
-      border-radius: 8px;
-      margin-bottom: 24px;
-    }
-
-    .mistake-item {
-      margin-bottom: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255,255,255,.05);
-    }
-
-    .mistake-item:last-child {
-      margin-bottom: 0;
-      padding-bottom: 0;
-      border-bottom: none;
-    }
-
-    .mistake-title {
-      color: #ff7b72;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .mistake-text {
-      color: #8b949e;
-      font-size: 14px;
-    }
-
-    .quick-ref {
-      background: #161b22;
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 24px;
-      border-radius: 8px;
-      margin-bottom: 24px;
-    }
-
-    .quick-ref h4 {
-      color: #e6edf3;
-      font-size: 16px;
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
-
-    .quick-ref ul {
-      list-style: none;
-      margin-left: 0;
-    }
-
-    .quick-ref li {
-      color: #8b949e;
-      font-size: 14px;
-      margin-bottom: 8px;
-      padding-left: 20px;
-      position: relative;
-    }
-
-    .quick-ref li:before {
-      content: "•";
-      color: #f78166;
-      position: absolute;
-      left: 0;
-    }
-
-    .nav-footer {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255,255,255,.07);
-    }
-
-    .nav-link {
-      background: #161b22;
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 16px;
-      border-radius: 8px;
-      text-align: center;
-      transition: all .3s;
-    }
-
-    .nav-link:hover {
-      background: #21262d;
-      border-color: rgba(255,255,255,.12);
-    }
-
-    .nav-label {
-      color: #8b949e;
-      font-size: 12px;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .nav-title {
-      color: #e6edf3;
-      font-weight: 600;
-      font-size: 14px;
-    }
+    /* ── FOOTER NAV ── */
+    .nav-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 52px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
+    @media(max-width:600px){ .nav-footer { grid-template-columns: 1fr; } }
+    .nav-link { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 14px 16px; border-radius: 8px; text-align: center; transition: all .2s; display: block; }
+    .nav-link:hover { background: #1c2128; border-color: rgba(255,255,255,.12); text-decoration: none; }
+    .nav-label { color: #8b949e; font-size: 11px; display: block; margin-bottom: 5px; letter-spacing: .5px; text-transform: uppercase; }
+    .nav-title { color: #e6edf3; font-weight: 600; font-size: 13px; }
   </style>
 </head>
 <body>
@@ -258,335 +180,394 @@
 </nav>
 
 <div class="container">
+
   <!-- HERO -->
   <div class="hero">
-    <span class="badge">PHASE 1 • WEEK 1 • 45 MIN</span>
-    <h1>🤝 M&A Technology Fundamentals</h1>
-    <div class="objectives">
-      <div class="objective-item">Understand the technology lifecycle in an M&A deal from pre-LOI to synergy realization</div>
-      <div class="objective-item">Explain the difference between merger integration and carve-out/divestiture</div>
-      <div class="objective-item">Describe the purpose, structure, and risks of Transition Service Agreements</div>
-      <div class="objective-item">Identify the top technology risk categories surfaced in due diligence</div>
+    <div class="badge">🤝 PHASE 1 · MODULE 1 · 45 MIN</div>
+    <h1>M&A Technology Fundamentals</h1>
+    <p class="hero-sub">How deals are won, lost, and valued — from a technology lens.</p>
+    <div class="obj-grid">
+      <div class="obj-item">Map the tech lifecycle from pre-LOI through synergy realization</div>
+      <div class="obj-item">Distinguish merger integration from carve-out — opposite problems</div>
+      <div class="obj-item">Design a Transition Service Agreement that actually works</div>
+      <div class="obj-item">Spot the DD red flags that move deal pricing</div>
     </div>
-    <div class="time-estimate">💡 Estimated time: 45 minutes | Self-paced</div>
-  </div>
-
-  <!-- WHY IT MATTERS -->
-  <div class="section">
-    <div class="section-title">🎯 Why This Matters</div>
-    <p style="color: #8b949e; line-height: 1.8; margin-bottom: 16px;">
-      Technology due diligence failures have caused significant value destruction in real deals. The 2017 Verizon-Yahoo acquisition saw $350 million knocked off the purchase price after a major cyber breach was discovered post-announcement. Technology consultants add enormous value in M&A transactions, but only if they understand the deal lifecycle, the risks that emerge at each stage, and how to structure robust technology solutions that actually work on Day 1.
-    </p>
-    <p style="color: #8b949e; line-height: 1.8;">
-      M&A is where your expertise becomes visible to sponsors, board members, and deal teams. Gaps in your knowledge are immediately exposed. This module builds the foundation you'll need to speak credibly about deal architecture, transition planning, and post-close execution.
-    </p>
-  </div>
-
-  <!-- CORE CONCEPTS -->
-  <div class="section">
-    <div class="section-title">🧠 Core Concepts</div>
-
-    <div class="concept-box">
-      <div class="concept-title">1. The M&A Deal Lifecycle (Tech View)</div>
-      <div class="concept-text">
-        The technology lifecycle in M&A spans five distinct phases, each with different objectives, risks, and deliverables:
-      </div>
-      <div class="concept-text">
-        <strong>Pre-LOI (Letter of Intent):</strong> Duration 2-8 weeks. The buyer screens potential targets and conducts high-level technology assessment. Key deliverables: initial tech due diligence report, red flag identification, technology assumptions built into deal pricing. At this stage, technology consultants identify critical risks that could affect valuation.
-      </div>
-      <div class="concept-text">
-        <strong>Signing to Close:</strong> Duration 2-6 months. This is the detailed planning phase. The deal team designs the Day 1 scope, maps out Transition Service Agreements, identifies regulatory clearance requirements, and plans the operational cutover. The quality of planning here directly determines Day 1 execution.
-      </div>
-      <div class="concept-text">
-        <strong>Day 1 Cutover:</strong> The moment when the deal closes and systems go live. Critical systems must work. TSAs become operational. Reporting must function. This is the highest-risk moment in the entire transaction.
-      </div>
-      <div class="concept-text">
-        <strong>Stabilize (Months 1-12):</strong> Getting the combined entity to a steady state. TSA exit execution, stranded cost elimination, quick-win synergies realization, and the first wave of integration activities.
-      </div>
-      <div class="concept-text">
-        <strong>Transform (Year 1-3):</strong> Full integration or separation completion. Operating model alignment, full synergy realization, and the planned technology transformation roadmap.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">2. Integration vs. Carve-Out: The Fundamental Distinction</div>
-      <div class="concept-text">
-        These two M&A scenarios are almost opposite in their technology challenges:
-      </div>
-      <div class="concept-text">
-        <strong>Integration (Merger):</strong> Two technology organizations merge. The problem: too many overlapping systems. A typical mid-market company has 150-250 applications. When two companies merge, you often have 300-400 applications with massive duplication. The goal: consolidate, rationalize, decommission redundant systems. The challenge: dependencies run deep. Removing one application breaks three others.
-      </div>
-      <div class="concept-text">
-        <strong>Carve-Out (Separation):</strong> A unit is being separated from its parent company. The problem: too few independent systems. The unit relied on shared infrastructure, shared applications, and shared IT teams from the parent. You have to replicate all of these independently. The unit needs its own ERP, its own email, its own financial systems. The challenge: this is complex, expensive, and often underestimated by 3-5x.
-      </div>
-      <div class="concept-text">
-        <strong>Key Market Insight:</strong> 70-80% of deal volume in 2024-26 is separations and divestitures driven by private equity. Integration deals are less common. This means carve-out expertise is highly valued.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">3. Technology Due Diligence: The Five Lenses</div>
-      <div class="concept-text">
-        Tech DD assesses risk across five critical dimensions:
-      </div>
-      <div class="concept-text">
-        <strong>Application Portfolio Lens:</strong> How many applications? What's their age distribution? How much technical debt? Which systems are end-of-life and require immediate investment? A portfolio with 60% applications over 10 years old is a red flag. Typical finding: 20-30% of applications generate 80% of business value, while the tail consumes disproportionate resources.
-      </div>
-      <div class="concept-text">
-        <strong>Architecture Lens:</strong> Can the architecture scale with growth? Is it cloud-ready? What's the security posture? Are there monolithic systems that will be expensive to modernize? Red flag: a company with zero cloud footprint when industry peers are 60-80% cloud.
-      </div>
-      <div class="concept-text">
-        <strong>IT Team & Organization Lens:</strong> How strong is the IT leadership? What's the bench depth? Are there key-person dependencies? A CIO who's been there 15 years and is critical to all strategy is a risk if they're leaving at close. A team with zero cloud engineers when the buyer wants to cloud-migrate is a capability gap.
-      </div>
-      <div class="concept-text">
-        <strong>Contracts & IP Lens:</strong> What are the license terms? Are there change-of-control clauses that terminate agreements at close? What data agreements exist? What IP is owned? A company with a key software vendor that terminates at change of control is a deal shocker. These discoveries move pricing.
-      </div>
-      <div class="concept-text">
-        <strong>Cyber & Compliance Lens:</strong> What's the security maturity? Has there been a breach in the past 5 years? What's the regulatory exposure (HIPAA, PCI, GDPR)? An undisclosed breach discovered post-close is catastrophic to deal economics.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">4. Transition Service Agreements: Design and Risk</div>
-      <div class="concept-text">
-        A TSA is a contract where the seller provides IT services to the buyer post-close. Without a TSA, the buyer would have to operate independently immediately on Day 1, which is rarely feasible. TSAs create a bridge.
-      </div>
-      <div class="concept-text">
-        <strong>Why TSAs Exist:</strong> The buyer isn't Day 1 ready. They need time to build independent systems, migrate workloads, hire IT staff, or establish new vendor relationships. A well-designed TSA gives them 12-24 months to execute this transition while the seller provides continuity.
-      </div>
-      <div class="concept-text">
-        <strong>TSA Design Principles:</strong> (1) MECE — every service the NewCo needs is covered in the schedule. No gaps. (2) Time-bound — typically 12-24 months max with step-up pricing to incentivize the buyer to exit. (3) SLA-driven — performance obligations are measurable, not vague. (4) Exit-ready — every TSA service has a planned exit path. You're not creating perpetual dependency.
-      </div>
-      <div class="concept-text">
-        <strong>TSA Pricing Models:</strong> Cost+ is common (cost plus 10-15% markup for complexity and overhead). Some sellers price at market rates to accelerate buyer exit. Fixed-price TSAs shift cost risk to the buyer but limit seller liability. Time-and-materials can create disputes. The goal: align incentives. If the seller doesn't want the TSA to end, they'll over-charge and create friction.
-      </div>
-      <div class="concept-text">
-        <strong>Common TSA Mistakes:</strong> Scope that's too broad (no exit incentive, no termination drivers). Services that can't be replicated elsewhere (seller becomes indispensable). Vague SLA definitions that create disputes. TSAs that extend indefinitely with no planned exit. These mistakes turn TSAs into profit centers for the seller and liabilities for the buyer.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">5. Day 1 Readiness Planning</div>
-      <div class="concept-text">
-        Day 1 ≠ full separation. It means minimum viable independent operation. Your goal on Day 1: the business can operate, serve customers, make payroll, and file regulatory reports. Nothing else is essential.
-      </div>
-      <div class="concept-text">
-        <strong>Day 1 Requirements Checklist:</strong> Critical business systems functional (ERP, payroll, GL, revenue recognition). Employee identity and access working. Email and communications systems up. Customer-facing systems operational. Regulatory reporting capability. Legal entity structure documented. Compliance systems in place for any regulated businesses.
-      </div>
-      <div class="concept-text">
-        <strong>Day 1 Workstreams:</strong> Network separation (physical and logical separation from parent), Email and identity separation (move to independent directories), Finance systems (GL, payroll, AR/AP must work), HR/payroll (can you run payroll independently?), Customer-facing systems (can you invoice and service customers?), Reporting (can you generate regulatory filings?).
-      </div>
-      <div class="concept-text">
-        <strong>The Dress Rehearsal Concept:</strong> Run mock Day 1 cutovers 2-4 weeks before the real go-live. Identify bottlenecks, dependencies, and issues before stakes are highest. Every major program should have at least one full-scale rehearsal.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">6. Synergy Assessment & Realization</div>
-      <div class="concept-text">
-        Cost synergies from technology consolidation are often 15-40% of the target's IT budget. Identifying, quantifying, and realizing them is critical to deal IRR.
-      </div>
-      <div class="concept-text">
-        <strong>Common Technology Cost Synergies:</strong> IT headcount rationalization (eliminate duplication in operations, infrastructure, applications teams — typically 15-25% reduction), Vendor contract consolidation (consolidate spend with fewer vendors using combined purchasing power — 10-20% typical savings), Infrastructure decommissioning (eliminate redundant data centers, cloud environments, facilities — 10-30% of infrastructure spend), Real estate (IT facilities consolidation).
-      </div>
-      <div class="concept-text">
-        <strong>Revenue Synergies (Often Overlooked):</strong> Cross-sell enabled by integrated CRM and unified customer data. Shared digital platforms enabling new products or market expansion. Combined data assets creating new analytics capabilities. These are harder to quantify but often exceed cost synergies.
-      </div>
-      <div class="concept-text">
-        <strong>Synergy Realization Timeline:</strong> Typical curve: 30-40% of run-rate synergies in Year 1, 60-80% in Year 2, 90%+ by Year 3. Early wins are critical for private equity sponsors tracking IRR on their investment. Delays in synergy realization can destroy deal returns.
-      </div>
+    <div class="meta-row">
+      <span>📅 Week 1–2</span>
+      <span>⏱ 45 minutes</span>
+      <span>🎯 Foundations</span>
+      <span>🔗 Connects to: IT Cost, Op Model</span>
     </div>
   </div>
 
-  <!-- KEY FRAMEWORKS DIAGRAMS -->
+  <!-- WHY IT MATTERS: STATS -->
   <div class="section">
-    <div class="section-title">📊 Key Frameworks</div>
-
-    <div class="diagram">
-PRE-LOI (2-8 weeks)
-├─ Target screening
-├─ High-level tech assessment
-├─ Red flag identification
-└─ Outputs: Tech DD report, Risk flags, Valuation adjustments
-
-SIGNING TO CLOSE (2-6 months)
-├─ Day 1 scope definition
-├─ TSA design & negotiation
-├─ Separation planning (carve-out)
-├─ Regulatory clearance
-└─ Outputs: Integration runbook, TSA schedule, Cutover plan
-
-DAY 1 CUTOVER (go-live moment)
-├─ Critical systems online
-├─ TSAs live
-├─ Reporting functional
-└─ Outputs: Cutover report, Issues log, Governance established
-
-STABILIZE (Months 1-12)
-├─ TSA execution and exit
-├─ Stranded cost elimination
-├─ Quick-win synergies
-└─ Outputs: Synergy tracker, Benefits realized, Program health
-
-TRANSFORM (Year 1-3)
-├─ Full integration/separation complete
-├─ Operating model alignment
-├─ Planned transformation roadmap
-└─ Outputs: Synergy realization, Annual reviews, Strategy alignment
+    <div class="section-label">Why this matters</div>
+    <h2>Technology is where M&A deals win or fail</h2>
+    <div class="stat-row">
+      <div class="stat-pill">
+        <div class="stat-num">70%</div>
+        <div class="stat-label">of M&A deals fail to deliver stated synergies</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">$350M</div>
+        <div class="stat-label">knocked off Verizon–Yahoo price after undisclosed breach</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">3–5×</div>
+        <div class="stat-label">how much clients underestimate carve-out complexity</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">80%</div>
+        <div class="stat-label">of 2024–26 deal volume is separations &amp; divestitures</div>
+      </div>
     </div>
+    <p style="color:#8b949e;font-size:14px;">Technology due diligence failures destroy value. Your job is to find the risk before the client signs — and build the plan that makes Day 1 work.</p>
+  </div>
 
-    <div style="background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin: 24px 0;">
-      <h4 style="color: #e6edf3; margin-bottom: 16px; font-weight: 700;">Application Portfolio Management (TIME Model)</h4>
-      <p style="color: #8b949e; font-size: 14px; margin-bottom: 16px;">During technology due diligence, applications are assessed using the TIME framework:</p>
-      <table style="width: 100%; color: #8b949e; font-size: 14px; border-collapse: collapse;">
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
-          <td style="padding: 12px 0; font-weight: 700; color: #e6edf3; width: 20%;">Tolerate</td>
-          <td style="padding: 12px 0;">Keep as-is. Genuinely good fit. Strategic value. Cost of change exceeds benefit.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
-          <td style="padding: 12px 0; font-weight: 700; color: #e6edf3;">Invest</td>
-          <td style="padding: 12px 0;">Modernize or enhance. Core business application with strategic value. Worth investing in.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
-          <td style="padding: 12px 0; font-weight: 700; color: #e6edf3;">Migrate</td>
-          <td style="padding: 12px 0;">Move to platform/cloud or consolidate. Lower priority but still valuable. Replaceable.</td>
-        </tr>
-        <tr>
-          <td style="padding: 12px 0; font-weight: 700; color: #e6edf3;">Eliminate</td>
-          <td style="padding: 12px 0;">Retire. Decommission. Functionality is redundant or no longer needed.</td>
-        </tr>
-      </table>
+  <!-- TIMELINE: DEAL LIFECYCLE -->
+  <div class="section">
+    <div class="section-label">Core concept 1</div>
+    <h2>The M&A Deal Lifecycle — 5 Phases</h2>
+    <p class="tl-hint">👆 Click each phase to see what technology consultants actually do</p>
+    <div class="timeline">
+
+      <div class="tl-step active" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 1</div>
+          <div class="tl-title">Pre-LOI</div>
+          <div class="tl-dur">2–8 weeks</div>
+        </div>
+        <div class="tl-detail">
+          <p>Screen targets and assess technology at high-level. This is where risk is priced in.</p>
+          <p><strong>You deliver:</strong> Tech DD report, red flag list, valuation adjustments.</p>
+          <p><strong>Key question:</strong> Does this tech risk change the deal price?</p>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 2</div>
+          <div class="tl-title">Sign → Close</div>
+          <div class="tl-dur">2–6 months</div>
+        </div>
+        <div class="tl-detail">
+          <p>Design Day 1 scope, negotiate TSAs, map regulatory clearance requirements.</p>
+          <p><strong>You deliver:</strong> Integration runbook, TSA schedule, cutover plan.</p>
+          <p><strong>Key question:</strong> Can we operate independently on Day 1?</p>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 3</div>
+          <div class="tl-title">Day 1 Cutover</div>
+          <div class="tl-dur">Go-live moment</div>
+        </div>
+        <div class="tl-detail">
+          <p>Critical systems must work. TSAs go live. Payroll runs. Customers can be served.</p>
+          <p><strong>You deliver:</strong> Cutover report, issues log, governance structure.</p>
+          <p><strong>Key question:</strong> Can we make payroll and invoice customers?</p>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 4</div>
+          <div class="tl-title">Stabilize</div>
+          <div class="tl-dur">Months 1–12</div>
+        </div>
+        <div class="tl-detail">
+          <p>Exit TSAs, eliminate stranded costs, capture quick-win synergies.</p>
+          <p><strong>You deliver:</strong> Synergy tracker, TSA exit plan, updated program health.</p>
+          <p><strong>Key question:</strong> Are we on track to hit Year 1 synergy targets?</p>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 5</div>
+          <div class="tl-title">Transform</div>
+          <div class="tl-dur">Year 1–3</div>
+        </div>
+        <div class="tl-detail">
+          <p>Full integration or separation complete. Operating model aligned. Full synergy realization.</p>
+          <p><strong>You deliver:</strong> Synergy realization report, transformation roadmap completion.</p>
+          <p><strong>Key question:</strong> Did we deliver the deal thesis?</p>
+        </div>
+      </div>
+
     </div>
   </div>
 
-  <!-- REAL-WORLD APPLICATION -->
+  <!-- COMPARE: INTEGRATION VS CARVE-OUT -->
   <div class="section">
-    <div class="section-title">🌍 Real-World Application</div>
-    <div class="concept-box">
-      <div class="concept-title">Example: Tech-Enabled Carve-Out Scenario</div>
-      <div class="concept-text">
-        A private equity firm acquires a $2B software company with 12 geographically distributed business units. The sponsor plans to separate 3 units as independent entities within 18 months. Each unit currently relies on the parent's shared infrastructure: centralized ERP, shared data center, shared security operations center (SOC), shared finance systems, shared HR systems.
+    <div class="section-label">Core concept 2</div>
+    <h2>Integration vs. Carve-Out — Opposite Problems</h2>
+    <div class="compare">
+      <div class="compare-card">
+        <div class="compare-tag" style="color:#79c0ff;">🔀 MERGER / INTEGRATION</div>
+        <h4>Two companies become one</h4>
+        <p class="problem">Problem: <strong style="color:#e6edf3">too many overlapping systems</strong>. Two mid-market companies merge → 300–400 apps, massive duplication. Goal is to consolidate.</p>
+        <div class="compare-row"><span class="label">Primary challenge</span><span class="val">Dependencies run deep</span></div>
+        <div class="compare-row"><span class="label">Typical app portfolio</span><span class="val">150–250 per company</span></div>
+        <div class="compare-row"><span class="label">Timeline</span><span class="val">12–24 months</span></div>
+        <div class="compare-row"><span class="label">Year 1 cost synergy</span><span class="val">15–25% of IT spend</span></div>
+        <div class="compare-row"><span class="label">Hardest part</span><span class="val">Rationalizing ERP</span></div>
       </div>
-      <div class="concept-text">
-        <strong>Pre-LOI:</strong> Tech DD reveals critical risk: the parent uses a legacy ERP tightly integrated with the parent's legacy financial systems. The 3 units can't simply be separated — they're stitched together at the data layer. This discovery changes the deal structure and pricing. Instead of separating in 18 months, it now requires 24+ months. The deal price adjusts down by $50-100M due to integration complexity.
+      <div class="compare-card highlight">
+        <div class="compare-tag" style="color:#f78166;">✂️ CARVE-OUT / SEPARATION</div>
+        <h4>One company becomes two</h4>
+        <p class="problem">Problem: <strong style="color:#e6edf3">too few independent systems</strong>. The unit relied on parent's shared infrastructure. You have to build everything from scratch.</p>
+        <div class="compare-row"><span class="label">Primary challenge</span><span class="val">Hidden entanglement</span></div>
+        <div class="compare-row"><span class="label">Typical starting point</span><span class="val">0 independent systems</span></div>
+        <div class="compare-row"><span class="label">Timeline</span><span class="val">18–36 months</span></div>
+        <div class="compare-row"><span class="label">Underestimation factor</span><span class="val">3–5× typical</span></div>
+        <div class="compare-row"><span class="label">Hardest part</span><span class="val">Defining TSA scope</span></div>
       </div>
-      <div class="concept-text">
-        <strong>Signing to Close:</strong> The team designs a comprehensive TSA covering 24 months. The parent will continue to provide ERP services to the separating units via TSA. During this window, each unit builds independent ERPs, migrates data, hires IT staff, and establishes vendor relationships. The TSA charges cost-plus 12% for ERP services with step-up pricing: Year 1 = cost + 12%, Year 2 = cost + 20%, creating incentive for buyer to exit.
+    </div>
+    <div style="background:rgba(247,129,102,.07);border:1px solid rgba(247,129,102,.2);border-radius:8px;padding:14px 18px;font-size:13px;color:#c9d1d9;">
+      💡 <strong style="color:#f78166">2024–26 market reality:</strong> ~80% of deal volume is separations and divestitures driven by private equity. Carve-out expertise is significantly more valuable right now than merger integration.
+    </div>
+  </div>
+
+  <!-- ACCORDION: TECH DD FIVE LENSES -->
+  <div class="section">
+    <div class="section-label">Core concept 3</div>
+    <h2>Technology Due Diligence — 5 Lenses</h2>
+    <p style="color:#8b949e;font-size:14px;margin-bottom:16px;">Good DD changes deal pricing. Mediocre DD just confirms what everyone already knew. Each lens below can surface a deal-moving finding.</p>
+
+    <div class="accordion open" onclick="toggleAcc(this)">
+      <div class="acc-header">
+        <div class="acc-icon">📦</div>
+        <div class="acc-title">Application Portfolio — How much debt is buried here?</div>
+        <div class="acc-arrow">▶</div>
       </div>
-      <div class="concept-text">
-        <strong>Day 1:</strong> Each unit goes live as a legally independent entity. They retain TSA dependency on parent's ERP but are operationally independent for everything else. Email, identity, HR systems are separate. Each can serve customers and file regulatory reports independently.
+      <div class="acc-body">
+        <p>Count the apps, check their age. <strong>60%+ of apps over 10 years old</strong> is a red flag. The typical finding: 20% of apps generate 80% of business value while the tail consumes disproportionate cost.</p>
+        <p>Use the <strong>TIME model</strong> to classify: Tolerate (keep as-is) · Invest (modernise) · Migrate (move to platform) · Eliminate (retire).</p>
+        <div class="pill-row">
+          <span class="pill tag-t">Tolerate</span><span class="pill tag-i">Invest</span><span class="pill tag-m">Migrate</span><span class="pill tag-e">Eliminate</span>
+          <span class="pill warn">Red flag: &gt;60% apps &gt;10yrs old</span>
+        </div>
       </div>
-      <div class="concept-text">
-        <strong>Realization:</strong> Year 1: Quick wins — consolidate vendors, eliminate 25% of application licenses, right-size infrastructure. Year 2: Execute ERP migration and TSA exit. Year 3: Full transformation and operating model alignment.
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="acc-header">
+        <div class="acc-icon">🏗️</div>
+        <div class="acc-title">Architecture — Can it scale? Is it cloud-ready?</div>
+        <div class="acc-arrow">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>Look for monolithic systems, zero-cloud posture, and poor security architecture. If industry peers are 60–80% cloud and the target is 0% cloud, that's a modernisation bill the buyer just inherited.</p>
+        <p>Check for: micro-service vs monolith, cloud footprint (IaaS/PaaS/SaaS mix), security posture (Zero Trust, MFA, SIEM), technical debt density.</p>
+        <div class="pill-row"><span class="pill warn">Red flag: 0% cloud, peers at 60–80%</span><span class="pill warn">Red flag: monolith ERP with no API layer</span></div>
+      </div>
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="acc-header">
+        <div class="acc-icon">👥</div>
+        <div class="acc-title">IT Organisation — Who leaves at close?</div>
+        <div class="acc-arrow">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>A CIO who's been there 15 years and holds all the institutional knowledge is a retention risk. A team with zero cloud engineers when the buyer wants to cloud-migrate is a capability gap requiring 12+ months to fix.</p>
+        <p>Assess: bench depth, key-person dependencies, skill mix (cloud, infrastructure, security, apps), attrition risk post-close.</p>
+        <div class="pill-row"><span class="pill warn">Red flag: CIO leaving at close</span><span class="pill warn">Red flag: no cloud engineering capability</span></div>
+      </div>
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="acc-header">
+        <div class="acc-icon">📄</div>
+        <div class="acc-title">Contracts &amp; IP — Any change-of-control traps?</div>
+        <div class="acc-arrow">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>This is the most deal-moving lens. A key software vendor whose contract <strong>terminates automatically at change of control</strong> is a deal-stopper discovered 30 days before close.</p>
+        <p>Review every material vendor contract for: change-of-control clauses, auto-renewal terms, data rights, IP ownership, source code escrow agreements.</p>
+        <div class="pill-row"><span class="pill warn">Red flag: change-of-control termination on core system</span><span class="pill warn">Red flag: IP not cleanly owned</span></div>
+      </div>
+    </div>
+
+    <div class="accordion" onclick="toggleAcc(this)">
+      <div class="acc-header">
+        <div class="acc-icon">🔒</div>
+        <div class="acc-title">Cyber &amp; Compliance — Any undisclosed breaches?</div>
+        <div class="acc-arrow">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>An undisclosed breach discovered post-close is catastrophic. Verizon–Yahoo: $350M price reduction after breach disclosure. Ask directly. Check logs. Commission a pen test if allowed.</p>
+        <p>Assess: breach history, regulatory exposure (HIPAA, PCI, GDPR), security maturity score, incident response capability, data residency compliance.</p>
+        <div class="pill-row"><span class="pill warn">Red flag: breach in past 3 years not disclosed</span><span class="pill warn">Red flag: no SIEM/SOC capability</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TSA DESIGN: PROCESS FLOW -->
+  <div class="section">
+    <div class="section-label">Core concept 4</div>
+    <h2>Transition Service Agreements — The Bridge to Independence</h2>
+    <p style="color:#8b949e;font-size:14px;margin-bottom:20px;">A TSA is a contract where the seller keeps the lights on for the buyer post-close. Without it, the buyer can't operate on Day 1. Design it wrong and you create a dependency that lasts forever.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>Inventory every service the NewCo needs</h4>
+          <p>Be MECE — no gaps. Every system, team, and process the unit relied on from the parent must appear in the TSA schedule. Miss one = post-close litigation.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>Set time limits with step-up pricing</h4>
+          <p>12–24 months max. Year 1: cost + 12%. Year 2: cost + 20%. This forces the buyer to exit — if there's no pricing incentive, TSAs become permanent.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>Define measurable SLAs — not vague promises</h4>
+          <p>"Reasonable efforts" is not an SLA. Define: uptime %, response time, ticket resolution SLA. Vague definitions create disputes at the worst possible time.</p>
+        </div>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h4>Plan the exit before you start</h4>
+          <p>Every TSA service needs a documented exit path. How will the buyer replicate this capability independently? Without an exit plan, you're creating permanent seller dependency.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CASE STUDY -->
+  <div class="section">
+    <div class="section-label">Real-world example</div>
+    <h2>In Practice: The Carve-Out That Changed Its Price</h2>
+
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo">🏭</div>
+        <div class="case-meta">
+          <div class="case-company">PE-Backed Software Carve-Out</div>
+          <div class="case-type">$2B unit separated from parent · 12 BU IT teams · Shared ERP</div>
+        </div>
+        <div class="case-outcome bad">Deal Price ↓ $75M</div>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h5>Situation</h5>
+          <p>PE firm acquires 3 business units from a $12B parent. All 3 share the parent's legacy ERP and run on shared infrastructure. Target plan: independent in 18 months.</p>
+        </div>
+        <div class="case-col">
+          <h5>What DD Found</h5>
+          <p>The ERP is <strong>tightly integrated at the data layer</strong> — not a clean separation. Realistic separation: 30+ months, not 18. Two major software vendors had change-of-control clauses.</p>
+        </div>
+        <div class="case-col">
+          <h5>Outcome</h5>
+          <p>Deal price reduced $75M. TSA extended to 30 months. Step-up pricing at Month 18 accelerated buyer's ERP migration. <strong>Year 3:</strong> fully independent, original synergy targets hit.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card" style="margin-top:16px;">
+      <div class="case-header">
+        <div class="case-logo">💻</div>
+        <div class="case-meta">
+          <div class="case-company">Verizon — Yahoo Acquisition</div>
+          <div class="case-type">$4.8B acquisition · Undisclosed data breach · 3 billion accounts</div>
+        </div>
+        <div class="case-outcome bad">Deal Price ↓ $350M</div>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h5>Situation</h5>
+          <p>Verizon agreed to acquire Yahoo for $4.8B in 2016. The cyber due diligence did not surface a 2013 breach affecting all 3 billion Yahoo user accounts.</p>
+        </div>
+        <div class="case-col">
+          <h5>What DD Missed</h5>
+          <p>The breach — the largest in history at the time — was not disclosed during due diligence. Verizon discovered it only after signing. <strong>Lesson: commission independent pen tests. Ask directly.</strong></p>
+        </div>
+        <div class="case-col">
+          <h5>Outcome</h5>
+          <p>Deal renegotiated. Price cut by $350M. Yahoo also agreed to share legal liabilities. Cyber DD is now standard in every significant tech M&A — this deal created the playbook.</p>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- COMMON MISTAKES -->
   <div class="section">
-    <div class="section-title">⚠ Common Mistakes</div>
-    <div class="mistakes-list">
-      <div class="mistake-item">
-        <div class="mistake-title">1. Treating Tech DD as a Checkbox Rather Than a Deal Shaper</div>
-        <div class="mistake-text">
-          The best technology due diligence changes deal pricing, structure, or conditions. Mediocre DD just confirms what everyone already knew. When you uncover a critical integration risk or a change-of-control termination clause that affects a key system, that moves the deal. Your DD should surprise the deal team in useful ways.
-        </div>
+    <div class="section-label">Avoid these</div>
+    <h2>The 4 Mistakes That Blow Up M&A Programs</h2>
+    <div class="warn-grid">
+      <div class="warn-card">
+        <div class="warn-title">⚠ Treating DD as a checkbox</div>
+        <div class="warn-text">Great DD changes deal pricing or structure. If your report just confirmed what everyone knew, you weren't digging deep enough. The value is in the surprises.</div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">2. Underestimating Carve-Out Complexity</div>
-        <div class="mistake-text">
-          First-time carve-out clients routinely underestimate complexity by 3-5x. They think "we'll just separate the systems" without realizing the entanglement. Budget inadequate resources, timelines are too aggressive, and you hit constant surprises. Plan for 18-24 months minimum for a mid-market carve-out. Smaller doesn't mean faster.
-        </div>
+      <div class="warn-card">
+        <div class="warn-title">⚠ Underestimating carve-out complexity</div>
+        <div class="warn-text">Clients say "18 months." Reality is usually 30+. Budget and timeline overruns of 3–5× are common. Push back on optimistic assumptions early — before the contract is signed.</div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">3. TSA Scope Gaps = Post-Close Litigation</div>
-        <div class="mistake-text">
-          If you miss a service in the TSA schedule, the buyer has no legal recourse to get that service post-close. They discover 90 days in that they forgot to include the helpdesk in the TSA scope. Now they have no way to get helpdesk support from the parent, and the seller has no obligation. This causes buyer chaos and deal friction. Be ruthlessly comprehensive in TSA scheduling.
-        </div>
+      <div class="warn-card">
+        <div class="warn-title">⚠ TSA scope gaps = post-close litigation</div>
+        <div class="warn-text">Miss a service from the TSA schedule and the buyer has no legal recourse post-close. Be exhaustively comprehensive. Review every team, every system, every dependency.</div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">4. Day 1 Scope Creep = Delivering Nothing Well</div>
-        <div class="mistake-text">
-          Teams try to accomplish too much on Day 1 and under-deliver everything. Day 1 scope should be ruthlessly minimal. You're not transforming the business on Day 1. You're just keeping the lights on. Everything else is Months 2+. Teams that try to do 50 things on Day 1 end up doing 50 things poorly.
-        </div>
+      <div class="warn-card">
+        <div class="warn-title">⚠ Day 1 scope creep</div>
+        <div class="warn-text">Day 1 goal: keep the lights on. Not transform the business. Teams that try to deliver 50 things on Day 1 deliver all 50 poorly. Be ruthlessly minimal. Everything else is Month 2+.</div>
       </div>
     </div>
   </div>
 
   <!-- QUICK REFERENCE -->
   <div class="section">
-    <div class="section-title">🔖 Quick Reference Card</div>
-
-    <div class="quick-ref">
-      <h4>Key Terms</h4>
-      <ul>
-        <li>LOI (Letter of Intent) — Non-binding agreement to negotiate deal terms</li>
-        <li>SPA (Stock Purchase Agreement) — Binding contract defining deal terms</li>
-        <li>TSA (Transition Service Agreement) — Seller provides services to buyer post-close</li>
-        <li>IMO (Integration Management Office) — Team managing post-merger integration</li>
-        <li>Day 1 — Deal close date when NewCo becomes independent</li>
-        <li>Stranded Cost — Fixed costs that can't easily be eliminated after separation</li>
-        <li>Run-Rate Synergy — Annual cost savings once fully realized (normalized)</li>
-        <li>Carve-Out — Separating a unit from its parent company</li>
-        <li>NewCo — The newly independent entity after separation</li>
-      </ul>
-    </div>
-
-    <div class="quick-ref">
-      <h4>Key Questions to Ask in Tech DD</h4>
-      <ul>
-        <li>What's the application portfolio composition? How old? How much technical debt?</li>
-        <li>Are there change-of-control clauses in key software licenses?</li>
-        <li>What's the cloud maturity? What % of workloads are cloud-hosted?</li>
-        <li>Has there been any data breach or cyber incident in the past 3-5 years?</li>
-        <li>How much of IT infrastructure is shared with the parent company?</li>
-        <li>What are the key IT dependencies and points of failure?</li>
-        <li>Does the target have a modern security posture? (Zero Trust, MFA, SIEM)</li>
-        <li>What's IT headcount? What's the skill distribution (cloud, infrastructure, apps)?</li>
-      </ul>
-    </div>
-
-    <div class="quick-ref">
-      <h4>Key Deliverables from This Module</h4>
-      <ul>
-        <li>Tech DD Report — Risk assessment, red flags, valuation implications</li>
-        <li>Risk Register — Documented risks with mitigation strategies</li>
-        <li>TSA Schedule — Line-by-line services, pricing, SLAs, exit timeline</li>
-        <li>Day 1 Readiness Plan — Scope, workstreams, critical path, risks</li>
-        <li>Synergy Quantification Model — Financial impact of cost and revenue synergies</li>
-        <li>Cutover Runbook — Step-by-step Day 1 execution procedures</li>
-      </ul>
+    <div class="section-label">Quick reference</div>
+    <h2>Key Terms</h2>
+    <div class="glossary">
+      <div class="gloss-item"><div class="gloss-term">LOI — Letter of Intent</div><div class="gloss-def">Non-binding agreement to negotiate deal terms. Tech DD typically starts here.</div></div>
+      <div class="gloss-item"><div class="gloss-term">SPA — Stock Purchase Agreement</div><div class="gloss-def">Binding contract defining deal terms, reps &amp; warranties, and closing conditions.</div></div>
+      <div class="gloss-item"><div class="gloss-term">TSA — Transition Service Agreement</div><div class="gloss-def">Seller provides IT services to buyer post-close. Designed to expire, not continue.</div></div>
+      <div class="gloss-item"><div class="gloss-term">IMO — Integration Management Office</div><div class="gloss-def">The team that runs post-merger integration. You'll often be staffed into this function.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Day 1</div><div class="gloss-def">Deal close date. NewCo becomes a legal entity. Systems must work. Payroll must run.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Stranded Cost</div><div class="gloss-def">Fixed costs that remain in the parent after the unit is carved out. Pure value destruction.</div></div>
+      <div class="gloss-item"><div class="gloss-term">Run-Rate Synergy</div><div class="gloss-def">Annual savings once fully realized. Typically modelled at 30% Year 1, 80% Year 2, 100% Year 3.</div></div>
+      <div class="gloss-item"><div class="gloss-term">NewCo</div><div class="gloss-def">The newly independent entity after a carve-out. Starts with zero IT infrastructure of its own.</div></div>
     </div>
   </div>
 
-  <!-- NEXT STEPS -->
-  <div class="section">
-    <div class="section-title">🚀 Next Steps</div>
-    <p style="color: #8b949e; margin-bottom: 24px;">
-      You've now learned the M&A deal lifecycle, the distinction between integration and carve-out, and the critical role of technology due diligence. In Phase 2, you'll go deeper into carve-out playbooks, real deal scenarios, and how to actually run separation programs. But first, build your foundations across all 8 domains.
-    </p>
-    <p style="color: #8b949e;">
-      <strong>Recommended next modules:</strong>
-      Cost Optimization (M&A deals almost always have a cost reduction component) and Operating Model (post-merger operating model design determines whether synergies are realized).
-    </p>
-  </div>
-
-  <!-- NAVIGATION FOOTER -->
+  <!-- FOOTER NAV -->
   <div class="nav-footer">
     <a href="learning-plan.html" class="nav-link">
-      <span class="nav-label">← BACK TO</span>
+      <span class="nav-label">← Back to</span>
       <span class="nav-title">Learning Plan</span>
     </a>
     <a href="p1-m2-cost-foundations.html" class="nav-link">
-      <span class="nav-label">NEXT MODULE →</span>
+      <span class="nav-label">Next Module →</span>
       <span class="nav-title">IT Cost Optimization</span>
     </a>
     <a href="p2-m1-ma-applied.html" class="nav-link">
-      <span class="nav-label">PHASE 2 →</span>
+      <span class="nav-label">Phase 2 →</span>
       <span class="nav-title">M&A Applied</span>
     </a>
   </div>
+
 </div>
 
+<script>
+  function toggleTL(el) {
+    const all = el.parentElement.querySelectorAll('.tl-step');
+    all.forEach(s => { if (s !== el) s.classList.remove('active'); });
+    el.classList.toggle('active');
+  }
+
+  function toggleAcc(el) {
+    el.classList.toggle('open');
+  }
+</script>
 </body>
 </html>

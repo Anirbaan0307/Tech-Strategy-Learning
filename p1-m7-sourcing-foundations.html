@@ -3,55 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>IT Sourcing Fundamentals - Tech Strategy Learning</title>
+  <title>IT Sourcing & Vendor Management Fundamentals - Tech Strategy Learning</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
-    a { color: #58a6ff; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
-    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
-    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
-    #gnav .gsp{flex:1}
-    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
-    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
-    #gnav .gd::-webkit-scrollbar{display:none}
-    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
-    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-    .hero { margin-bottom: 40px; padding: 40px; background: linear-gradient(135deg, rgba(227,179,65,.1), rgba(227,179,65,.05)); border: 1px solid rgba(227,179,65,.15); border-radius: 12px; }
-    .badge { display: inline-block; background: rgba(227,179,65,.2); color: #e3b341; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
-    .hero h1 { font-size: 42px; margin-bottom: 16px; color: #e6edf3; }
-    .objectives { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
-    @media (max-width: 768px) { .objectives { grid-template-columns: 1fr; } }
-    .objective-item { background: rgba(255,255,255,.03); padding: 12px; border-radius: 8px; border-left: 3px solid #e3b341; font-size: 14px; }
-    .time-estimate { color: #8b949e; font-size: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); }
-    .section { margin-bottom: 48px; }
-    .section-title { font-size: 28px; font-weight: 700; margin-bottom: 20px; color: #e6edf3; padding-bottom: 12px; border-bottom: 2px solid rgba(227,179,65,.3); }
-    .concept-box { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; margin-bottom: 24px; border-radius: 8px; border-left: 4px solid #e3b341; }
-    .concept-title { font-size: 18px; font-weight: 700; color: #e6edf3; margin-bottom: 12px; }
-    .concept-text { color: #8b949e; line-height: 1.8; margin-bottom: 12px; }
-    .concept-text:last-child { margin-bottom: 0; }
-    .diagram { background: #21262d; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin: 24px 0; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.8; color: #e3b341; overflow-x: auto; }
-    .mistakes-list { background: rgba(227,179,65,.1); border: 1px solid rgba(227,179,65,.2); padding: 24px; border-radius: 8px; margin-bottom: 24px; }
-    .mistake-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.05); }
-    .mistake-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .mistake-title { color: #e3b341; font-weight: 700; margin-bottom: 6px; }
-    .mistake-text { color: #8b949e; font-size: 14px; }
-    .quick-ref { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin-bottom: 24px; }
-    .quick-ref h4 { color: #e6edf3; font-size: 16px; margin-bottom: 12px; font-weight: 700; }
-    .quick-ref ul { list-style: none; margin-left: 0; }
-    .quick-ref li { color: #8b949e; font-size: 14px; margin-bottom: 8px; padding-left: 20px; position: relative; }
-    .quick-ref li:before { content: "•"; color: #e3b341; position: absolute; left: 0; }
-    .nav-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
-    .nav-link { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 16px; border-radius: 8px; text-align: center; transition: all .3s; }
-    .nav-link:hover { background: #21262d; border-color: rgba(255,255,255,.12); }
-    .nav-label { color: #8b949e; font-size: 12px; display: block; margin-bottom: 8px; }
-    .nav-title { color: #e6edf3; font-weight: 600; font-size: 14px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+#gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+#gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+#gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+#gnav .gsp{flex:1}
+#gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+#gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+#gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+#gnav .gd::-webkit-scrollbar{display:none}
+.dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+.container { max-width: 920px; margin: 0 auto; padding: 40px 20px; }
+.hero { padding: 40px; border-radius: 12px; margin-bottom: 48px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: .5px; margin-bottom: 16px; }
+.hero h1 { font-size: 36px; font-weight: 800; color: #e6edf3; margin-bottom: 8px; }
+.hero-sub { color: #8b949e; font-size: 15px; margin-bottom: 24px; }
+.meta-row { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: #8b949e; border-top: 1px solid rgba(255,255,255,.07); padding-top: 16px; }
+.obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 0; }
+@media(max-width:600px){ .obj-grid { grid-template-columns: 1fr; } }
+.obj-item { background: rgba(255,255,255,.04); border-left: 3px solid var(--ac); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #c9d1d9; }
+.section { margin-bottom: 52px; }
+.section-label { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--ac); text-transform: uppercase; margin-bottom: 8px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.08); }
+.section h2 { font-size: 22px; font-weight: 700; color: #e6edf3; margin-bottom: 20px; }
+.stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.stat-pill { background: #161b22; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 14px 20px; flex: 1; min-width: 140px; }
+.stat-num { font-size: 26px; font-weight: 800; color: var(--ac); line-height: 1; }
+.stat-label { font-size: 12px; color: #8b949e; margin-top: 4px; }
+.timeline { display: flex; gap: 0; margin: 24px 0; overflow-x: auto; padding-bottom: 8px; }
+.tl-step { flex: 1; min-width: 120px; position: relative; cursor: pointer; }
+.tl-step::after { content: ''; position: absolute; top: 20px; right: -1px; width: 24px; height: 2px; background: rgba(255,255,255,.12); z-index: 1; }
+.tl-step:last-child::after { display: none; }
+.tl-header { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-right: none; padding: 14px 16px; transition: all .2s; }
+.tl-step:last-child .tl-header { border-right: 1px solid rgba(255,255,255,.07); }
+.tl-step:hover .tl-header, .tl-step.active .tl-header { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); }
+.tl-num { font-size: 10px; font-weight: 700; color: var(--ac); letter-spacing: .5px; }
+.tl-title { font-size: 13px; font-weight: 600; color: #e6edf3; margin-top: 4px; }
+.tl-dur { font-size: 11px; color: #8b949e; margin-top: 2px; }
+.tl-detail { display: none; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.1); border-top: none; padding: 16px; }
+.tl-step.active .tl-detail { display: block; }
+.tl-detail p { font-size: 13px; color: #c9d1d9; margin-bottom: 8px; }
+.tl-detail p:last-child { margin-bottom: 0; }
+.tl-detail strong { color: var(--ac); }
+.tl-hint { font-size: 12px; color: #8b949e; margin-bottom: 12px; font-style: italic; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+@media(max-width:600px){ .compare { grid-template-columns: 1fr; } }
+.compare-card { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-radius: 8px; padding: 20px; }
+.compare-card.highlight { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.04); }
+.compare-tag { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 10px; }
+.compare-card h4 { font-size: 16px; color: #e6edf3; margin-bottom: 10px; }
+.compare-card .problem { font-size: 13px; color: #8b949e; margin-bottom: 12px; }
+.compare-row { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.compare-row:last-child { border-bottom: none; }
+.compare-row .label { color: #8b949e; }
+.compare-row .val { color: #e6edf3; font-weight: 600; }
+.accordion { margin: 0 0 8px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.07); }
+.acc-header { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; background: #161b22; transition: background .2s; user-select: none; }
+.acc-header:hover { background: #1c2128; }
+.acc-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: rgba(255,255,255,.08); }
+.acc-title { font-size: 15px; font-weight: 600; color: #e6edf3; flex: 1; }
+.acc-arrow { color: #8b949e; font-size: 12px; transition: transform .2s; }
+.accordion.open .acc-arrow { transform: rotate(90deg); }
+.acc-body { display: none; padding: 20px; background: #0d1117; border-top: 1px solid rgba(255,255,255,.05); }
+.accordion.open .acc-body { display: block; }
+.acc-body p { font-size: 14px; color: #c9d1d9; margin-bottom: 10px; }
+.acc-body p:last-child { margin-bottom: 0; }
+.acc-body strong { color: #79c0ff; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill { font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #c9d1d9; padding: 4px 10px; border-radius: 20px; }
+.pill.warn { background: rgba(255,123,114,.1); border-color: rgba(255,123,114,.3); color: #ff7b72; }
+.pill.good { background: rgba(86,211,100,.1); border-color: rgba(86,211,100,.3); color: #56d364; }
+.flow { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+.flow-step { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.flow-step:last-child { border-bottom: none; }
+.flow-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--ac); flex-shrink: 0; margin-top: 2px; }
+.flow-content h4 { font-size: 14px; font-weight: 600; color: #e6edf3; margin-bottom: 4px; }
+.flow-content p { font-size: 13px; color: #8b949e; }
+.case-card { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; margin: 16px 0; }
+.case-header { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: rgba(255,255,255,.03); border-bottom: 1px solid rgba(255,255,255,.07); }
+.case-logo { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.case-meta { flex: 1; }
+.case-company { font-size: 15px; font-weight: 700; color: #e6edf3; }
+.case-type { font-size: 12px; color: #8b949e; }
+.case-outcome { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+.case-outcome.bad { background: rgba(255,123,114,.15); color: #ff7b72; }
+.case-outcome.good { background: rgba(86,211,100,.15); color: #56d364; }
+.case-outcome.neutral { background: rgba(255,166,87,.15); color: #ffa657; }
+.case-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media(max-width:600px){ .case-body { grid-template-columns: 1fr; } }
+.case-col h5 { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #8b949e; margin-bottom: 8px; }
+.case-col p { font-size: 13px; color: #c9d1d9; line-height: 1.5; }
+.case-col p strong { color: var(--ac); }
+.warn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:600px){ .warn-grid { grid-template-columns: 1fr; } }
+.warn-card { background: rgba(255,123,114,.06); border: 1px solid rgba(255,123,114,.2); border-radius: 8px; padding: 16px; }
+.warn-title { font-size: 13px; font-weight: 700; color: #ff7b72; margin-bottom: 6px; }
+.warn-text { font-size: 13px; color: #8b949e; line-height: 1.5; }
+.glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media(max-width:600px){ .glossary { grid-template-columns: 1fr; } }
+.gloss-item { background: #161b22; border: 1px solid rgba(255,255,255,.06); border-radius: 6px; padding: 10px 14px; }
+.gloss-term { font-size: 12px; font-weight: 700; color: var(--ac); }
+.gloss-def { font-size: 12px; color: #8b949e; margin-top: 2px; }
+.nav-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 52px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
+@media(max-width:600px){ .nav-footer { grid-template-columns: 1fr; } }
+.nav-link { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 14px 16px; border-radius: 8px; text-align: center; transition: all .2s; display: block; }
+.nav-link:hover { background: #1c2128; border-color: rgba(255,255,255,.12); text-decoration: none; }
+.nav-label { color: #8b949e; font-size: 11px; display: block; margin-bottom: 5px; letter-spacing: .5px; text-transform: uppercase; }
+.nav-title { color: #e6edf3; font-weight: 600; font-size: 13px; }
   </style>
 </head>
-<body>
+<body style="--ac:#e3b341">
 
 <nav id="gnav">
   <div class="gt">
@@ -74,252 +141,441 @@
 </nav>
 
 <div class="container">
-  <div class="hero">
-    <span class="badge">PHASE 1 • WEEK 4 • 45 MIN</span>
-    <h1>🔗 IT Sourcing Fundamentals</h1>
-    <div class="objectives">
-      <div class="objective-item">Understand the sourcing spectrum: insource vs. outsource vs. hybrid</div>
-      <div class="objective-item">Master Global Capability Center (GCC) economics and market context</div>
-      <div class="objective-item">Compare contract models: T&M, Fixed Price, Outcome-based</div>
-      <div class="objective-item">Design sourcing strategies that align cost, quality, and strategic goals</div>
+  <div class="hero" style="background:linear-gradient(135deg,rgba(227,179,65,.12),rgba(227,179,65,.06));border:1px solid rgba(227,179,65,.2)">
+    <span class="badge" style="background:rgba(227,179,65,.2);color:#e3b341">PHASE 1 • MODULE 7 • 45 MIN</span>
+    <h1>🔗 IT Sourcing & Vendor Management Foundations</h1>
+    <p class="hero-sub">Vendors will always negotiate better than you unless you have a strategy — not just a contract.</p>
+    <div class="obj-grid">
+      <div class="obj-item">Master the sourcing spectrum: insource, hybrid, outsource</div>
+      <div class="obj-item">Understand GCC (Global Capability Center) economics and market context</div>
+      <div class="obj-item">Compare commercial models: T&M, Fixed Price, Outcome-based</div>
+      <div class="obj-item">Build sourcing strategies aligned to business goals and risk tolerance</div>
     </div>
-    <div class="time-estimate">💡 Estimated time: 45 minutes | Self-paced</div>
+    <div class="meta-row">
+      <span>📊 4 stat highlights</span>
+      <span>⏱️ 5-phase timeline</span>
+      <span>🔄 4 sourcing models</span>
+      <span>📋 2 case cards</span>
+    </div>
   </div>
 
   <div class="section">
-    <div class="section-title">🎯 Why This Matters</div>
-    <p style="color: #8b949e; line-height: 1.8; margin-bottom: 16px;">
-      Sourcing decisions affect costs, capability, speed, and risk. A company can either build IT capabilities in-house (full control, high cost), outsource to vendors (low cost, less control), or use a hybrid model. Getting this decision right saves millions. Getting it wrong creates dependency and quality issues.
+    <div class="section-label">Why It Matters</div>
+    <h2>Why Sourcing Strategy Matters</h2>
+    <div class="stat-row">
+      <div class="stat-pill">
+        <div class="stat-num">30-40%</div>
+        <div class="stat-label">average enterprise IT budget spent on external vendors</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">15-25%</div>
+        <div class="stat-label">savings with structured vendor management vs. ad-hoc</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">60%</div>
+        <div class="stat-label">of IT outsourcing contracts underdeliver on benefits</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">$8M</div>
+        <div class="stat-label">average cost to exit vendor lock-in situations</div>
+      </div>
+    </div>
+    <p style="color:#8b949e;font-size:15px;line-height:1.7">
+      Sourcing decisions affect costs, capability, speed to market, and organizational risk. A poorly executed sourcing strategy creates dependency, limits innovation, and drains budgets. A well-executed strategy unlocks access to specialized skills, drives cost efficiency, and accelerates time to market. Your ability to design sourcing models that align to business strategy and manage vendor relationships is critical.
     </p>
-    <p style="color: #8b949e; line-height: 1.8;">
-      The market has evolved dramatically. Global Capability Centers (GCCs) are increasingly hubs of innovation, not just cost arbitrage. The best outsourcing partnerships are outcome-based, not time-and-materials. Your ability to design sourcing strategies that balance cost, quality, and strategic goals is critical.
-    </p>
   </div>
 
   <div class="section">
-    <div class="section-title">🧠 Core Concepts</div>
+    <div class="section-label">Core Concept 1</div>
+    <h2>The Sourcing Lifecycle: Click to explore each phase</h2>
+    <p style="color:#8b949e;font-size:14px;margin-bottom:16px">From strategy to ongoing management: the 5-phase sourcing journey.</p>
 
-    <div class="concept-box">
-      <div class="concept-title">1. The Sourcing Spectrum</div>
-      <div class="concept-text">
-        <strong>Full Insource:</strong> Everything built and managed in-house. Full control, high cost, slow to scale. Used for: strategic capabilities, competitive advantage. Example: Google building its own data centers instead of relying on outsourcers.
-      </div>
-      <div class="concept-text">
-        <strong>Hybrid (Most Common):</strong> Core capabilities in-house, commodity functions outsourced. Insource: application development, architecture, innovation. Outsource: infrastructure operations, support, maintenance. Balanced: cost control, speed, strategic focus.
-      </div>
-      <div class="concept-text">
-        <strong>Full Outsource:</strong> Everything outsourced. Low cost, less control, dependency risk. Used for: non-strategic functions, companies without IT expertise. Example: small companies outsourcing all IT to managed service providers.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">2. Global Capability Center (GCC) Economics</div>
-      <div class="concept-text">
-        <strong>Market Context (2024):</strong> 1,700+ GCCs in India employing 1.9M people. Emerging alternatives: Poland (skilled, timezone advantage for Europe), Philippines (English-speaking, customer service), Brazil/LatAm (nearshore for Americas).
-      </div>
-      <div class="concept-text">
-        <strong>Cost Index (vs. US = 100):</strong> India: 25-35%, Poland: 45-55%, Eastern Europe: 35-50%, LatAm: 40-50%, Philippines: 20-30%.
-      </div>
-      <div class="concept-text">
-        <strong>GCC Setup Economics:</strong> Initial investment to set up 500-person center in India: $2-5M (real estate, IT infrastructure, security, hiring). Ramp timeline: 12-24 months to full productivity. Annual fully-loaded cost per person: $30-50K (including overhead, management, attrition). Attrition typical: 20-25% annually.
-      </div>
-      <div class="concept-text">
-        <strong>When to Use GCC:</strong> Best for: sustained, repeatable work (infrastructure operations, application maintenance, testing, business process outsourcing). Worse for: strategic development, architecture, client-facing roles. Long-term commitment (minimum 3-5 years) to break even on setup costs.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">3. Contract Commercial Models</div>
-      <div class="concept-text">
-        <strong>Time & Materials (T&M):</strong> Vendor bills for time spent + expenses. Flexibility (scope can evolve), but cost risk on buyer (unbounded spend). Common for: projects with uncertain scope, professional services. Risk: cost overruns, vendor incentive misalignment (more hours = more revenue).
-      </div>
-      <div class="concept-text">
-        <strong>Fixed Price:</strong> Vendor commits to fixed cost for defined scope. Cost certainty for buyer, but scope lock (changes are expensive). Risk: vendor under-invests in quality, scope disputes. Best for: well-defined projects (e.g., infrastructure migration), where scope is clear upfront.
-      </div>
-      <div class="concept-text">
-        <strong>Outcome-Based (Emerging):</strong> Vendor compensated based on outcomes (cost savings achieved, uptime maintained, revenue driven). Aligns vendor/buyer incentives, but complex to measure. Best for: strategic partnerships, long-term relationships. Example: vendor paid based on how much cost they reduce or revenue they enable.
-      </div>
-      <div class="concept-text">
-        <strong>Staffing Models:</strong> Dedicated team (vendor assigns people exclusively to buyer), shared resources (vendor shares people across clients), on-demand (buy from vendor's pool as needed). Dedicated = consistency, shared = cost efficiency, on-demand = maximum flexibility.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">4. Vendor Landscape: The "Big 5" Global Services</div>
-      <div class="concept-text">
-        <strong>TCS (Tata Consultancy Services):</strong> $28B revenue, 600K+ employees, strong in IT services, digital, infrastructure. India-based, global presence. Known for: large transformations, infrastructure management.
-      </div>
-      <div class="concept-text">
-        <strong>Infosys:</strong> $21B revenue, 300K+ employees. Similar to TCS, strong in digital, cloud, applications development.
-      </div>
-      <div class="concept-text">
-        <strong>Wipro:</strong> $11B revenue, 250K+ employees. Strong in cloud, applications, IT infrastructure.
-      </div>
-      <div class="concept-text">
-        <strong>Accenture:</strong> $65B revenue, primarily consulting and digital. Higher-cost but stronger on consulting and transformation strategy.
-      </div>
-      <div class="concept-text">
-        <strong>IBM:</strong> $60B revenue, diversified (cloud, AI, infrastructure). Global, but increasingly focusing on hybrid cloud and AI.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">5. Hyperscaler Partnerships</div>
-      <div class="concept-text">
-        AWS, Azure, GCP offer partnership programs for managed services. Enterprise Discount Programs (EDPs) offer 15-35% discount off list price for multi-year commitments. Co-sell programs where hyperscaler and partner jointly sell to customers.
-      </div>
-      <div class="concept-text">
-        <strong>Economics:</strong> Typical EDP: 1-year $1M spend commitment gets 20% discount, 3-year commitment gets 35% discount. Savings are substantial ($150-350K annually on $1M spend).
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">📊 Key Frameworks</div>
-
-    <div class="diagram">
-SOURCING DECISION FRAMEWORK
-
-Strategic Importance?
-├─ HIGH → Insource
-│         (Build in-house, control capability)
-│
-└─ LOW → Outsource or Hybrid
-          (Use vendor, focus on cost/efficiency)
-
-Scale Requirements?
-├─ Growing → GCC or Outsource
-│           (Scalable, flexible)
-│
-└─ Stable → Insource or Hybrid
-           (Build once, operate)
-
-Time to Market?
-├─ Critical → Insource or Hybrid
-│            (Full control)
-│
-└─ Flexible → Outsource
-             (Use vendor capacity)
-
-Cost Sensitivity?
-├─ High → GCC (30-35% of onshore)
-│
-└─ Medium → Nearshore (45-55%)
-           or Outsource (Fixed price)
-
-Sourcing Decision Grid:
-┌─────────────────────────────────────┐
-│ INSOURCE  │ HYBRID       │ OUTSOURCE │
-├─────────────────────────────────────┤
-│ Strategic │ Core + Ops   │ Non-Core  │
-│ Competitive│ Outsourced   │ Commodity │
-│ Innovation │              │ Repetitive│
-└─────────────────────────────────────┘
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">🌍 Real-World Application</div>
-    <div class="concept-box">
-      <div class="concept-title">Example: Tech Company Sourcing Strategy</div>
-      <div class="concept-text">
-        A $500M SaaS company wants to scale infrastructure and support costs without proportional headcount growth. Current state: $50M annual IT spend (mostly on-premises staff and vendors). Problem: scaling R&D requires growing teams, but cost is rising faster than revenue.
-      </div>
-      <div class="concept-text">
-        <strong>Sourcing Strategy:</strong> (1) Insource: Core product development (keep in-house for competitive advantage), (2) Hybrid: Infrastructure operations (build a small team in-house for strategic control, outsource routine ops to vendor), (3) Outsource: Customer support (outsource to lower-cost vendor), (4) GCC: Testing and QA (establish a 200-person GCC in India for quality assurance).
-      </div>
-      <div class="concept-text">
-        <strong>Economics:</strong> New model: $35M annual IT spend (30% reduction). Cost breakdown: Insource R&D ($15M for core team), Hybrid ops ($8M vendor + small in-house team), Outsourced support ($4M), GCC testing ($8M). Savings: $15M annually. Break-even on GCC setup: 18 months.
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">⚠ Common Mistakes</div>
-    <div class="mistakes-list">
-      <div class="mistake-item">
-        <div class="mistake-title">1. Outsourcing Strategic Capabilities</div>
-        <div class="mistake-text">
-          Outsourcing what should be core (R&D, architecture, product development) creates dependency and reduces strategic control. Outsource commodities, insource strategy.
+    <div class="timeline">
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 1</div>
+          <div class="tl-title">Strategy</div>
+          <div class="tl-dur">Make-Buy decision</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it is:</strong> Strategic decision: build in-house or buy from vendor?</p>
+          <p><strong>Key questions:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li>Is this strategic or commodity?</li>
+            <li>Do we have (or can build) the capability?</li>
+            <li>What's the cost comparison?</li>
+            <li>What's our risk tolerance?</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Typical decision framework:</strong> Strategic capabilities = insource. Commodity functions = outsource. Everything else = hybrid.</p>
         </div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">2. GCC Setup Without Long-Term Commitment</div>
-        <div class="mistake-text">
-          GCC setup is expensive ($2-5M). If you're not committed to 3-5 year term, it doesn't make financial sense. Use on-demand outsourcing for short-term needs.
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 2</div>
+          <div class="tl-title">RFP/RFQ</div>
+          <div class="tl-dur">Vendor sourcing</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it is:</strong> Formally define requirements and solicit vendor proposals.</p>
+          <p><strong>Key activities:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li><strong>Requirements:</strong> What exactly do we need from vendor?</li>
+            <li><strong>Evaluation criteria:</strong> How will we judge vendors? (Cost, quality, innovation, service level, cultural fit)</li>
+            <li><strong>Shortlisting:</strong> Create longlist from market scan, then shortlist (typically 3-5 vendors).</li>
+            <li><strong>RFP issuance:</strong> Request for Proposal sent to shortlist.</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Timeline:</strong> 8-12 weeks typical from requirements to vendor selection.</p>
         </div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">3. Fixed-Price Contracts With Vague Scope</div>
-        <div class="mistake-text">
-          Fixed-price only works if scope is crystal clear. Vague scope leads to disputes and vendor corner-cutting. Invest in requirements clarity before signing fixed-price contracts.
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 3</div>
+          <div class="tl-title">Negotiation</div>
+          <div class="tl-dur">Commercial terms</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it is:</strong> Finalize commercial terms, SLAs, contract details with selected vendor.</p>
+          <p><strong>Critical negotiation points:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li><strong>Pricing:</strong> Discount structure, volume tiers, escalation clauses.</li>
+            <li><strong>SLA (Service Level Agreement):</strong> Uptime targets, response times, penalties for breach.</li>
+            <li><strong>Exit terms:</strong> How long is contract? What does exit look like? Knowledge transfer requirements?</li>
+            <li><strong>Governance:</strong> Escalation paths, review cadence, change control process.</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Critical mistake:</strong> Signing long contracts without exit clauses. You're stuck with bad vendor for 5-7 years.</p>
         </div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">4. Vendor Lock-In Without Exit Strategy</div>
-        <div class="mistake-text">
-          Long vendor relationships create switching costs. Always negotiate exit clauses, transition assistance, knowledge transfer. Don't be stuck with bad vendor.
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 4</div>
+          <div class="tl-title">Transition</div>
+          <div class="tl-dur">Go-live & onboarding</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it is:</strong> Knowledge transfer, onboarding, service commencement with vendor.</p>
+          <p><strong>Key risks (this is the highest-risk moment):</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li>Knowledge transfer incomplete → vendor doesn't understand your business.</li>
+            <li>Team turnover → key vendor staff leave during ramp-up.</li>
+            <li>Service disruption → legacy system outage during handoff.</li>
+            <li>Scope creep → additional costs discovered after contract signed.</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Best practice:</strong> Dedicated transition manager, detailed knowledge transfer plan, overlap period where old + new team work together.</p>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">PHASE 5</div>
+          <div class="tl-title">Ongoing Management</div>
+          <div class="tl-dur">Relationship health</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it is:</strong> Manage vendor relationship, track performance, plan renewal.</p>
+          <p><strong>Key activities:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li><strong>Performance reviews:</strong> Monthly/quarterly SLA tracking. Are they meeting uptime? Response times?</li>
+            <li><strong>Relationship health:</strong> Regular business reviews with vendor leadership. Are you satisfied? Any issues?</li>
+            <li><strong>Cost benchmarking:</strong> Is vendor pricing still competitive? Can you get better rates elsewhere?</li>
+            <li><strong>Renewal planning:</strong> 6-12 months before contract end, decide: renew, renegotiate, or replace.</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Critical insight:</strong> Vendor performance often degrades after year 2-3 (they've "won" your business, stop trying). Set expectations clearly and enforce them.</p>
         </div>
       </div>
     </div>
+
+    <div class="tl-hint">💡 Click any phase to see detailed activities and common pitfalls</div>
   </div>
 
   <div class="section">
-    <div class="section-title">🔖 Quick Reference Card</div>
+    <div class="section-label">Core Concept 2</div>
+    <h2>Sourcing Models: Four Strategic Approaches</h2>
 
-    <div class="quick-ref">
-      <h4>Sourcing Decision Matrix</h4>
-      <ul>
-        <li><strong>Strategic + High Growth:</strong> Insource</li>
-        <li><strong>Strategic + Stable:</strong> Hybrid (keep core in-house, outsource ops)</li>
-        <li><strong>Non-Strategic + High Cost:</strong> Outsource or GCC</li>
-        <li><strong>Non-Strategic + Low Cost:</strong> Outsource or Managed Services</li>
-      </ul>
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-icon">1️⃣</div>
+        <div class="acc-title">Full Insource: Build Everything In-House</div>
+        <div class="acc-arrow">→</div>
+      </div>
+      <div class="acc-body">
+        <p><strong>What it is:</strong> Entire IT function, team, and capability built and operated in-house. No external vendors.</p>
+        <p><strong>Best for:</strong> Strategic capabilities (competitive advantage, proprietary technology). Example: Google building its own data centers instead of relying on AWS.</p>
+        <p><strong>Pros:</strong> Full control. Proprietary technology stays proprietary. Fast decision-making. Innovation incentives.</p>
+        <p><strong>Cons:</strong> High cost (salaries, benefits, infrastructure). Slower to scale. Recruitment/retention challenges. Fixed costs even if demand drops.</p>
+        <p><strong>Financial profile:</strong> High upfront investment ($100M+ for enterprise capability), long payback period (5-7 years), high ongoing costs but full control.</p>
+        <div class="pill-row">
+          <span class="pill good">Full control</span>
+          <span class="pill good">Proprietary</span>
+          <span class="pill warn">Very high cost</span>
+        </div>
+      </div>
     </div>
 
-    <div class="quick-ref">
-      <h4>GCC Economics Summary</h4>
-      <ul>
-        <li>Setup cost (500-person): $2-5M</li>
-        <li>Ramp timeline: 12-24 months</li>
-        <li>Fully-loaded cost per person: $30-50K/year</li>
-        <li>Attrition: 20-25% annually</li>
-        <li>Minimum commitment: 3-5 years</li>
-      </ul>
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-icon">2️⃣</div>
+        <div class="acc-title">Hybrid: Core In-House, Commodity Outsourced</div>
+        <div class="acc-arrow">→</div>
+      </div>
+      <div class="acc-body">
+        <p><strong>What it is:</strong> Core capabilities (product development, architecture, innovation) stay in-house. Commodity functions (infrastructure operations, support, maintenance) outsourced to vendors.</p>
+        <p><strong>Best for:</strong> Most large organizations. Balances control, cost, and strategic focus.</p>
+        <p><strong>Example breakdown:</strong></p>
+        <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px;line-height:1.6">
+          <li><strong>Insource:</strong> Product development, architecture, security, innovation (30-40% of IT spend)</li>
+          <li><strong>Outsource:</strong> Infrastructure operations, application maintenance, testing, support (60-70% of IT spend)</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Pros:</strong> Balanced approach. Focus on strategic work. Leverage vendor scale for commodity functions. Cost control.</p>
+        <p><strong>Cons:</strong> Managing multiple vendors (coordination complexity). Need to maintain separation (commodity functions don't drift into strategic).</p>
+        <p><strong>Financial profile:</strong> Moderate investment. Lower total cost of ownership than full insource. Flexibility in scaling commodity functions.</p>
+        <div class="pill-row">
+          <span class="pill good">Balanced approach</span>
+          <span class="pill good">Cost control</span>
+          <span class="pill">Vendor management</span>
+        </div>
+      </div>
     </div>
 
-    <div class="quick-ref">
-      <h4>Contract Model Comparison</h4>
-      <ul>
-        <li><strong>T&M:</strong> Flexibility, cost risk</li>
-        <li><strong>Fixed Price:</strong> Cost certainty, scope lock</li>
-        <li><strong>Outcome-Based:</strong> Aligned incentives, complex measurement</li>
-      </ul>
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-icon">3️⃣</div>
+        <div class="acc-title">Full Outsource: Single Vendor for Everything</div>
+        <div class="acc-arrow">→</div>
+      </div>
+      <div class="acc-body">
+        <p><strong>What it is:</strong> Entire IT function outsourced to one vendor. Company focuses entirely on business, not technology.</p>
+        <p><strong>Best for:</strong> Non-IT companies where technology is not strategic. Companies without IT expertise or capital to build capability.</p>
+        <p><strong>Pros:</strong> Lowest cost (vendor achieves scale). Vendor responsible for hiring, training, retention. Fixed costs, predictable budget.</p>
+        <p><strong>Cons:</strong> Very high dependency on single vendor (lock-in risk). Less control. Slow innovation. Quality variable (vendor may deprioritize your work).</p>
+        <p><strong>Historical example (cautionary):</strong> EDS outsourcing deals with major companies. 15-20% cost savings initially, but locked into vendor with limited ability to change.</p>
+        <p><strong>Financial profile:</strong> Lowest cost structure. Long contract terms (5-10 years). Huge exit costs if you want to change vendor.</p>
+        <div class="pill-row">
+          <span class="pill good">Low cost</span>
+          <span class="pill warn">High vendor lock-in</span>
+          <span class="pill warn">Limited control</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-icon">4️⃣</div>
+        <div class="acc-title">Staff Augmentation: Buy Headcount as Needed</div>
+        <div class="acc-arrow">→</div>
+      </div>
+      <div class="acc-body">
+        <p><strong>What it is:</strong> Hire contract resources (engineers, architects, testers) from vendor to augment internal team. Vendor doesn't build anything, just provides people.</p>
+        <p><strong>Best for:</strong> Temporary capacity needs. Project-specific skills. Rapid scaling. Companies with capability but lacking capacity.</p>
+        <p><strong>Pros:</strong> Maximum flexibility. Quickly scale up/down. Access to specialized skills. No recruitment effort. Vendor handles HR/compliance.</p>
+        <p><strong>Cons:</strong> Expensive at scale (contract rates 50-100% higher than salary + benefits). No IP ownership (people leave, knowledge goes with them). No capability building.</p>
+        <p><strong>Financial profile:</strong> High hourly/annual cost per person ($100-250K annually per contractor vs. $100-150K for employee). Good for short-term, bad for scaling.</p>
+        <p><strong>When to use:</strong> "We have a 18-month project and need 10 engineers." NOT "We need permanent engineering capability."</p>
+        <div class="pill-row">
+          <span class="pill good">Maximum flexibility</span>
+          <span class="pill warn">Very expensive</span>
+          <span class="pill warn">No capability building</span>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="section">
-    <div class="section-title">🚀 Next Steps</div>
-    <p style="color: #8b949e; margin-bottom: 24px;">
-      You now understand sourcing fundamentals. In Phase 2, you'll design comprehensive sourcing strategies, negotiate vendor agreements, and build business cases for sourcing decisions.
-    </p>
+    <div class="section-label">Core Concept 3</div>
+    <h2>Running a Competitive RFP Process: 5 Steps</h2>
+    <p style="color:#8b949e;font-size:14px;margin-bottom:20px">How to structure an RFP that gets competitive bids and selects the right vendor.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>Define Requirements & Evaluation Criteria</h4>
+          <p>What exactly do we need? (Functional requirements, technical requirements, SLAs, security/compliance requirements). How will we judge vendors? Create scoring framework: cost (30%), quality/capability (40%), innovation (15%), cultural fit (15%).</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>Create Vendor Longlist from Market Scan</h4>
+          <p>Who are the potential vendors? Research market. Talk to analysts (Gartner, Forrester). Ask peers. Goal: identify 5-10 potential vendors that could do the work.</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>Issue RFP & Evaluate Responses</h4>
+          <p>Send RFP to longlist. Set deadline (typically 4-6 weeks). Vendors respond with proposals. Score responses against criteria. Shortlist to 3-5 vendors for demos.</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h4>Conduct Demos & Reference Checks</h4>
+          <p>Demo with shortlisted vendors. See how they'd solve your problem. Call references (customers with similar needs). Ask: "Would you hire them again?" If answer is no, eliminate them.</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <h4>Negotiate & Sign Contract</h4>
+          <p>Select winner. Negotiate commercial terms (pricing, SLAs, exit clauses). Get legal review. Sign. Transition planning begins.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Real-World Examples</div>
+    <h2>Case Study: What Works & What Fails</h2>
+
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo">🏦</div>
+        <div class="case-meta">
+          <div class="case-company">Commonwealth Bank of Australia</div>
+          <div class="case-type">EDS Outsourcing Reversal</div>
+        </div>
+        <span class="case-outcome good">Success (Insource)</span>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h5>The Story</h5>
+          <p><strong>Background:</strong> 10-year outsourcing deal with EDS. Everything outsourced: infrastructure, development, support.</p>
+        </div>
+        <div class="case-col">
+          <h5>The Problem</h5>
+          <p><strong>Issues:</strong> Vendor deprioritized CBA's work. Quality degraded. Innovation slowed. Cost control was illusion.</p>
+        </div>
+        <div class="case-col">
+          <h5>The Outcome</h5>
+          <p><strong>Decision:</strong> Bring IT in-house. Cost: $1B+. <strong>Benefit:</strong> Saved $400M annually. Time-to-market improved 10x. Enabled digital innovation (now a leader in Asia-Pacific banking technology).</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo">⚖️</div>
+        <div class="case-meta">
+          <div class="case-company">Enterprise Vendor Lock-In</div>
+          <div class="case-type">Seven-Year Trap</div>
+        </div>
+        <span class="case-outcome bad">Failed (Trapped)</span>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h5>The Story</h5>
+          <p><strong>Decision:</strong> Sign 7-year fixed-price outsourcing contract. No exit clause. Vendor promises 30% cost savings.</p>
+        </div>
+        <div class="case-col">
+          <h5>What Happened</h5>
+          <p><strong>Year 1:</strong> Good. <strong>Year 2-3:</strong> Vendor staff attrition. Quality declines. Service misses SLAs. Company wants to change vendors.</p>
+        </div>
+        <div class="case-col">
+          <h5>The Trap</h5>
+          <p><strong>Reality:</strong> Locked in for 4 more years. Exit cost: $8M+ (knowledge transfer, new vendor setup, disruption). Stay with bad vendor or pay massive exit fee.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Critical Mistakes</div>
+    <h2>Avoid These Common Pitfalls</h2>
+
+    <div class="warn-grid">
+      <div class="warn-card">
+        <div class="warn-title">1. Outsourcing Strategic Capabilities</div>
+        <div class="warn-text">Outsourcing your competitive advantage (product development, architecture, R&D) creates dependency and loses strategic control. Outsource commodities only. Insource strategy.</div>
+      </div>
+
+      <div class="warn-card">
+        <div class="warn-title">2. GCC Without Long-Term Commitment</div>
+        <div class="warn-text">Setting up a Global Capability Center costs $2-5M. If you're not committed to 3-5 year minimum, the ROI doesn't work. Use on-demand outsourcing for short-term needs instead.</div>
+      </div>
+
+      <div class="warn-card">
+        <div class="warn-title">3. Fixed-Price Contracts With Vague Scope</div>
+        <div class="warn-text">Fixed-price only works with crystal-clear scope. Vague requirements lead to disputes, vendor corner-cutting, scope creep. Invest in requirements clarity before signing.</div>
+      </div>
+
+      <div class="warn-card">
+        <div class="warn-title">4. Long Contracts Without Exit Rights</div>
+        <div class="warn-text">7-year contract with no exit clause = trapped with bad vendor. Always negotiate exit terms, knowledge transfer requirements, and 90-day notice clauses.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Quick Reference</div>
+    <h2>Glossary & Key Terms</h2>
+
+    <div class="glossary">
+      <div class="gloss-item">
+        <div class="gloss-term">RFP</div>
+        <div class="gloss-def">Request for Proposal. Formal vendor solicitation document.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">SLA</div>
+        <div class="gloss-def">Service Level Agreement. Uptime targets, response times, penalties.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">OLA</div>
+        <div class="gloss-def">Operational Level Agreement. Internal agreement on service levels.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Vendor Lock-In</div>
+        <div class="gloss-def">Difficulty switching vendors due to switching costs, long contracts, proprietary systems.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">GCC</div>
+        <div class="gloss-def">Global Capability Center. Offshore development center. 1,700+ in India alone.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">T&M</div>
+        <div class="gloss-def">Time & Materials. Vendor bills for time + expenses. Flexible, cost risk on buyer.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">TCV</div>
+        <div class="gloss-def">Total Contract Value. Sum of all payments over contract life.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Category Management</div>
+        <div class="gloss-def">Strategic vendor management by capability category (cloud, testing, etc).</div>
+      </div>
+    </div>
   </div>
 
   <div class="nav-footer">
     <a href="p1-m6-data-foundations.html" class="nav-link">
-      <span class="nav-label">← PREV MODULE</span>
-      <span class="nav-title">Data & AI</span>
+      <span class="nav-label">← Previous Module</span>
+      <span class="nav-title">Data & AI Strategy</span>
     </a>
     <a href="learning-plan.html" class="nav-link">
-      <span class="nav-label">BACK TO</span>
-      <span class="nav-title">Learning Plan</span>
+      <span class="nav-label">Back to Learning Plan</span>
+      <span class="nav-title">All Modules</span>
     </a>
     <a href="p1-m8-delivery-foundations.html" class="nav-link">
-      <span class="nav-label">NEXT MODULE →</span>
+      <span class="nav-label">Next Module →</span>
       <span class="nav-title">Program Delivery</span>
     </a>
   </div>
 </div>
+
+<script>
+function toggleTL(el) {
+  const all = el.parentElement.querySelectorAll('.tl-step');
+  all.forEach(s => { if (s !== el) s.classList.remove('active'); });
+  el.classList.toggle('active');
+}
+function toggleAcc(el) { el.parentElement.classList.toggle('open'); }
+</script>
 
 </body>
 </html>

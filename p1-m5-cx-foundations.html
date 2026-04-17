@@ -5,162 +5,120 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Digital CX Strategy Fundamentals - Tech Strategy Learning</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      background: #0d1117;
-      color: #e6edf3;
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
-      line-height: 1.6;
-    }
-    a { color: #58a6ff; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
-    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
-    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
-    #gnav .gsp{flex:1}
-    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
-    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
-    #gnav .gd::-webkit-scrollbar{display:none}
-    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
-    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-
-    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-    .hero {
-      margin-bottom: 40px;
-      padding: 40px;
-      background: linear-gradient(135deg, rgba(255,166,87,.1), rgba(255,166,87,.05));
-      border: 1px solid rgba(255,166,87,.15);
-      border-radius: 12px;
-    }
-    .badge {
-      display: inline-block;
-      background: rgba(255,166,87,.2);
-      color: #ffa657;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 16px;
-    }
-    .hero h1 { font-size: 42px; margin-bottom: 16px; color: #e6edf3; }
-    .objectives {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin: 24px 0;
-    }
-    @media (max-width: 768px) { .objectives { grid-template-columns: 1fr; } }
-    .objective-item {
-      background: rgba(255,255,255,.03);
-      padding: 12px;
-      border-radius: 8px;
-      border-left: 3px solid #ffa657;
-      font-size: 14px;
-    }
-    .time-estimate {
-      color: #8b949e;
-      font-size: 14px;
-      margin-top: 16px;
-      padding-top: 16px;
-      border-top: 1px solid rgba(255,255,255,.07);
-    }
-    .section { margin-bottom: 48px; }
-    .section-title {
-      font-size: 28px;
-      font-weight: 700;
-      margin-bottom: 20px;
-      color: #e6edf3;
-      padding-bottom: 12px;
-      border-bottom: 2px solid rgba(255,166,87,.3);
-    }
-    .concept-box {
-      background: #161b22;
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 24px;
-      margin-bottom: 24px;
-      border-radius: 8px;
-      border-left: 4px solid #ffa657;
-    }
-    .concept-title {
-      font-size: 18px;
-      font-weight: 700;
-      color: #e6edf3;
-      margin-bottom: 12px;
-    }
-    .concept-text {
-      color: #8b949e;
-      line-height: 1.8;
-      margin-bottom: 12px;
-    }
-    .concept-text:last-child { margin-bottom: 0; }
-    .diagram {
-      background: #21262d;
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 24px;
-      border-radius: 8px;
-      margin: 24px 0;
-      font-family: 'Courier New', monospace;
-      font-size: 13px;
-      line-height: 1.8;
-      color: #ffa657;
-      overflow-x: auto;
-    }
-    .mistakes-list {
-      background: rgba(255,166,87,.1);
-      border: 1px solid rgba(255,166,87,.2);
-      padding: 24px;
-      border-radius: 8px;
-      margin-bottom: 24px;
-    }
-    .mistake-item {
-      margin-bottom: 16px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(255,255,255,.05);
-    }
-    .mistake-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .mistake-title { color: #ffa657; font-weight: 700; margin-bottom: 6px; }
-    .mistake-text { color: #8b949e; font-size: 14px; }
-    .quick-ref {
-      background: #161b22;
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 24px;
-      border-radius: 8px;
-      margin-bottom: 24px;
-    }
-    .quick-ref h4 { color: #e6edf3; font-size: 16px; margin-bottom: 12px; font-weight: 700; }
-    .quick-ref ul { list-style: none; margin-left: 0; }
-    .quick-ref li {
-      color: #8b949e;
-      font-size: 14px;
-      margin-bottom: 8px;
-      padding-left: 20px;
-      position: relative;
-    }
-    .quick-ref li:before { content: "•"; color: #ffa657; position: absolute; left: 0; }
-    .nav-footer {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 16px;
-      margin-top: 48px;
-      padding-top: 24px;
-      border-top: 1px solid rgba(255,255,255,.07);
-    }
-    .nav-link {
-      background: #161b22;
-      border: 1px solid rgba(255,255,255,.07);
-      padding: 16px;
-      border-radius: 8px;
-      text-align: center;
-      transition: all .3s;
-    }
-    .nav-link:hover { background: #21262d; border-color: rgba(255,255,255,.12); }
-    .nav-label { color: #8b949e; font-size: 12px; display: block; margin-bottom: 8px; }
-    .nav-title { color: #e6edf3; font-weight: 600; font-size: 14px; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+a { color: #58a6ff; text-decoration: none; }
+a:hover { text-decoration: underline; }
+#gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+#gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+#gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+#gnav .gsp{flex:1}
+#gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+#gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+#gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+#gnav .gd::-webkit-scrollbar{display:none}
+.dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+.container { max-width: 920px; margin: 0 auto; padding: 40px 20px; }
+.hero { padding: 40px; border-radius: 12px; margin-bottom: 48px; }
+.badge { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 700; letter-spacing: .5px; margin-bottom: 16px; }
+.hero h1 { font-size: 36px; font-weight: 800; color: #e6edf3; margin-bottom: 8px; }
+.hero-sub { color: #8b949e; font-size: 15px; margin-bottom: 24px; }
+.meta-row { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; color: #8b949e; border-top: 1px solid rgba(255,255,255,.07); padding-top: 16px; }
+.obj-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0 0; }
+@media(max-width:600px){ .obj-grid { grid-template-columns: 1fr; } }
+.obj-item { background: rgba(255,255,255,.04); border-left: 3px solid var(--ac); padding: 10px 14px; border-radius: 0 6px 6px 0; font-size: 13px; color: #c9d1d9; }
+.section { margin-bottom: 52px; }
+.section-label { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--ac); text-transform: uppercase; margin-bottom: 8px; }
+.section-label::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.08); }
+.section h2 { font-size: 22px; font-weight: 700; color: #e6edf3; margin-bottom: 20px; }
+.stat-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+.stat-pill { background: #161b22; border: 1px solid rgba(255,255,255,.08); border-radius: 8px; padding: 14px 20px; flex: 1; min-width: 140px; }
+.stat-num { font-size: 26px; font-weight: 800; color: var(--ac); line-height: 1; }
+.stat-label { font-size: 12px; color: #8b949e; margin-top: 4px; }
+.timeline { display: flex; gap: 0; margin: 24px 0; overflow-x: auto; padding-bottom: 8px; }
+.tl-step { flex: 1; min-width: 120px; position: relative; cursor: pointer; }
+.tl-step::after { content: ''; position: absolute; top: 20px; right: -1px; width: 24px; height: 2px; background: rgba(255,255,255,.12); z-index: 1; }
+.tl-step:last-child::after { display: none; }
+.tl-header { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-right: none; padding: 14px 16px; transition: all .2s; }
+.tl-step:last-child .tl-header { border-right: 1px solid rgba(255,255,255,.07); }
+.tl-step:hover .tl-header, .tl-step.active .tl-header { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.15); }
+.tl-num { font-size: 10px; font-weight: 700; color: var(--ac); letter-spacing: .5px; }
+.tl-title { font-size: 13px; font-weight: 600; color: #e6edf3; margin-top: 4px; }
+.tl-dur { font-size: 11px; color: #8b949e; margin-top: 2px; }
+.tl-detail { display: none; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.1); border-top: none; padding: 16px; }
+.tl-step.active .tl-detail { display: block; }
+.tl-detail p { font-size: 13px; color: #c9d1d9; margin-bottom: 8px; }
+.tl-detail p:last-child { margin-bottom: 0; }
+.tl-detail strong { color: var(--ac); }
+.tl-hint { font-size: 12px; color: #8b949e; margin-bottom: 12px; font-style: italic; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 20px 0; }
+@media(max-width:600px){ .compare { grid-template-columns: 1fr; } }
+.compare-card { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-radius: 8px; padding: 20px; }
+.compare-card.highlight { border-color: rgba(255,255,255,.2); background: rgba(255,255,255,.04); }
+.compare-tag { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; margin-bottom: 10px; }
+.compare-card h4 { font-size: 16px; color: #e6edf3; margin-bottom: 10px; }
+.compare-card .problem { font-size: 13px; color: #8b949e; margin-bottom: 12px; }
+.compare-row { display: flex; justify-content: space-between; font-size: 12px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.compare-row:last-child { border-bottom: none; }
+.compare-row .label { color: #8b949e; }
+.compare-row .val { color: #e6edf3; font-weight: 600; }
+.accordion { margin: 0 0 8px; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255,255,255,.07); }
+.acc-header { display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; background: #161b22; transition: background .2s; user-select: none; }
+.acc-header:hover { background: #1c2128; }
+.acc-icon { width: 28px; height: 28px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: rgba(255,255,255,.08); }
+.acc-title { font-size: 15px; font-weight: 600; color: #e6edf3; flex: 1; }
+.acc-arrow { color: #8b949e; font-size: 12px; transition: transform .2s; }
+.accordion.open .acc-arrow { transform: rotate(90deg); }
+.acc-body { display: none; padding: 20px; background: #0d1117; border-top: 1px solid rgba(255,255,255,.05); }
+.accordion.open .acc-body { display: block; }
+.acc-body p { font-size: 14px; color: #c9d1d9; margin-bottom: 10px; }
+.acc-body p:last-child { margin-bottom: 0; }
+.acc-body strong { color: #79c0ff; }
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.pill { font-size: 12px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: #c9d1d9; padding: 4px 10px; border-radius: 20px; }
+.pill.warn { background: rgba(255,123,114,.1); border-color: rgba(255,123,114,.3); color: #ff7b72; }
+.pill.good { background: rgba(86,211,100,.1); border-color: rgba(86,211,100,.3); color: #56d364; }
+.flow { display: flex; flex-direction: column; gap: 0; margin: 20px 0; }
+.flow-step { display: flex; align-items: flex-start; gap: 16px; padding: 16px 0; border-bottom: 1px solid rgba(255,255,255,.05); }
+.flow-step:last-child { border-bottom: none; }
+.flow-num { width: 32px; height: 32px; border-radius: 50%; background: rgba(255,255,255,.08); border: 2px solid rgba(255,255,255,.15); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--ac); flex-shrink: 0; margin-top: 2px; }
+.flow-content h4 { font-size: 14px; font-weight: 600; color: #e6edf3; margin-bottom: 4px; }
+.flow-content p { font-size: 13px; color: #8b949e; }
+.case-card { background: #161b22; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; overflow: hidden; margin: 16px 0; }
+.case-header { display: flex; align-items: center; gap: 16px; padding: 16px 20px; background: rgba(255,255,255,.03); border-bottom: 1px solid rgba(255,255,255,.07); }
+.case-logo { width: 36px; height: 36px; border-radius: 8px; background: rgba(255,255,255,.1); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.case-meta { flex: 1; }
+.case-company { font-size: 15px; font-weight: 700; color: #e6edf3; }
+.case-type { font-size: 12px; color: #8b949e; }
+.case-outcome { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 20px; white-space: nowrap; }
+.case-outcome.bad { background: rgba(255,123,114,.15); color: #ff7b72; }
+.case-outcome.good { background: rgba(86,211,100,.15); color: #56d364; }
+.case-outcome.neutral { background: rgba(255,166,87,.15); color: #ffa657; }
+.case-body { padding: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+@media(max-width:600px){ .case-body { grid-template-columns: 1fr; } }
+.case-col h5 { font-size: 11px; font-weight: 700; letter-spacing: .5px; text-transform: uppercase; color: #8b949e; margin-bottom: 8px; }
+.case-col p { font-size: 13px; color: #c9d1d9; line-height: 1.5; }
+.case-col p strong { color: var(--ac); }
+.warn-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media(max-width:600px){ .warn-grid { grid-template-columns: 1fr; } }
+.warn-card { background: rgba(255,123,114,.06); border: 1px solid rgba(255,123,114,.2); border-radius: 8px; padding: 16px; }
+.warn-title { font-size: 13px; font-weight: 700; color: #ff7b72; margin-bottom: 6px; }
+.warn-text { font-size: 13px; color: #8b949e; line-height: 1.5; }
+.glossary { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+@media(max-width:600px){ .glossary { grid-template-columns: 1fr; } }
+.gloss-item { background: #161b22; border: 1px solid rgba(255,255,255,.06); border-radius: 6px; padding: 10px 14px; }
+.gloss-term { font-size: 12px; font-weight: 700; color: var(--ac); }
+.gloss-def { font-size: 12px; color: #8b949e; margin-top: 2px; }
+.nav-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-top: 52px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
+@media(max-width:600px){ .nav-footer { grid-template-columns: 1fr; } }
+.nav-link { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 14px 16px; border-radius: 8px; text-align: center; transition: all .2s; display: block; }
+.nav-link:hover { background: #1c2128; border-color: rgba(255,255,255,.12); text-decoration: none; }
+.nav-label { color: #8b949e; font-size: 11px; display: block; margin-bottom: 5px; letter-spacing: .5px; text-transform: uppercase; }
+.nav-title { color: #e6edf3; font-weight: 600; font-size: 13px; }
   </style>
 </head>
-<body>
+<body style="--ac:#ffa657">
 
 <nav id="gnav">
   <div class="gt">
@@ -183,267 +141,455 @@
 </nav>
 
 <div class="container">
-  <div class="hero">
-    <span class="badge">PHASE 1 • WEEK 3 • 45 MIN</span>
-    <h1>✨ Digital CX Strategy Fundamentals</h1>
-    <div class="objectives">
-      <div class="objective-item">Master customer journey mapping to identify technology gaps</div>
-      <div class="objective-item">Understand digital channel economics and ROI drivers</div>
-      <div class="objective-item">Navigate the CX technology stack: CRM, CDP, CMS, Commerce</div>
-      <div class="objective-item">Apply personalization maturity model to assess and improve</div>
+  <div class="hero" style="background:linear-gradient(135deg,rgba(255,166,87,.12),rgba(255,166,87,.06));border:1px solid rgba(255,166,87,.2)">
+    <span class="badge" style="background:rgba(255,166,87,.2);color:#ffa657">PHASE 1 • MODULE 5 • 45 MIN</span>
+    <h1>✨ Digital CX Strategy Foundations</h1>
+    <p class="hero-sub">Where technology investments become customer moments — and where they disappear without a trace.</p>
+    <div class="obj-grid">
+      <div class="obj-item">Understand the digital CX stack and integration patterns</div>
+      <div class="obj-item">Map customer journeys and identify technology gaps</div>
+      <div class="obj-item">Master personalization maturity models and economics</div>
+      <div class="obj-item">Design omnichannel strategies that drive revenue</div>
     </div>
-    <div class="time-estimate">💡 Estimated time: 45 minutes | Self-paced</div>
+    <div class="meta-row">
+      <span>📊 4 stat highlights</span>
+      <span>📈 1 interactive timeline</span>
+      <span>🔄 4 accordions</span>
+      <span>📋 2 case cards</span>
+    </div>
   </div>
 
   <div class="section">
-    <div class="section-title">🎯 Why This Matters</div>
-    <p style="color: #8b949e; line-height: 1.8; margin-bottom: 16px;">
-      Digital customer experience is where strategy meets customer reality. A beautifully designed strategy means nothing if the technology doesn't execute. Most companies struggle with fragmented CX technology (multiple systems not talking to each other), poor data integration (no single customer view), and slow innovation (traditional enterprise software moving at snail's pace).
+    <div class="section-label">Why It Matters</div>
+    <h2>Why CX Strategy Matters</h2>
+    <div class="stat-row">
+      <div class="stat-pill">
+        <div class="stat-num">89%</div>
+        <div class="stat-label">of companies compete primarily on CX (Gartner)</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">32%</div>
+        <div class="stat-label">Amazon's CX-led revenue growth annually</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">3.5x</div>
+        <div class="stat-label">outperformance of CX leaders vs. laggards in revenue growth</div>
+      </div>
+      <div class="stat-pill">
+        <div class="stat-num">73%</div>
+        <div class="stat-label">of customers switch after 3 consecutive bad experiences</div>
+      </div>
+    </div>
+    <p style="color:#8b949e;font-size:15px;line-height:1.7">
+      Digital CX is where strategy meets customer reality. Fragmented technology systems, poor data integration, and slow innovation create friction that customers feel. Companies that excel at CX grow faster, retain customers longer, and command premium pricing. Your ability to assess CX capability gaps and build business cases for modernization is critical to strategic value creation.
     </p>
-    <p style="color: #8b949e; line-height: 1.8;">
-      Your ability to assess current CX capability, identify gaps, and build business cases for CX modernization is critical. Companies that excel at CX grow 20-40% faster than competitors. The technology enabler is non-negotiable.
-    </p>
   </div>
 
   <div class="section">
-    <div class="section-title">🧠 Core Concepts</div>
+    <div class="section-label">Core Concept 1</div>
+    <h2>The Digital CX Stack: Click to explore each layer</h2>
+    <p style="color:#8b949e;font-size:14px;margin-bottom:16px">Click any layer below to see the technologies, functions, and integration points that comprise a modern CX platform.</p>
 
-    <div class="concept-box">
-      <div class="concept-title">1. Customer Journey Mapping and Technology Gaps</div>
-      <div class="concept-text">
-        Customer journey mapping identifies every touchpoint where a customer interacts with the company: awareness (search, ads), consideration (website, demos), purchase (e-commerce, call center), post-sale (support, renewal). At each touchpoint, technology either enables or inhibits good experience.
-      </div>
-      <div class="concept-text">
-        <strong>Gap Identification:</strong> Where is the technology broken? Slow website? Repeated account information? No self-service options? Difficulty getting support? These gaps translate directly to customer frustration and lost revenue. A financial services company might have a 3-day approval process that customers expect to be instant. That's a technology gap (approval system needs workflow automation or AI). An e-commerce company might lack real-time inventory visibility (technology gap: inventory systems aren't integrated with website).
-      </div>
-      <div class="concept-text">
-        <strong>Mapping Process:</strong> Step 1 — Identify all customer touchpoints (online/offline). Step 2 — Understand what customers want at each touchpoint (speed, personalization, self-service). Step 3 — Assess current technology capability at each point. Step 4 — Identify gaps and prioritize fixes based on revenue impact.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">2. Digital Channel Economics</div>
-      <div class="concept-text">
-        <strong>Cost to Serve by Channel:</strong> Call center interaction: $6-12 per interaction. Chat: $1-3. Self-service web: $0.10-0.25. Email: $0.50-2. Each channel has different cost and customer satisfaction profile. A company serving 10M customers: if 50% use call center vs. 10% using self-service, that's a $100M+ annual cost difference.
-      </div>
-      <div class="concept-text">
-        <strong>Digital-First Strategy:</strong> Drive customers toward low-cost, high-satisfaction channels. Implement self-service for 80% of inquiries. Reserve expensive channels (phone, in-person) for complex issues requiring human judgment. The financial impact is massive. A company shifting 30% of support volume from call center to self-service saves $15-30M annually.
-      </div>
-      <div class="concept-text">
-        <strong>Revenue Impact:</strong> Better CX drives higher customer lifetime value. An improvement in NPS (Net Promoter Score) from 30 to 50 typically correlates with 10-20% increase in customer lifetime value and 5-10% improvement in customer retention. For a $1B revenue company with 10% customer retention rate improvement, that's $100M additional revenue over 5 years.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">3. The CX Technology Stack</div>
-      <div class="concept-text">
-        <strong>CRM (Customer Relationship Management):</strong> Manages customer relationships and interactions. Core functions: account management, contact management, opportunity tracking, sales pipeline. Examples: Salesforce, Microsoft Dynamics, SAP C/4HANA. Typical cost: $100-300 per user annually. Handles: selling and account management.
-      </div>
-      <div class="concept-text">
-        <strong>CDP (Customer Data Platform):</strong> Unifies customer data from all sources into single customer view. Examples: Segment, mParticle, Treasure Data. Typical cost: $10K-500K annually depending on data volume. Solves: data fragmentation, enables personalization.
-      </div>
-      <div class="concept-text">
-        <strong>CMS (Content Management System):</strong> Manages content across web, mobile, email. Examples: Contentful, Adobe Experience Manager, WordPress. Enables: fast content publishing, A/B testing, personalization. Typical cost: $50K-500K annually.
-      </div>
-      <div class="concept-text">
-        <strong>Commerce Platform:</strong> Enables transactions (e-commerce, marketplaces). Examples: Shopify, Salesforce Commerce Cloud, SAP Commerce. Handles: product catalog, checkout, payments, order management. Typical cost: $50K-2M+ depending on volume and complexity.
-      </div>
-      <div class="concept-text">
-        <strong>The Integration Challenge:</strong> Most companies have these systems as silos. CRM doesn't talk to CDP. Web CMS doesn't know what the email marketing platform sent. Commerce system doesn't sync with CRM. Result: poor personalization, siloed data, fragmented customer experience. Modern approach: API-first architecture where all systems talk via APIs to shared CDP.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">4. Personalization Maturity Model</div>
-      <div class="concept-text">
-        <strong>Level 1 (Rules-Based):</strong> Simple rules (if customer bought product X, show product Y). No machine learning. Limited personalization. Common in traditional retailers. Effort: low, impact: low.
-      </div>
-      <div class="concept-text">
-        <strong>Level 2 (Segment-Based):</strong> Segment customers (VIP, new, at-risk). Deliver different experience per segment. Better than rules but still manual. Effort: medium, impact: medium (5-10% revenue uplift).
-      </div>
-      <div class="concept-text">
-        <strong>Level 3 (Predictive):</strong> ML models predict next-best action per customer. Recommend products, optimal offer timing, best channel. Effort: high, impact: high (10-20% revenue uplift). Examples: Amazon product recommendations, Netflix suggestions.
-      </div>
-      <div class="concept-text">
-        <strong>Level 4 (Real-Time Autonomous):</strong> System continuously learns and optimizes in real-time. Every interaction adjusts strategy. Effort: very high, impact: very high (20%+ revenue uplift). Examples: Spotify algorithmic playlists, Amazon's dynamic pricing.
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">5. The Omnichannel Challenge</div>
-      <div class="concept-text">
-        <strong>Why Most Companies Fail at Omnichannel:</strong> Data silos (online doesn't know about offline transactions). Organizational silos (online team separate from retail team). Legacy architecture (systems built for single channel, not multiple). Inconsistent policies (discount rules differ by channel).
-      </div>
-      <div class="concept-text">
-        <strong>The Omnichannel Solution:</strong> Unified customer view (single CDP with all transactions). Cross-channel inventory visibility (know what's available in store, fulfillment center, online). Consistent policies (same prices, promotions, rules across channels). Flexible fulfillment (buy online pickup in store, order in store ship from online warehouse).
-      </div>
-      <div class="concept-text">
-        <strong>Financial Impact:</strong> Retailers implementing true omnichannel see 20-30% increase in customer lifetime value and 10-15% improvement in inventory turns (less markdown/waste).
-      </div>
-    </div>
-
-    <div class="concept-box">
-      <div class="concept-title">6. Digital Product Strategy</div>
-      <div class="concept-text">
-        Treating CX as a product (not a project) changes everything. Product approach: sustained funding, continuous measurement of customer outcomes, rapid iteration. Project approach: one-time funding, focus on delivery date, limited post-launch improvement.
-      </div>
-      <div class="concept-text">
-        <strong>Implications:</strong> Shift from "build the website" to "own the digital customer experience and improve it every quarter." Metrics shift from on-time delivery to customer adoption, NPS, revenue impact. Team structure shifts to product-oriented (product manager, designers, engineers, data analysts owning the experience end-to-end).
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">📊 Key Frameworks</div>
-
-    <div class="diagram">
-CUSTOMER JOURNEY MAPPING EXAMPLE (Retail)
-
-Awareness ────→ Consideration ────→ Purchase ────→ Post-Sale
-   (Ad)           (Website)         (Store/Web)    (Support)
-    │                │                   │              │
-  Tech:            Tech:               Tech:           Tech:
-  - Social Ads    - Web CMS         - POS System    - Support Ticket
-  - Search        - Product Info    - Payment       - FAQ
-  - Analytics     - Inventory       - Email Conf    - Chat
-    
-Gaps identified:
-• Slow website (load time gap)
-• No real-time inventory on web (data gap)
-• Can't continue transaction from web to store (integration gap)
-• No post-purchase personalization (personalization gap)
-    </div>
-
-    <div style="background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin: 24px 0;">
-      <h4 style="color: #e6edf3; margin-bottom: 16px; font-weight: 700;">CX Technology Stack Integration Maturity</h4>
-      <table style="width: 100%; color: #8b949e; font-size: 13px; border-collapse: collapse;">
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
-          <td style="padding: 8px 0; font-weight: 700; color: #e6edf3;">Maturity Level</td>
-          <td style="padding: 8px 0;">Characteristics</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
-          <td style="padding: 8px 0;"><strong style="color: #ffa657;">Level 1: Silos</strong></td>
-          <td style="padding: 8px 0;">Systems don't talk. Manual data entry. Fragmented view. Cost: high ops, low personalization.</td>
-        </tr>
-        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
-          <td style="padding: 8px 0;"><strong style="color: #ffa657;">Level 2: Integrated</strong></td>
-          <td style="padding: 8px 0;">Systems talk via APIs/middleware. Single customer ID. Better personalization. Cost: moderate ops, medium personalization.</td>
-        </tr>
-        <tr>
-          <td style="padding: 8px 0;"><strong style="color: #ffa657;">Level 3: Unified</strong></td>
-          <td style="padding: 8px 0;">CDP-centric. Real-time data. Full omnichannel. AI-driven. Cost: lower ops, high personalization. Revenue uplift: 15-30%.</td>
-        </tr>
-      </table>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">🌍 Real-World Application</div>
-    <div class="concept-box">
-      <div class="concept-title">Example: Retail Omnichannel Transformation</div>
-      <div class="concept-text">
-        A $5B national retailer with 500 stores and growing e-commerce (20% of sales) has fragmented CX: online and store teams separate, inventory fragmented, customers frustrated by inability to buy online pick-up in store.
-      </div>
-      <div class="concept-text">
-        <strong>Assessment:</strong> Current state loses customers to more integrated competitors. Cost to serve: $100M annually in multiple systems. Customer satisfaction: NPS of 35 (poor). Personalization: non-existent.
-      </div>
-      <div class="concept-text">
-        <strong>Transformation Strategy:</strong> (1) Implement CDP connecting all channels, (2) Integrate inventory across online/store, (3) Build unified commerce platform, (4) Implement cross-channel fulfillment, (5) Deploy personalization engine.
-      </div>
-      <div class="concept-text">
-        <strong>Impact Forecast:</strong> NPS improves to 50+. Inventory turns improve 10-15% (less waste, better availability). Customer lifetime value increases 20-25%. Cost to serve drops 20% (consolidation of systems). Investment: $30M over 2 years. ROI: $100M+ in revenue uplift + cost savings by Year 3.
-      </div>
-    </div>
-  </div>
-
-  <div class="section">
-    <div class="section-title">⚠ Common Mistakes</div>
-    <div class="mistakes-list">
-      <div class="mistake-item">
-        <div class="mistake-title">1. Implementing Technology Without Mapping Customer Journey</div>
-        <div class="mistake-text">
-          Some companies implement a CDP or CRM without knowing what problems they're solving. Result: expensive tool sitting idle. Always start with customer journey mapping to identify gaps, then pick technology that solves those gaps.
+    <div class="timeline">
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">LAYER 1</div>
+          <div class="tl-title">Data & Insights</div>
+          <div class="tl-dur">Foundation</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it does:</strong> Collects and unifies customer data from all touchpoints into a single source of truth.</p>
+          <p><strong>Key Technologies:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li>CDP (Customer Data Platform): Segment, mParticle, Treasure Data</li>
+            <li>Analytics: Google Analytics, Adobe Analytics, Mixpanel</li>
+            <li>Data Warehouse: Snowflake, BigQuery for customer analytics</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Financial impact:</strong> Single customer view enables 15-25% improvement in targeting accuracy and reduces marketing waste.</p>
         </div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">2. Building Systems Without Integration Plan</div>
-        <div class="mistake-text">
-          Building new systems in silos (new CMS without connecting to CRM, new e-commerce without connecting to inventory) perpetuates fragmentation. Any new system must include integration plan from day one.
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">LAYER 2</div>
+          <div class="tl-title">Orchestration</div>
+          <div class="tl-dur">Real-time decisioning</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it does:</strong> Makes real-time decisions about what to show/offer each customer at each moment.</p>
+          <p><strong>Key Technologies:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li>Journey Orchestration: Segment, Adobe Journey Optimizer, Salesforce Marketing Cloud</li>
+            <li>Real-time Decisioning: Optimizely, SailPoint, ThoughtSpot</li>
+            <li>Rules Engine: For dynamic offer/content selection</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Example:</strong> Customer lands on website. Orchestration engine checks: new visitor? → show onboarding. High-value customer? → offer exclusive content. At-risk customer? → trigger retention offer.</p>
         </div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">3. Personalization Theater</div>
-        <div class="mistake-text">
-          Some companies implement personalization that doesn't impact revenue. "You viewed this product" recommendations don't drive incremental sales. Focus on high-impact personalization: next-best action, dynamic pricing, retention offers.
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">LAYER 3</div>
+          <div class="tl-title">Channels</div>
+          <div class="tl-dur">Multi-touch</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it does:</strong> Delivers consistent experience across all customer interaction channels.</p>
+          <p><strong>Key Channels & Technologies:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li>Web/App: React, Vue, Next.js personalization libraries</li>
+            <li>Email: Klaviyo, HubSpot, Iterable for targeted campaigns</li>
+            <li>Mobile: Push notifications, in-app messaging via Firebase, OneSignal</li>
+            <li>Contact Centre: Zendesk, Genesys, NICE for omnichannel support</li>
+            <li>In-store: Beacon technology, loyalty programs, staff tools</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Key Challenge:</strong> Fragmented channels = inconsistent experience. Solution: orchestration engine coordinates message across channels so customers see consistent offers.</p>
         </div>
       </div>
-      <div class="mistake-item">
-        <div class="mistake-title">4. Omnichannel Without Organizational Change</div>
-        <div class="mistake-text">
-          Building omnichannel technology but keeping online and store teams separate guarantees failure. Organizational structure must match technology. Unified experience requires unified ownership.
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">LAYER 4</div>
+          <div class="tl-title">Content & Commerce</div>
+          <div class="tl-dur">Personalization</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it does:</strong> Delivers personalized content and commerce experiences based on customer behavior/preferences.</p>
+          <p><strong>Key Technologies:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li>CMS: Contentful, Adobe Experience Manager, Strapi for dynamic content</li>
+            <li>Product Recommendations: Algolia, Dynamic Yield, Monetate</li>
+            <li>E-commerce: Shopify, Salesforce Commerce Cloud, SAP Commerce</li>
+            <li>Personalization Engine: Evergage, Kameleoon for A/B testing + personalization</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Impact:</strong> Personalized product recommendations drive 10-20% uplift in average order value. Dynamic content drives 15-30% improvement in engagement.</p>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-header">
+          <div class="tl-num">LAYER 5</div>
+          <div class="tl-title">Measurement</div>
+          <div class="tl-dur">Outcomes</div>
+        </div>
+        <div class="tl-detail">
+          <p><strong>What it does:</strong> Measures customer outcomes and business impact of CX investments.</p>
+          <p><strong>Key Metrics & Technologies:</strong></p>
+          <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px">
+            <li>NPS (Net Promoter Score): Pulse surveys, tracking quarterly</li>
+            <li>CSAT (Customer Satisfaction Score): Transaction-level surveys</li>
+            <li>CES (Customer Effort Score): How easy was it?</li>
+            <li>CLV (Customer Lifetime Value): Cohort analysis, profitability tracking</li>
+            <li>Attribution: Which touchpoint drove the conversion?</li>
+          </ul>
+          <p style="margin-top:10px"><strong>Key Principle:</strong> You can't improve what you don't measure. Establish baseline metrics before any transformation, track monthly, and actively manage toward targets.</p>
         </div>
       </div>
     </div>
+
+    <div class="tl-hint">💡 Click on any layer to see technologies, use cases, and financial impact</div>
   </div>
 
   <div class="section">
-    <div class="section-title">🔖 Quick Reference Card</div>
+    <div class="section-label">Core Concept 2</div>
+    <h2>CX Transformation Levers: Expand each to learn</h2>
 
-    <div class="quick-ref">
-      <h4>Channel Economics (Cost per Interaction)</h4>
-      <ul>
-        <li>Call center: $6-12</li>
-        <li>In-store: $2-5</li>
-        <li>Email: $0.50-2</li>
-        <li>Chat: $1-3</li>
-        <li>Self-service web: $0.10-0.25</li>
-        <li>Strategy: shift volume to low-cost channels</li>
-      </ul>
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-icon">1️⃣</div>
+        <div class="acc-title">Personalization at Scale</div>
+        <div class="acc-arrow">→</div>
+      </div>
+      <div class="acc-body">
+        <p><strong>What it means:</strong> Moving from one-size-fits-all experience to customized experiences for each customer based on their behavior, preferences, and lifecycle stage.</p>
+        <p><strong>Maturity levels:</strong></p>
+        <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px;line-height:1.6">
+          <li><strong>Level 1 (Rules-based):</strong> Simple if-then rules. "If product = shoes, show shoe recommendations." Low effort, low impact (2-5% uplift).</li>
+          <li><strong>Level 2 (Segment-based):</strong> Segment customers (VIP, new, at-risk), customize per segment. Medium effort, medium impact (5-10% uplift).</li>
+          <li><strong>Level 3 (Predictive ML):</strong> ML models predict next-best action per individual. High effort, high impact (10-20% uplift). Examples: Netflix suggestions, Amazon recommendations.</li>
+          <li><strong>Level 4 (Autonomous):</strong> System continuously learns and optimizes in real-time. Very high effort, very high impact (20%+ uplift). Example: Spotify's algorithmic playlists.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Critical pitfall: "Creepiness."</strong> Over-personalization backfires. When customers feel tracked/spied on, it damages trust. Balance personalization benefit with privacy perception.</p>
+        <div class="pill-row">
+          <span class="pill good">Data quality essential</span>
+          <span class="pill good">Privacy-first approach</span>
+          <span class="pill warn">Avoid over-targeting</span>
+        </div>
+      </div>
     </div>
 
-    <div class="quick-ref">
-      <h4>CX Technology Stack</h4>
-      <ul>
-        <li><strong>CRM:</strong> Sales/account management (Salesforce, Dynamics)</li>
-        <li><strong>CDP:</strong> Unified customer data (Segment, mParticle)</li>
-        <li><strong>CMS:</strong> Content management (Contentful, Adobe)</li>
-        <li><strong>Commerce:</strong> Transactions (Shopify, Commerce Cloud)</li>
-      </ul>
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-icon">2️⃣</div>
+        <div class="acc-title">Omnichannel Integration</div>
+        <div class="acc-arrow">→</div>
+      </div>
+      <div class="acc-body">
+        <p><strong>What it means:</strong> Breaking down silos between channels so customers have seamless experience across web, app, store, phone, email.</p>
+        <p><strong>The Problem (Why Most Companies Fail):</strong></p>
+        <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px;line-height:1.6">
+          <li><strong>Data silos:</strong> Online doesn't know about in-store transactions. No single customer view.</li>
+          <li><strong>Organizational silos:</strong> Online team separate from retail team. Different incentives, systems, processes.</li>
+          <li><strong>Legacy systems:</strong> Systems built for single channel. Integrating them is expensive, slow.</li>
+          <li><strong>Inconsistent policies:</strong> Discount rules differ by channel. Pricing varies. Creates customer frustration.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>The Solution:</strong> Unified customer profile via CDP. Cross-channel inventory visibility. Flexible fulfillment (buy online pickup in store, order in store ship from warehouse). Consistent policies.</p>
+        <p><strong>Financial impact:</strong> Omnichannel retailers see 20-30% increase in CLV and 10-15% improvement in inventory turns (less waste, better availability).</p>
+        <div class="pill-row">
+          <span class="pill good">CDP for unified profile</span>
+          <span class="pill good">Cross-channel inventory</span>
+          <span class="pill good">Flexible fulfillment</span>
+        </div>
+      </div>
     </div>
 
-    <div class="quick-ref">
-      <h4>Personalization Levels</h4>
-      <ul>
-        <li><strong>Level 1:</strong> Rules-based (low effort, low impact)</li>
-        <li><strong>Level 2:</strong> Segment-based (medium effort, 5-10% impact)</li>
-        <li><strong>Level 3:</strong> Predictive ML (high effort, 10-20% impact)</li>
-        <li><strong>Level 4:</strong> Real-time autonomous (very high effort, 20%+ impact)</li>
-      </ul>
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-icon">3️⃣</div>
+        <div class="acc-title">Digital Self-Service</div>
+        <div class="acc-arrow">→</div>
+      </div>
+      <div class="acc-body">
+        <p><strong>What it means:</strong> Enabling customers to solve problems themselves without talking to support. Reduces cost, improves satisfaction for routine issues.</p>
+        <p><strong>Channel Economics (Cost per Interaction):</strong></p>
+        <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px;line-height:1.6">
+          <li>Call center: $6-12 per interaction</li>
+          <li>Live chat: $1-3</li>
+          <li>Email: $0.50-2</li>
+          <li>Self-service web/FAQ: $0.10-0.25</li>
+        </ul>
+        <p style="margin-top:10px"><strong>The Strategy:</strong> Route 80% of inquiries to self-service (web, mobile app, chatbot), reserve expensive channels (phone, in-person) for complex issues. A company shifting 30% of support volume from call center to self-service saves $15-30M annually.</p>
+        <p><strong>Self-Service Effectiveness:</strong> Requires: clear FAQ/knowledge base, mobile-first design (70% of users are mobile), proactive chatbots, zero-friction account management.</p>
+        <div class="pill-row">
+          <span class="pill good">Mobile-first design</span>
+          <span class="pill good">AI chatbots</span>
+          <span class="pill good">Clear knowledge base</span>
+          <span class="pill warn">Must maintain quality</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="accordion">
+      <div class="acc-header" onclick="toggleAcc(this)">
+        <div class="acc-icon">4️⃣</div>
+        <div class="acc-title">CX Measurement & Governance</div>
+        <div class="acc-arrow">→</div>
+      </div>
+      <div class="acc-body">
+        <p><strong>What it means:</strong> Establishing metrics, ownership, and accountability for customer experience outcomes.</p>
+        <p><strong>Key Metrics (and what they measure):</strong></p>
+        <ul style="margin:8px 0;padding-left:20px;color:#c9d1d9;font-size:13px;line-height:1.6">
+          <li><strong>NPS (Net Promoter Score):</strong> On 0-10 scale, how likely are you to recommend us? Predicts growth, customer retention. Target: 50+.</li>
+          <li><strong>CSAT (Customer Satisfaction Score):</strong> Are you satisfied with this interaction? Transactional, immediate feedback. Target: 85%+.</li>
+          <li><strong>CES (Customer Effort Score):</strong> How easy was it to solve your problem? Low effort = high loyalty. Target: 4.5/5+.</li>
+          <li><strong>CLV (Customer Lifetime Value):</strong> Total profit from a customer over relationship. Driven by retention + frequency + margin.</li>
+        </ul>
+        <p style="margin-top:10px"><strong>Governance Question: Who Owns CX?</strong> Many organizations struggle here. Best practice: Chief Customer Officer or Chief Experience Officer with authority across all functions. CX Council with reps from marketing, product, ops, support.</p>
+        <p><strong>Key Trap:</strong> Measuring NPS without acting on it. If NPS drops, you need root cause analysis and intervention, not just reporting.</p>
+        <div class="pill-row">
+          <span class="pill good">Clear ownership</span>
+          <span class="pill good">Quarterly tracking</span>
+          <span class="pill good">Root cause analysis</span>
+          <span class="pill warn">Avoid vanity metrics</span>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="section">
-    <div class="section-title">🚀 Next Steps</div>
-    <p style="color: #8b949e; margin-bottom: 24px;">
-      You now understand CX strategy from technology and business perspectives. In Phase 2, you'll design digital strategies, build roadmaps, and run strategy workshops.
-    </p>
+    <div class="section-label">Core Concept 3</div>
+    <h2>Customer Journey Mapping Workshop: 5-Step Process</h2>
+    <p style="color:#8b949e;font-size:14px;margin-bottom:20px">How to run a workshop that identifies technology gaps and prioritizes CX investments.</p>
+
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <div class="flow-content">
+          <h4>Define Persona & Journey Scope</h4>
+          <p>Who are we mapping? (e.g., "high-value e-commerce customer" or "enterprise B2B buyer"). What journey? (awareness → purchase → renewal). Narrow scope = deeper insights.</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <div class="flow-content">
+          <h4>Map Current State ("As-Is") Journey</h4>
+          <p>What touchpoints do they use? What systems power each touchpoint? Example: awareness → Facebook ad, consideration → website + chatbot, purchase → e-commerce checkout, post-purchase → email + support chatbot. Identify all interactions.</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <div class="flow-content">
+          <h4>Identify Pain Points & Moments of Truth</h4>
+          <p>Where do they struggle? (Slow website load, can't find product, checkout is confusing, support response time 48 hours). Moments of Truth = moments that define their perception (e.g., first response from support, checkout speed, product availability).</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <div class="flow-content">
+          <h4>Design Future State ("To-Be") Journey</h4>
+          <p>What should the ideal journey be? What technology fixes each gap? Example: Slow website → CDN + performance optimization. Can't find product → AI search + recommendations. Poor support → AI chatbot + knowledge base.</p>
+        </div>
+      </div>
+
+      <div class="flow-step">
+        <div class="flow-num">5</div>
+        <div class="flow-content">
+          <h4>Prioritize Technology Investments</h4>
+          <p>Which investments have highest ROI? Rank by: (1) Customer impact (how many customers affected?), (2) Revenue impact (how much value?), (3) Implementation ease (quick win vs. multi-year?). Build 12-month roadmap.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Real-World Examples</div>
+    <h2>Case Study: What Works & What Fails</h2>
+
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo">🎬</div>
+        <div class="case-meta">
+          <div class="case-company">Netflix</div>
+          <div class="case-type">Recommendation Engine Success</div>
+        </div>
+        <span class="case-outcome good">Success</span>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h5>The Strategy</h5>
+          <p><strong>Investment:</strong> $1.5B+ in recommendation engine (ML, personalization, A/B testing). <strong>Scope:</strong> Predict what each user wants to watch.</p>
+        </div>
+        <div class="case-col">
+          <h5>The Results</h5>
+          <p><strong>Churn reduction:</strong> 75%. <strong>Value:</strong> Saved ~$1B/year in retention costs. <strong>Engagement:</strong> Reduced time-to-content from 5 mins to 1 min.</p>
+        </div>
+        <div class="case-col">
+          <h5>Why It Worked</h5>
+          <p>Aligned technology investment to clear business need (reduce churn). Measured relentlessly. Continuously improved model. Became core to business model.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="case-card">
+      <div class="case-header">
+        <div class="case-logo">✈️</div>
+        <div class="case-meta">
+          <div class="case-company">Airline Chatbot Failure</div>
+          <div class="case-type">Self-Service Gone Wrong</div>
+        </div>
+        <span class="case-outcome bad">Failed</span>
+      </div>
+      <div class="case-body">
+        <div class="case-col">
+          <h5>The Strategy</h5>
+          <p><strong>Initiative:</strong> Deploy chatbots to handle 50% of customer service volume. <strong>Goal:</strong> Cost reduction.</p>
+        </div>
+        <div class="case-col">
+          <h5>The Results</h5>
+          <p><strong>CSAT dropped:</strong> 22% decline. <strong>Outcome:</strong> Reverted to live agents. <strong>Cost:</strong> Wasted millions on chatbot implementation.</p>
+        </div>
+        <div class="case-col">
+          <h5>Why It Failed</h5>
+          <p>Chatbot trained on common queries but couldn't handle edge cases (rebooking missed flights, special requests). Customers frustrated. Lost trust. Implementation without change management.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Critical Mistakes</div>
+    <h2>Avoid These Common Pitfalls</h2>
+
+    <div class="warn-grid">
+      <div class="warn-card">
+        <div class="warn-title">1. Tech Without Journey Mapping</div>
+        <div class="warn-text">Implementing a CDP or CRM without first mapping customer journey means you don't know what problems you're solving. Result: expensive tool sitting idle. Always start with journey mapping.</div>
+      </div>
+
+      <div class="warn-card">
+        <div class="warn-title">2. Measuring NPS Without Action</div>
+        <div class="warn-text">Tracking NPS quarterly but not investigating root causes or implementing fixes wastes the metric. If NPS drops, dig into why. What will you change? Reporting without action = theater.</div>
+      </div>
+
+      <div class="warn-card">
+        <div class="warn-title">3. New Channels Without Fixing Old Ones</div>
+        <div class="warn-text">Opening new digital channels without fixing broken existing ones (slow website, poor support response time) spreads the problem. Users will prefer the working channel. Fix basics first.</div>
+      </div>
+
+      <div class="warn-card">
+        <div class="warn-title">4. Forgetting the Last Mile</div>
+        <div class="warn-text">Great digital experience but poor service delivery (slow shipping, bad support, product quality issues) ruins it. Technology enables CX but operations delivers it. Invest in both.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-label">Quick Reference</div>
+    <h2>Glossary & Key Terms</h2>
+
+    <div class="glossary">
+      <div class="gloss-item">
+        <div class="gloss-term">NPS</div>
+        <div class="gloss-def">Net Promoter Score. Predictor of growth & retention. Target: 50+.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">CSAT</div>
+        <div class="gloss-def">Customer Satisfaction Score. Transactional feedback. Target: 85%+.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">CES</div>
+        <div class="gloss-def">Customer Effort Score. How easy to resolve? Target: 4.5/5+.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">CLV</div>
+        <div class="gloss-def">Customer Lifetime Value. Total profit from a customer over relationship.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">CDP</div>
+        <div class="gloss-def">Customer Data Platform. Unifies data from all sources into single view.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Omnichannel</div>
+        <div class="gloss-def">Seamless experience across all customer interaction channels.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Journey Orchestration</div>
+        <div class="gloss-def">Real-time decisioning about what to show/offer each customer.</div>
+      </div>
+      <div class="gloss-item">
+        <div class="gloss-term">Moments of Truth</div>
+        <div class="gloss-def">Critical interactions that define customer perception of your brand.</div>
+      </div>
+    </div>
   </div>
 
   <div class="nav-footer">
     <a href="p1-m4-arch-foundations.html" class="nav-link">
-      <span class="nav-label">← PREV MODULE</span>
+      <span class="nav-label">← Previous Module</span>
       <span class="nav-title">Enterprise Architecture</span>
     </a>
     <a href="learning-plan.html" class="nav-link">
-      <span class="nav-label">BACK TO</span>
-      <span class="nav-title">Learning Plan</span>
+      <span class="nav-label">Back to Learning Plan</span>
+      <span class="nav-title">All Modules</span>
     </a>
     <a href="p1-m6-data-foundations.html" class="nav-link">
-      <span class="nav-label">NEXT MODULE →</span>
-      <span class="nav-title">Data & AI</span>
+      <span class="nav-label">Next Module →</span>
+      <span class="nav-title">Data & AI Strategy</span>
     </a>
   </div>
 </div>
+
+<script>
+function toggleTL(el) {
+  const all = el.parentElement.querySelectorAll('.tl-step');
+  all.forEach(s => { if (s !== el) s.classList.remove('active'); });
+  el.classList.toggle('active');
+}
+function toggleAcc(el) { el.parentElement.classList.toggle('open'); }
+</script>
 
 </body>
 </html>
