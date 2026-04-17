@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&A + Cost + Operating Model - The Carve-Out Trifecta</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+        a { color: #58a6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .hero { background: linear-gradient(135deg, #f78166 20%, rgba(247, 129, 102, 0.1) 100%); border: 1px solid rgba(247, 129, 102, 0.3); border-radius: 8px; padding: 40px; margin-bottom: 40px; }
+        .hero-badge { display: inline-block; background: rgba(247, 129, 102, 0.2); border: 1px solid #f78166; color: #f78166; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+        .hero h1 { font-size: 2.5em; margin-bottom: 8px; color: #f78166; }
+        .hero-meta { display: flex; gap: 20px; margin-bottom: 20px; font-size: 14px; color: #8b949e; }
+        .hero-objectives { margin-top: 20px; }
+        .hero-objectives h3 { color: #e6edf3; margin-bottom: 10px; font-size: 14px; }
+        .hero-objectives ul { margin-left: 20px; }
+        .hero-objectives li { margin-bottom: 8px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #f78166; font-size: 1.8em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .section h3 { color: #58a6ff; font-size: 1.2em; margin-top: 20px; margin-bottom: 12px; }
+        .section p { margin-bottom: 14px; color: #e6edf3; }
+        .section strong { color: #79c0ff; }
+        .framework { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
+        .framework-title { color: #f78166; font-size: 1.1em; font-weight: 600; margin-bottom: 16px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .grid-item { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; border-radius: 6px; }
+        .grid-item h4 { color: #f78166; margin-bottom: 10px; }
+        .grid-item p { font-size: 14px; color: #8b949e; }
+        .callout { background: rgba(247, 129, 102, 0.05); border-left: 3px solid #f78166; padding: 16px; margin: 20px 0; border-radius: 4px; }
+        .callout-title { color: #f78166; font-weight: 600; margin-bottom: 8px; }
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-marker { position: absolute; left: -10px; top: 0; width: 20px; height: 20px; background: #f78166; border: 2px solid #0d1117; border-radius: 50%; }
+        .timeline-item h4 { color: #f78166; margin-bottom: 8px; }
+        .table-wrapper { overflow-x: auto; margin: 20px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: #161b22; color: #f78166; padding: 12px; text-align: left; border: 1px solid rgba(255, 255, 255, 0.07); }
+        td { padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.07); }
+        tr:nth-child(even) { background: rgba(247, 129, 102, 0.02); }
+        .footer-nav { display: flex; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+        .nav-btn { flex: 1; padding: 12px 16px; background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; color: #58a6ff; text-align: center; font-size: 14px; }
+        .nav-btn:hover { background: #21262d; }
+        #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+        #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+        #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+        #gnav .gsp{flex:1}
+        #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+        #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+        #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+        .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+        .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    </style>
+</head>
+<body>
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="hero">
+        <div class="hero-badge">PHASE 3 — CROSS-DOMAIN MASTERY</div>
+        <h1>M&A + Cost + Op Model: The Carve-Out Trifecta</h1>
+        <div class="hero-meta">
+            <span>📅 Week 19-20</span>
+            <span>⏱ 90 minutes</span>
+            <span>🎯 Expert</span>
+        </div>
+        <div class="hero-objectives">
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Understand how carve-out, cost optimization, and operating model challenges intersect</li>
+                <li>Identify and resolve the tensions between these three domains</li>
+                <li>Build an integrated business case that spans all three</li>
+                <li>Design an IMO structure that balances simultaneous execution of all three</li>
+                <li>Apply this to the most common PE-backed scenario</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>The Trifecta Engagement: Why These Three Are Inseparable</h2>
+        <p>A PE firm acquires a division from a larger corporation. Three challenges emerge simultaneously: (1) Technology Carve-Out: the division's IT is integrated with the parent's systems; you have 12 months to separate. (2) Cost Reduction: the acquisition model assumes 25% IT cost reduction within 2 years; this is part of the PE sponsor's EBITDA targets. (3) Operating Model Redesign: the division inherited the parent's legacy, hierarchical IT organization; the PE sponsor wants a leaner, more agile operating model. These three aren't separate initiatives; they're interdependent. Carve-out decisions affect cost (do you build independent infrastructure or leverage TSA?). Cost targets affect operating model (do you offshore to hit cost targets or stay onshore?). Operating model affects carve-out timelines (can a lean organization execute a 12-month carve-out?). Senior consultants understand these interdependencies and navigate them explicitly. Junior consultants treat them as separate workstreams and hit conflicts midway through execution.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Tensioning Map: Where Conflicts Arise</h2>
+        <p>Understanding the tensions allows you to resolve them proactively rather than being surprised.</p>
+
+        <div class="framework">
+            <div class="framework-title">The Three Fundamental Tensions</div>
+
+            <div class="grid-2">
+                <div class="grid-item">
+                    <h4>Tension 1: Timeline vs. Cost vs. Quality</h4>
+                    <p>Carve-out has a hard deadline (12 months post-acquisition). Cost reduction has aggressive targets (save $8M in year 1). Quality needs to not degrade. You cannot optimize all three simultaneously. The classic trade-off: do you carve-out quickly (meet deadline) or do it right (quality)? Do you cut cost aggressively (hit targets) or maintain service quality? Resolution: define the hierarchy. "We will not compromise on quality. We will carve-out in 12 months. If cost reduction targets can't be met without quality compromise, we'll extend timeline." Get sponsor agreement upfront.</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Tension 2: Shared Services During Transition</h4>
+                    <p>The division needs infrastructure, applications, support during the 12-month carve-out. Options: (a) stay on parent infrastructure via TSA (fast but expensive and dependent), (b) build independent infrastructure (slow and expensive), (c) hybrid (some services independent, some via TSA). TSA costs more than long-term independent infrastructure but requires less upfront capital and technical effort. If you're under pressure to hit cost targets in year 1, TSA is expensive and doesn't look good. If you're trying to separate quickly, TSA is perfect. How to navigate: establish with PE sponsor upfront what the TSA economics are and how long they're willing to pay for TSA.</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Tension 3: Interim vs. Final Operating Model</h4>
+                    <p>You need governance Day 1 post-close. But you're still figuring out the final operating model. Do you implement the interim (probably similar to parent's model) and then reorganize again in 6 months (disruptive)? Or do you design the final model quickly and implement it on Day 1 (risky)? Most companies design a "interim model" (6 months) and "final model" (18 months). This creates two reorganizations, which is expensive and demoralizing. Better: design the final model in weeks 1-2, then implement it gradually rather than in big bang.</p>
+                </div>
+                <div class="grid-item">
+                    <h4>Tension 4: GCC Ramp vs. Carve-Out Timeline</h4>
+                    <p>You want to offshore IT support to hit cost targets. But standing up a GCC takes 6-12 months (hiring, training, knowledge transfer). Your carve-out is done in 12 months. If you're offshoring commodity support, and GCC is your plan, you need to start GCC build in month 1 of acquisition. But GCC won't be productive until month 8-9, and full productivity is month 12-15. What do you do for the interim? Keep interim support onshore or offshore to vendor? How do you manage the transition from interim to GCC? These questions need to be answered upfront.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3>The Cost-Operating Model Tension Deep Dive</h3>
+        <p>The PE sponsor wants 25% cost reduction. One path: shift from 100% onshore (expensive) to 40% onshore / 60% offshore (cheaper). This requires: hiring offshore staff (or setting up GCC), restructuring the organization (removing onshore management layers), retraining remaining onshore staff. This is a massive operating model change. Alternatively: consolidate applications (rationalize 40% of portfolio), reduce infrastructure cost (consolidate data centers), negotiate vendor contracts better. Both paths reach 25% savings. First path requires operating model change. Second path requires architecture change but less organizational disruption. The PE sponsor might prefer the first (immediate headcount reduction looks good on day 1 earnings), but the business might prefer the second (less disruption during integration).</p>
+    </div>
+
+    <div class="section">
+        <h2>Integrated Workstream Design</h2>
+        <p>Rather than three separate workstreams (carve-out, cost, op model), design an integrated set of workstreams that cut across all three domains.</p>
+
+        <h3>Example Integrated Workstream Structure</h3>
+        <p><strong>Workstream 1: Technology Separation.</strong> Identity, network, data center, email, HR systems, customer systems. Owned by CIO, executed by IT team + partner. Dependencies: none. Parallel with other workstreams.</p>
+
+        <p><strong>Workstream 2: Infrastructure Consolidation & Cost Reduction.</strong> Data center consolidation, cloud migration, network optimization. Owned by CIO, executed by infrastructure team. Dependencies: must be planned with Technology Separation (can't consolidate if you're also separating).</p>
+
+        <p><strong>Workstream 3: Application Rationalization.</strong> Retire legacy applications, consolidate overlapping systems, reduce licensing cost. Owned by CIO + business leaders. Dependencies: must be complete before carve-out cutover (you're retiring systems, not carrying them forward).</p>
+
+        <p><strong>Workstream 4: IT Sourcing Model & GCC.</strong> Decision on what to source, where. If GCC, build the entity, hire staff, set up governance. Owned by CIO + HR. Dependencies: GCC hiring should start in month 1 (even though it won't be productive until month 8-9).</p>
+
+        <p><strong>Workstream 5: Operating Model Design & Implementation.</strong> Design the new IT organization, map current roles to new organization, manage transitions. Owned by CIO + HR. Dependencies: informed by decisions from other workstreams (where are we offshoring? what's our infrastructure model? what's our application portfolio?), but can start in parallel.</p>
+
+        <p><strong>Workstream 6: TSA Scoping & Management.</strong> Determine what services you'll get from parent post-separation. Negotiate terms. Owned by CIO + sourcing. Dependencies: informed by decisions from Technology Separation (what stays integrated? what's independent?) and Infrastructure Consolidation (what services do you need from parent during transition?).</p>
+
+        <h3>The Integrated Business Case</h3>
+        <p>Rather than three separate business cases, build one integrated case. Example:</p>
+
+        <div class="framework">
+            <div class="framework-title">Integrated Cost & Op Model Business Case</div>
+            <table>
+                <tr>
+                    <th>Initiative</th>
+                    <th>Year 1 Savings</th>
+                    <th>Year 2-3 Savings</th>
+                    <th>Implementation Cost</th>
+                    <th>FTE Impact</th>
+                </tr>
+                <tr>
+                    <td>Application Rationalization (retire 40% of portfolio)</td>
+                    <td>$1.8M</td>
+                    <td>$2.2M</td>
+                    <td>$600K</td>
+                    <td>-20 FTE</td>
+                </tr>
+                <tr>
+                    <td>Infrastructure to Cloud (25% of workloads)</td>
+                    <td>$800K</td>
+                    <td>$2.0M</td>
+                    <td>$1.2M</td>
+                    <td>-15 FTE</td>
+                </tr>
+                <tr>
+                    <td>Shift to Offshore (30% of support to GCC)</td>
+                    <td>$1.0M</td>
+                    <td>$2.5M</td>
+                    <td>$1.5M (GCC setup)</td>
+                    <td>-25 FTE onshore, +80 FTE offshore</td>
+                </tr>
+                <tr>
+                    <td>Vendor Renegotiation & Consolidation</td>
+                    <td>$400K</td>
+                    <td>$600K</td>
+                    <td>$200K</td>
+                    <td>-5 FTE</td>
+                </tr>
+                <tr>
+                    <td>Operating Model Lean-Up (reduce management layers)</td>
+                    <td>$1.2M</td>
+                    <td>$1.4M</td>
+                    <td>$800K (severance)</td>
+                    <td>-35 FTE</td>
+                </tr>
+                <tr>
+                    <td><strong>Total</strong></td>
+                    <td><strong>$5.2M</strong></td>
+                    <td><strong>$8.7M</strong></td>
+                    <td><strong>$4.3M</strong></td>
+                    <td><strong>-100 FTE, + 80 offshore</strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <p>This integrated view shows: (1) year 1 savings are $5.2M (vs. target $8M; we'll hit target by month 18), (2) year 2-3 savings are $8.7M annually, (3) implementation cost is $4.3M (spread over 18 months), (4) FTE impact is significant (100 onshore reduction, mostly management and support roles; 80 new offshore roles). This business case tells a coherent story: we're reducing cost through a combination of application rationalization (retire legacy), infrastructure modernization (cloud), sourcing optimization (offshore), and organizational lean-up (reduce management). No single initiative carries the whole burden.</p>
+    </div>
+
+    <div class="section">
+        <h2>The 18-Month Roadmap: Integrating Three Transformations</h2>
+        <p>The key to success: sequence initiatives so they reinforce rather than conflict with each other.</p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <h4>Months 1-3: Assessment & Design</h4>
+                <p>Technology landscape assessment (systems inventory, dependencies). Cost and benchmarking analysis. Operating model assessment. GCC location selection and entity setup beginning. Output: detailed separation plan, cost reduction roadmap, operating model design.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <h4>Months 3-6: Foundation Establishment</h4>
+                <p>Technology separation begins (identity, network infrastructure). Application retirement starts (low-hanging fruit first). GCC hiring and training ramping. TSA negotiations finalized. Operating model design detailed; transition planning begins. Cost tracking frameworks put in place.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <h4>Months 6-9: Build & Migrate</h4>
+                <p>Technology migration accelerating. Infrastructure consolidation beginning. Major application migrations underway. GCC reaching 40-50% of target headcount. Operating model changes rolling out (management layer reductions, new org structure). Cost reductions starting to show ($1-2M in run rate by month 9).</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <h4>Months 9-12: Completion & Transition</h4>
+                <p>Technology carve-out cutover (systems fully independent from parent). Carve-out TSA in effect (for any systems not yet migrated). GCC reaching 80%+ of target staffing. Offshore teams taking ownership of support and commodity development. Operating model fully transitioned (new org structure in place). Cost reductions on track ($4-5M annual run rate).</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <h4>Months 12-18: Stabilize & Optimize</h4>
+                <p>TSA services being transitioned or phased out (what can be done by GCC is transitioned from TSA). GCC productivity fully ramped. Application portfolio stabilized (remaining rationalization completed). Infrastructure optimization (right-sizing cloud resources, contract negotiations). Cost reductions fully realized ($8M+ annual run rate). Operating model stable; focus shifts to capability building and innovation.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Staffing the Integrated IMO</h2>
+        <p>Rather than three separate PMOs, you need one IMO with clear leads for each domain, but coordinated planning and reporting.</p>
+
+        <p><strong>Program Director:</strong> Reports to CIO and PE sponsor. Owns overall delivery, sequencing decisions, trade-off resolution. This person must be comfortable making decisions across all three domains.</p>
+
+        <p><strong>Carve-Out Lead:</strong> Owns technology separation. Technical expert. Reports to PD and CIO.</p>
+
+        <p><strong>Cost & Sourcing Lead:</strong> Owns cost reductions and sourcing decisions (including GCC). Financial and sourcing expertise. Reports to PD, interfaces with CFO and CIO.</p>
+
+        <p><strong>Operating Model Lead:</strong> Owns org design and change management. HR and org design expertise. Reports to PD and CHRO.</p>
+
+        <p><strong>Infrastructure & Architecture Lead:</strong> Owns decisions on cloud migration, data center consolidation, infrastructure strategy. Bridges carve-out and cost workstreams. Reports to CIO and carve-out lead.</p>
+
+        <p><strong>Finance Manager:</strong> Tracks costs across all three domains. Owns budget, forecasting, vendor management. Reports to PD and CFO.</p>
+
+        <p>Key: Weekly sync of these leads ensures decisions in one domain don't create problems in another.</p>
+
+        <div class="callout">
+            <div class="callout-title">The Integration Meeting</div>
+            <p>Every Wednesday at 2 PM: PD, four workstream leads, finance manager, risk manager. 90 minutes. Each lead presents: progress, risks, blockers, decisions needed. The PD's job is not to solve problems (leads own that), but to: (1) identify interdependencies between workstreams, (2) resolve conflicts, (3) make trade-off decisions when necessary. This is where "we can't do A and B in the same timeframe" gets surfaced and resolved, not at the end of the month when it's too late to adjust.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Quick Reference: The Integrated Carve-Out Engagement</h2>
+        <div class="framework">
+            <div class="framework-title">Critical Success Factors for Trifecta Engagements</div>
+            <p><strong>1. Upfront Sequencing Decisions:</strong> What goes first? Usually: (a) operating model design and governance, (b) cost reduction roadmap and sourcing decisions, (c) technology separation plan. These inform each other, but need to be done in parallel with clear decision points.</p>
+            <p><strong>2. Trade-Off Resolution Framework:</strong> When cost targets conflict with carve-out timeline, who decides? The PE sponsor (cost matters most), the CIO (execution matters most), the business (quality matters most)? Define this upfront. Default: PE sponsor decides when there's a conflict.</p>
+            <p><strong>3. GCC Early Start:</strong> If you're offshoring, GCC planning must start in month 1. GCC buildout takes 6-12 months; you can't wait until month 9 and expect results by month 12. Parallel GCC ramp with carve-out execution.</p>
+            <p><strong>4. TSA Strategy Clarity:</strong> What will you do via TSA (temporary, pay-as-you-go) vs. build independent (permanent, capital intensive)? TSA is expensive but fast. Building independent is cheap long-term but slow. Hybrid is usually optimal: TSA for 50% of services during carve-out, build independent for other 50%. Plan the transition from TSA to independent by month 18.</p>
+            <p><strong>5. Integrated Benefits Tracking:</strong> Don't track cost savings separate from operating model FTE reductions separate from carve-out costs. Track the integrated impact: total cost, total FTE, total benefit. One dashboard, one story.</p>
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <a href="p2-m8-delivery-applied.html" class="nav-btn">← Previous: Program Delivery</a>
+        <a href="p3-m2-arch-data-ai.html" class="nav-btn">Next: Architecture + Data + AI →</a>
+    </div>
+</div>
+
+</body>
+</html>

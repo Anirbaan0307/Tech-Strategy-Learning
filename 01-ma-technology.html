@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&A Technology — Carve-outs, Integration & Due Diligence</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #21262d;
+            --border: rgba(255,255,255,0.08);
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #58a6ff;
+            --ma: #f78166;
+            --cost: #79c0ff;
+            --om: #56d364;
+            --arch: #d2a8ff;
+            --cx: #ffa657;
+            --ai: #ff7b72;
+            --sourcing: #e3b341;
+            --delivery: #58a6ff;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: #79b8ff;
+        }
+
+        .nav-breadcrumb {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* HERO SECTION */
+        .hero {
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--surface) 0%, var(--surface2) 100%);
+            border-bottom: 2px solid var(--ma);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(247, 129, 102, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        .hero .accent-bar {
+            width: 60px;
+            height: 5px;
+            background: var(--ma);
+            border-radius: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text);
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* SECTION LAYOUT */
+        section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        section h2::before {
+            content: '';
+            width: 4px;
+            height: 32px;
+            background: var(--ma);
+            border-radius: 2px;
+        }
+
+        /* BIG PICTURE - Deal Lifecycle */
+        .lifecycle-diagram {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .lifecycle-phase {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .lifecycle-phase.phase-1 { border-left: 4px solid var(--ma); }
+        .lifecycle-phase.phase-2 { border-left: 4px solid #d2a8ff; }
+        .lifecycle-phase.phase-3 { border-left: 4px solid #79c0ff; }
+        .lifecycle-phase.phase-4 { border-left: 4px solid #56d364; }
+        .lifecycle-phase.phase-5 { border-left: 4px solid #ffa657; }
+
+        .lifecycle-phase h3 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .lifecycle-phase .phase-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .lifecycle-phase p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .lifecycle-arrow {
+            position: absolute;
+            top: 50%;
+            right: -1.5rem;
+            color: var(--muted);
+            font-size: 1.5rem;
+            z-index: 10;
+        }
+
+        .lifecycle-phase:last-child .lifecycle-arrow {
+            display: none;
+        }
+
+        /* CORE CONCEPTS GRID */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .concept-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .concept-card:hover {
+            border-color: var(--ma);
+            box-shadow: 0 8px 16px rgba(247, 129, 102, 0.1);
+        }
+
+        .concept-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--ma);
+        }
+
+        .concept-card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.8rem;
+            margin-top: 0.5rem;
+        }
+
+        .concept-card p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* FRAMEWORKS */
+        .frameworks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .framework-box {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .framework-box h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--ma);
+        }
+
+        .framework-box ol {
+            list-style: none;
+            counter-reset: item;
+        }
+
+        .framework-box li {
+            counter-increment: item;
+            margin-bottom: 1.2rem;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 0.95rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .framework-box li::before {
+            content: counter(item);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 28px;
+            height: 28px;
+            background: var(--ma);
+            color: var(--bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+
+        /* CONNECTIONS */
+        .connections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .connection-card {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            border-radius: 6px;
+            padding: 1.5rem;
+        }
+
+        .connection-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .connection-card p {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        /* CUTTING EDGE */
+        .cutting-edge-list {
+            display: grid;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .edge-item {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 1rem;
+        }
+
+        .edge-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .edge-item h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 0.3rem;
+        }
+
+        .edge-item p {
+            font-size: 0.9rem;
+            color: var(--muted);
+        }
+
+        /* QUICK REFERENCE TABLE */
+        .reference-section {
+            margin: 2rem 0;
+        }
+
+        .reference-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .reference-table thead {
+            background: var(--surface);
+            border-bottom: 2px solid var(--ma);
+        }
+
+        .reference-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .reference-table td {
+            padding: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 0.9rem;
+            vertical-align: top;
+        }
+
+        .reference-table tr:hover {
+            background: var(--surface);
+        }
+
+        .reference-category {
+            font-weight: 600;
+            color: var(--text);
+            width: 20%;
+        }
+
+        /* FOOTER NAV */
+        .section-nav {
+            background: var(--surface2);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .nav-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            text-align: center;
+            text-decoration: none;
+            color: var(--accent);
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            border-color: var(--ma);
+            box-shadow: 0 4px 12px rgba(247, 129, 102, 0.15);
+        }
+
+        .nav-center {
+            text-align: center;
+        }
+
+        .nav-center a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-center a:hover {
+            color: #79b8ff;
+        }
+
+        .nav-link.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            color: var(--muted);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .lifecycle-diagram {
+                grid-template-columns: 1fr;
+            }
+
+            .lifecycle-arrow {
+                display: none;
+            }
+
+            .nav-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 2rem 1rem;
+            }
+
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* UTILITY */
+        .highlight {
+            color: var(--ma);
+            font-weight: 600;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(247, 129, 102, 0.1);
+            color: var(--ma);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0.25rem;
+        }
+    </style>
+</head>
+<body>
+<style>
+#globalNav{
+  position:sticky;top:0;z-index:999;
+  background:rgba(13,17,23,0.97);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  backdrop-filter:blur(12px);
+}
+#globalNav .gnav-top{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 20px;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+#globalNav .gnav-brand{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}
+#globalNav .gnav-brand span{color:#58a6ff}
+#globalNav .gnav-spacer{flex:1}
+#globalNav .gnav-link{
+  color:#8b949e;text-decoration:none;font-size:12px;
+  padding:4px 10px;border-radius:5px;
+  border:1px solid transparent;transition:all .15s;
+}
+#globalNav .gnav-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+#globalNav .gnav-domains{
+  display:flex;align-items:center;gap:4px;
+  padding:6px 20px;overflow-x:auto;
+  scrollbar-width:none;
+}
+#globalNav .gnav-domains::-webkit-scrollbar{display:none}
+.dn-link{
+  display:flex;align-items:center;gap:5px;
+  color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:6px;
+  border:1px solid transparent;
+  white-space:nowrap;transition:all .15s;
+  flex-shrink:0;
+}
+.dn-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+.dn-icon{font-size:12px}
+</style>
+<nav id="globalNav">
+  <div class="gnav-top">
+    <a href="index.html" class="gnav-brand">Tech Strategy <span>Learning OS</span></a>
+    <div class="gnav-spacer"></div>
+    <a href="index.html" class="gnav-link">🏠 Hub</a>
+    <a href="mindmap.html" class="gnav-link">🗺 Mind Map</a>
+    <a href="learning-plan.html" class="gnav-link">📋 Plan</a>
+  </div>
+  <div class="gnav-domains">
+    <a href="01-ma-technology.html" class="dn-link" style="border-color:#f78166;background:#f7816622;color:#f78166"><span class="dn-icon">🤝</span><span class="dn-label">M&A</span></a><a href="02-it-cost-optimization.html" class="dn-link"><span class="dn-icon">💰</span><span class="dn-label">IT Cost</span></a><a href="03-operating-model.html" class="dn-link"><span class="dn-icon">🏗</span><span class="dn-label">Op Model</span></a><a href="04-enterprise-architecture.html" class="dn-link"><span class="dn-icon">🔷</span><span class="dn-label">Architecture</span></a><a href="05-digital-cx.html" class="dn-link"><span class="dn-icon">✨</span><span class="dn-label">Digital & CX</span></a><a href="06-data-ai-strategy.html" class="dn-link"><span class="dn-icon">🧠</span><span class="dn-label">Data & AI</span></a><a href="07-it-sourcing.html" class="dn-link"><span class="dn-icon">🔗</span><span class="dn-label">Sourcing</span></a><a href="08-program-delivery.html" class="dn-link"><span class="dn-icon">🚀</span><span class="dn-label">Delivery</span></a>
+  </div>
+</nav>
+    <!-- NAVIGATION -->
+    
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="accent-bar"></div>
+            <h1>M&A Technology</h1>
+            <p class="subtitle">Carve-outs, Integration & Due Diligence</p>
+            <p>Master the technology playbook for mergers, acquisitions, and separations. From pre-LOI due diligence to Day 1 readiness and TSA design, understand the critical tech decisions that make or break deals.</p>
+        </div>
+    </section>
+
+    <!-- THE BIG PICTURE -->
+    <section>
+        <h2>The Big Picture</h2>
+        <p style="color: var(--muted); margin-bottom: 2rem;">The M&A deal lifecycle has five technology-critical phases. Each requires different expertise, planning, and risk management.</p>
+        <div class="lifecycle-diagram">
+            <div class="lifecycle-phase phase-1">
+                <h3>Phase 1</h3>
+                <div class="phase-label">Pre-LOI</div>
+                <p>Technology Due Diligence: tech DD, risk flagging, synergy scan</p>
+                <div class="lifecycle-arrow">→</div>
+            </div>
+            <div class="lifecycle-phase phase-2">
+                <h3>Phase 2</h3>
+                <div class="phase-label">Signing to Close</div>
+                <p>Separation/Integration Planning: carve-out plan, Day 1 scope, TSA design</p>
+                <div class="lifecycle-arrow">→</div>
+            </div>
+            <div class="lifecycle-phase phase-3">
+                <h3>Phase 3</h3>
+                <div class="phase-label">Day 1</div>
+                <p>Operational Stability: critical systems continuity, TSA live, reporting intact</p>
+                <div class="lifecycle-arrow">→</div>
+            </div>
+            <div class="lifecycle-phase phase-4">
+                <h3>Phase 4</h3>
+                <div class="phase-label">Stabilize (M1-12)</div>
+                <p>TSA exit, stranded cost removal, quick wins</p>
+                <div class="lifecycle-arrow">→</div>
+            </div>
+            <div class="lifecycle-phase phase-5">
+                <h3>Phase 5</h3>
+                <div class="phase-label">Transform (Y1-3)</div>
+                <p>Integration/separation complete, operating model aligned, synergies realized</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE CONCEPTS -->
+    <section>
+        <h2>Core Concepts</h2>
+        <div class="concepts-grid">
+            <div class="concept-card">
+                <h3>Technology Due Diligence</h3>
+                <p>Assessing the target's tech estate: application portfolio, tech debt, architecture, team quality, contracts/IP, and cybersecurity posture. Red flags: unsupported platforms, key-person dependency, shadow IT.</p>
+            </div>
+            <div class="concept-card">
+                <h3>Carve-out vs Integration</h3>
+                <p>A carve-out separates a business unit from its parent (creates a NewCo); integration combines two entities. Opposite problems: carve-out removes dependencies, integration builds them. Both require Day 1 readiness.</p>
+            </div>
+            <div class="concept-card">
+                <h3>TSA (Transition Service Agreement)</h3>
+                <p>Contract where the parent provides IT services to the NewCo for a defined period after close. Covers: scope of services, duration, pricing, SLAs, and exit triggers. TSAs are expensive—incentive to exit early.</p>
+            </div>
+            <div class="concept-card">
+                <h3>Day 1 Readiness</h3>
+                <p>The minimum viable state to operate independently on Day 1. Not full separation—just enough to legally and operationally function. Requires cutover plan, testing, fallback procedures.</p>
+            </div>
+            <div class="concept-card">
+                <h3>Synergy Assessment</h3>
+                <p>Technology synergies in a deal: (a) cost synergies—IT headcount, vendor consolidation, infrastructure decommission; (b) revenue synergies—cross-sell enabled by integrated CRM, shared data assets. Typical realization: 30-40% Year 1, 80%+ by Year 3.</p>
+            </div>
+            <div class="concept-card">
+                <h3>Stranded Cost</h3>
+                <p>IT costs that remain in the parent after carve-out because they supported the divested entity. Must be identified and eliminated or reallocated. A major issue in large enterprise IT environments with shared services.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- THE FRAMEWORKS -->
+    <section>
+        <h2>The Frameworks</h2>
+        <div class="frameworks-grid">
+            <div class="framework-box">
+                <h3>5R M&A Technology Framework</h3>
+                <ol>
+                    <li><span class="highlight">Retain</span> — Keep running as-is. For applications that are well-built, aligned with strategy, and running efficiently.</li>
+                    <li><span class="highlight">Replace</span> — Swap to standard platform. Migrate custom applications to industry standard solutions.</li>
+                    <li><span class="highlight">Rationalize</span> — Consolidate duplicates. When both entities have the same capability, merge to one platform.</li>
+                    <li><span class="highlight">Retire</span> — Decommission. End-of-life applications with no business value or redundant capability.</li>
+                    <li><span class="highlight">Re-platform</span> — Lift-and-shift to cloud. Move on-premises applications to cloud infrastructure with minimal refactoring.</li>
+                </ol>
+            </div>
+            <div class="framework-box">
+                <h3>TSA Design Principles</h3>
+                <ol>
+                    <li><span class="highlight">MECE Scope</span> — Every service covered, no gaps. Explicit inclusions and exclusions in the schedule.</li>
+                    <li><span class="highlight">Incentivized Exit</span> — Price escalates over time (year 1→2→3). Creates pressure to move off TSA.</li>
+                    <li><span class="highlight">SLA-Driven</span> — Performance obligations clear. Penalties for breach; credits for over-delivery.</li>
+                    <li><span class="highlight">IP-Clean</span> — Data and IP clearly separated. Prevents disputes about ownership and access post-separation.</li>
+                    <li><span class="highlight">Operational Clarity</span> — Owner, contacts, change process, escalation path defined in advance.</li>
+                </ol>
+            </div>
+            <div class="framework-box">
+                <h3>Technology Synergy Value Tree</h3>
+                <ol>
+                    <li><span class="highlight">Cost Synergies:</span> IT headcount consolidation, vendor contract consolidation, infrastructure decommission, real estate savings from shared data centers.</li>
+                    <li><span class="highlight">Revenue Synergies:</span> Cross-sell data enablement via integrated CRM, shared platforms for new markets, digital capabilities amplified across both customer bases.</li>
+                    <li><span class="highlight">Efficiency Synergies:</span> Faster time-to-market via shared tech stack, reduced duplicate development, shared innovation labs.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT CONNECTS -->
+    <section>
+        <h2>How It Connects</h2>
+        <p style="color: var(--muted); margin-bottom: 2rem;">M&A technology doesn't exist in isolation. It intersects with these critical domains:</p>
+        <div class="connections-grid">
+            <div class="connection-card">
+                <h3 style="color: var(--cost);">↔ IT Cost Optimization</h3>
+                <p>Synergy realization IS a cost optimization program. The same tools, benchmarking methods, and vendor rationalization frameworks apply. Synergy targets often drive a 3-5 year cost transformation.</p>
+            </div>
+            <div class="connection-card">
+                <h3 style="color: var(--om);">↔ Operating Model</h3>
+                <p>Carve-outs force a complete org redesign for the NewCo technology function. You're building a new CIO organization from scratch, requiring new reporting lines, new vendor relationships, new governance.</p>
+            </div>
+            <div class="connection-card">
+                <h3 style="color: var(--delivery);">↔ Program Delivery</h3>
+                <p>M&A programs are the most complex program delivery challenges. Managing 50+ workstreams, Day 1 cutover pressure, and stakeholder coordination across buyer and seller requires best-in-class PMO discipline.</p>
+            </div>
+            <div class="connection-card">
+                <h3 style="color: var(--arch);">↔ Enterprise Architecture</h3>
+                <p>Tech DD uncovers architecture risks (incompatible platforms, legacy tech debt). Post-close integration requires architecture decisions about what to keep, consolidate, or retire.</p>
+            </div>
+            <div class="connection-card">
+                <h3 style="color: var(--ai);">↔ Data & AI</h3>
+                <p>Data synergies are often the largest revenue upside. Combined data assets enable new customer insights, predictive models, and cross-sell opportunities. Data governance and integration are often the constraint.</p>
+            </div>
+            <div class="connection-card">
+                <h3 style="color: var(--cx);">↔ CX & Digital</h3>
+                <p>Customer-facing systems are Day 1 priorities. Integrating CRM, commerce platforms, and digital properties while maintaining customer experience is a critical risk.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUTTING EDGE 2025-26 -->
+    <section>
+        <h2>Cutting Edge in 2025–26</h2>
+        <p style="color: var(--muted); margin-bottom: 2rem;">What's happening NOW in M&A technology:</p>
+        <div class="cutting-edge-list">
+            <div class="edge-item">
+                <div class="edge-icon">🤖</div>
+                <div>
+                    <h3>AI-Assisted Due Diligence</h3>
+                    <p>Tools like Kira Systems, Luminance, and Ironclad are compressing contract review from weeks to hours. LLM-powered DD platforms can synthesize 10,000 contracts in a day, flagging risks and synergy opportunities automatically.</p>
+                </div>
+            </div>
+            <div class="edge-item">
+                <div class="edge-icon">🏢</div>
+                <div>
+                    <h3>M&A Integration Platforms</h3>
+                    <p>Emerging category of dedicated M&A tech (DealRoom, Midaxo, Ansarada) that manage the full deal lifecycle with AI-powered workstream tracking, automated status reporting, and risk flagging.</p>
+                </div>
+            </div>
+            <div class="edge-item">
+                <div class="edge-icon">⚙️</div>
+                <div>
+                    <h3>Agentic IMO (Integration Management Office)</h3>
+                    <p>Early adopters are using AI agents to manage integration workstream updates, flag risks, and generate status reports automatically—reducing IMO headcount needs and improving decision velocity.</p>
+                </div>
+            </div>
+            <div class="edge-item">
+                <div class="edge-icon">🔐</div>
+                <div>
+                    <h3>Cyber Due Diligence Elevation</h3>
+                    <p>Post high-profile breaches in acquired companies, cyber DD has become a first-class workstream. Tools like BitSight and SecurityScorecard enable automated cyber risk assessment and scoring.</p>
+                </div>
+            </div>
+            <div class="edge-item">
+                <div class="edge-icon">⚡</div>
+                <div>
+                    <h3>PE-Driven Speed Premium</h3>
+                    <p>PE-backed deals demand faster Day 1 readiness—accelerating from 12-18 month carve-out timelines to 6-9 month targets, enabled by cloud-first separation strategies and modular architecture.</p>
+                </div>
+            </div>
+            <div class="edge-item">
+                <div class="edge-icon">☁️</div>
+                <div>
+                    <h3>Cloud-Native Separation Strategy</h3>
+                    <p>Leading teams are designing carve-outs on cloud from day one—using containers, microservices, and infrastructure-as-code to enable faster, cleaner separations than legacy lift-and-shift.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK REFERENCE -->
+    <section>
+        <h2>Quick Reference</h2>
+        <div class="reference-section">
+            <h3 style="margin-bottom: 1rem; color: var(--text);">Key Terms & Definitions</h3>
+            <table class="reference-table">
+                <thead>
+                    <tr>
+                        <th>Term</th>
+                        <th>Definition</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="reference-category">LOI / SPA</td>
+                        <td>Letter of Intent / Stock Purchase Agreement. LOI is the non-binding expression of intent; SPA is the binding legal document.</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">TSA</td>
+                        <td>Transition Service Agreement. Parent provides IT services to NewCo post-close for a defined period and cost.</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">IMO / SMO</td>
+                        <td>Integration Management Office / Separation Management Office. Governs workstreams and de-risks the integration or carve-out.</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">Day 1</td>
+                        <td>Close date. Minimum viable state to operate independently: critical systems running, TSA live, reporting intact.</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">Stranded Cost</td>
+                        <td>IT spend that remains in parent company after carve-out, allocated to divested entity but not exited.</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">Synergy</td>
+                        <td>Financial benefit realized post-close: cost synergy (savings), revenue synergy (growth), or efficiency synergy (speed/quality).</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">Carve-out</td>
+                        <td>Separation of a business unit from its parent to create a standalone NewCo entity.</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">NewCo</td>
+                        <td>The newly formed/separated company. Required to be independent post-close.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="reference-section">
+            <h3 style="margin-bottom: 1rem; color: var(--text);">Key Deliverables by Phase</h3>
+            <table class="reference-table">
+                <thead>
+                    <tr>
+                        <th>Phase</th>
+                        <th>Key Deliverables</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="reference-category">Pre-LOI</td>
+                        <td>Tech DD report, risk register, synergy assessment, architecture summary</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">Signing to Close</td>
+                        <td>Day 1 readiness checklist, TSA schedule, integration/separation plan, cutover runbook, vendor transition plan</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">Day 1</td>
+                        <td>Operational handoff, TSA SLAs signed, incident response procedures, 24/7 support model</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">Stabilize (M1-12)</td>
+                        <td>Synergy realization dashboard, TSA exit plan, cost baseline, org design for NewCo/updated parent</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">Transform (Y1-3)</td>
+                        <td>Integrated operating model, full synergy achievement, technology roadmap alignment</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="reference-section">
+            <h3 style="margin-bottom: 1rem; color: var(--text);">Questions This Domain Answers</h3>
+            <table class="reference-table">
+                <thead>
+                    <tr>
+                        <th>Strategic Question</th>
+                        <th>How M&A Tech Responds</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="reference-category">"What are we buying?"</td>
+                        <td>Tech DD report: application portfolio, tech debt, architecture risks, team capability, vendor dependencies</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">"What does Day 1 look like?"</td>
+                        <td>Day 1 readiness checklist, cutover plan, critical system continuity, TSA schedule</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">"How do we exit TSAs?"</td>
+                        <td>TSA exit plan: separation roadmap, build vs. buy decisions, timeline, cost impact</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">"Where are the synergies & when?"</td>
+                        <td>Synergy value tree, realization roadmap, workstream dependency map, KPIs and tracking</td>
+                    </tr>
+                    <tr>
+                        <td class="reference-category">"What are the tech risks?"</td>
+                        <td>Risk register: cybersecurity, tech debt, key-person dependency, vendor concentration, architecture gaps</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- FOOTER NAVIGATION -->
+    <section class="section-nav">
+        <div class="nav-grid">
+            <div>
+                <a href="index.html" class="nav-link">← Back to Index</a>
+            </div>
+            <div class="nav-center">
+                <span style="color: var(--muted);">01 of 02</span>
+            </div>
+            <div style="text-align: right;">
+                <a href="02-it-cost-optimization.html" class="nav-link">Next: IT Cost Optimization →</a>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

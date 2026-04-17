@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI-Accelerated M&A Integration | Tech Strategy Learning</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+    #gnav .gsp{flex:1}
+    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    .hero { border-radius: 8px; padding: 40px; margin-bottom: 40px; background: linear-gradient(135deg, #f78166 20%, rgba(247,129,102,0.1) 100%); border: 1px solid rgba(247,129,102,0.3); }
+    .hero-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; background: rgba(247,129,102,0.2); border: 1px solid #f78166; color: #f78166; }
+    .hero h1 { font-size: 2.5em; margin-bottom: 8px; }
+    .hero-meta { display: flex; gap: 20px; margin-bottom: 20px; font-size: 14px; color: #8b949e; }
+
+    .section { margin-bottom: 40px; }
+    .section h2 { font-size: 1.8em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #f78166; color: #f78166; }
+    .section h3 { color: #58a6ff; font-size: 1.2em; margin-top: 20px; margin-bottom: 12px; }
+    .section p { margin-bottom: 14px; color: #e6edf3; }
+    .section strong { color: #79c0ff; }
+
+    .framework { background: #161b22; border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    .grid-item { background: #0d1117; border: 1px solid rgba(255,255,255,0.07); padding: 16px; border-radius: 6px; }
+    .grid-item h4 { margin-bottom: 10px; color: #f78166; }
+    .grid-item p { font-size: 14px; color: #8b949e; }
+
+    .callout { border-left: 3px solid #f78166; padding: 16px; margin: 20px 0; border-radius: 4px; background: rgba(247,129,102,0.05); }
+    .callout-title { font-weight: 600; margin-bottom: 8px; color: #f78166; }
+
+    .timeline-item { background: #161b22; border-left: 3px solid #f78166; padding: 20px; margin-bottom: 16px; border-radius: 4px; }
+    .timeline-title { font-weight: 600; color: #f78166; margin-bottom: 8px; }
+    .timeline-desc { font-size: 14px; color: #8b949e; }
+
+    .footer-nav { display: flex; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.07); }
+    .nav-btn { flex: 1; padding: 12px 16px; background: #161b22; border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; color: #58a6ff; text-align: center; font-size: 14px; }
+    .nav-btn:hover { background: #21262d; }
+
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th { background: #161b22; padding: 10px 14px; text-align: left; font-size: 13px; color: #8b949e; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+
+    .capability-card { background: #161b22; border: 1px solid rgba(247,129,102,0.3); padding: 20px; border-radius: 6px; margin-bottom: 16px; }
+    .capability-title { font-weight: 600; color: #f78166; margin-bottom: 10px; font-size: 1.1em; }
+    .capability-desc { font-size: 14px; color: #8b949e; line-height: 1.6; }
+
+    @media (max-width: 768px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8em; }
+      .section h2 { font-size: 1.4em; }
+    }
+  </style>
+</head>
+<body>
+
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <div class="hero-badge">PHASE 4 — CUTTING EDGE</div>
+    <h1>AI-Accelerated M&A Integration</h1>
+    <div class="hero-meta">
+      <span>📚 Cutting Edge Module 2</span>
+      <span>⏱ 60 minutes</span>
+      <span>🎯 Advanced</span>
+    </div>
+    <p style="margin-top: 20px; font-size: 1.1em;">M&A is fundamentally a process of absorbing massive amounts of information under time pressure and making decisions with incomplete data. AI transforms every phase—from target screening to post-integration—by removing the friction of information processing and enabling faster, more informed decision-making.</p>
+  </div>
+
+  <div class="section">
+    <h2>The M&A AI Revolution</h2>
+    <p>M&A is broken. The traditional process for a large acquisition—$500M+ or higher—spans 12-18 months and costs $50-150M in advisor fees (investment banking, legal, accounting, consulting). Despite this investment, 70% of M&A deals fail to deliver the synergies identified in the investment thesis. The process is slow (too much manual information gathering), expensive (too many highly paid advisors), and failure-prone (too many unknowns remain despite extensive due diligence).</p>
+
+    <p>AI is attacking each of these problems simultaneously. Consider a specific timeline: in the sourcing phase, AI systems can now scan global market data, analyze thousands of potential targets, and score them against your strategic criteria in days rather than months. In due diligence, AI can review 10,000 contracts, analyze organizational structures, assess technology debt, and identify integration risks in weeks rather than months, with fewer lawyers needed. In integration planning, AI can generate hundreds of integration scenarios, model synergy interdependencies, and identify critical path items automatically. In execution, AI provides real-time visibility into integration progress, flags emerging risks, and recommends course corrections.</p>
+
+    <p>The practical impact: a $1B acquisition that traditionally took 18 months and cost $120M in advisors might now be executed in 12 months with $40M in advisors, with better risk identification and faster synergy realization. This is not incremental improvement; it is fundamental reshaping of the M&A economics.</p>
+
+    <p><strong>The M&A lifecycle phases being transformed:</strong> Target sourcing and screening (data analysis), due diligence (document review and analysis), deal structuring (financial modeling), integration planning (workstream decomposition and dependency mapping), carve-out planning (for divestiture deals), people and culture assessment, integration execution (project management and visibility), and synergy realization (outcome tracking).</p>
+  </div>
+
+  <div class="section">
+    <h2>AI in Due Diligence: The Mature Use Case</h2>
+    <p>Due diligence is the most mature AI application in M&A today. The reason: due diligence is fundamentally a document analysis problem. You need to review thousands of contracts, emails, financial statements, organizational charts, and technical documentation, extract relevant information, identify issues, and present findings. This is exactly what AI excels at—at scale, without fatigue, with consistent quality.</p>
+
+    <div class="capability-card">
+      <div class="capability-title">Contract Analysis at Scale</div>
+      <div class="capability-desc">Reviewing 10,000 contracts in days rather than months. AI systems can parse contract language, extract key terms (pricing, SLAs, termination clauses, non-competes), compare against your standard terms, and flag material deviations. Tools like Luminance (trained specifically on legal documents) and Kira Systems (machine learning on contract patterns) are mature products with real traction in large M&A deals. Typical impact: 40-60% reduction in legal team time on contract review.</div>
+    </div>
+
+    <div class="capability-card">
+      <div class="capability-title">Data Room Intelligence</div>
+      <div class="capability-desc">Traditional data rooms are static repositories—you upload documents and lawyers search through them manually. AI-powered data rooms let you ask natural language questions across all documents: "What are our largest customer contracts?", "How many employees would we inherit?", "What regulatory approvals do we need?" The system searches, synthesizes, and answers. This transforms data room from a document dump into an active intelligence tool. Vendors like Ansarada and Virtual Data Room providers are adding these capabilities.</div>
+    </div>
+
+    <div class="capability-card">
+      <div class="capability-title">Technology Assessment Automation</div>
+      <div class="capability-desc">For tech-enabled acquisitions, assessing the tech stack is critical: what platforms does the company use, what technical debt exists, how well architected is the system? Manual tech assessments require weeks of engineering team time. AI systems can now analyze code repositories (GitHub, GitLab), parse architecture diagrams, review infrastructure-as-code (CloudFormation, Terraform), and score technical maturity. This gives you data-driven insight into integration complexity and modernization needs upfront.</div>
+    </div>
+
+    <div class="capability-card">
+      <div class="capability-title">Financial Model Validation</div>
+      <div class="capability-desc">Target companies provide financial models showing projected synergies. AI can validate these models: checking mathematical consistency, stress-testing assumptions, comparing against historical patterns in similar deals, identifying outlier assumptions. This helps you reality-test the seller's synergy claims before committing to the deal.</div>
+    </div>
+
+    <div class="capability-card">
+      <div class="capability-title">HR and Culture Analytics</div>
+      <div class="capability-desc">People risk is a primary reason M&A deals underperform. AI systems can analyze employee surveys, organizational networks (who reports to whom, who collaborates), retention risk (which key people are likely to leave), and cultural compatibility with your organization. By processing historical HR data and survey responses, AI can predict which employees will leave post-close (enabling retention agreements for critical staff) and which teams will struggle with integration.</div>
+    </div>
+
+    <p style="margin-top: 20px;"><strong>Real tools in use:</strong> Luminance (legal document analysis), Kira Systems (contract intelligence), AWS M&A AI Suite (enterprise-specific), Microsoft M&A AI capabilities (integrated into Azure), Relativity (e-discovery with AI), and emerging specialized players. At $1B+ deal size, these tools pay for themselves within weeks through lawyer time savings alone.</p>
+  </div>
+
+  <div class="section">
+    <h2>AI-Powered Integration Planning</h2>
+    <p>After signing, you have 100 days (roughly) to plan the first year of integration. This is chaotic: dozens of integration workstreams (IT, finance, sales, operations, HR, etc.), thousands of decisions to make, complex dependencies across streams, and mounting pressure as day-one close approaches. Traditional approach: hire a Big Four consulting firm for $10-30M to facilitate the process. They create a 100-day plan spreadsheet with 500+ work items. Then day one comes and reality hits.</p>
+
+    <p>AI-powered integration planning inverts this. Rather than top-down planning that doesn't capture ground truth, AI captures the complexity and helps you navigate it. Here is how:</p>
+
+    <div class="timeline-item">
+      <div class="timeline-title">Automated Workstream Generation</div>
+      <div class="timeline-desc">Your deal thesis identified specific synergies (e.g., "eliminate $50M in duplicate overhead", "consolidate to single ERP platform"). AI can decompose these into concrete workstreams: "IT—migrate target's finance system to acquirer's ERP", "Finance—consolidate GL charts of accounts", "HR—rationalize payroll providers", etc. Each workstream gets success metrics, milestones, dependencies, and resource requirements automatically derived from the deal thesis.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-title">Dependency Mapping</div>
+      <div class="timeline-desc">Integration workstreams are not independent. Finance consolidation depends on IT having migrated systems. Sales and customer success teams need product integration defined before they can run customer communications. AI can analyze task dependencies and surface critical path items—the sequence of decisions and work items that determine how fast you can complete integration. This enables you to manage integration in phases rather than hoping everything gets done in parallel.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-title">Synergy Target Decomposition</div>
+      <div class="timeline-desc">Deal models typically show aggregate synergy targets: "$500M in cost synergies by year 2". But this doesn't tell integration leaders what specific actions drive that $500M. AI can work backward from target to action: "To achieve $50M in duplicate overhead reduction, you must: rationalize 3 regional offices, consolidate 2 data centers, eliminate 200 FTEs in finance, and consolidate 4 payroll providers." This transforms abstract targets into specific integration initiatives.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-title">Resource Allocation Optimization</div>
+      <div class="timeline-desc">You have 200 integration leaders across dozens of workstreams. AI can help optimize who does what: based on skills, availability, and time zone considerations, recommend the optimal team structures for each workstream. As priorities shift and unexpected issues surface, AI can recommend resource rebalancing.</div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-title">Risk Identification and Early Warning</div>
+      <div class="timeline-desc">Based on patterns from historical integrations (in your firm and across industry), AI can identify likely risk scenarios: "Large IT integrations in this industry have 40% probability of data migration issues; you should plan for a 2-month delay." "When acquirer and target have different ERP systems, customer data integrity issues emerge in 60% of cases—you should plan for validation." These predictions let you build contingency plans proactively.</div>
+    </div>
+
+    <p style="margin-top: 20px;"><strong>The Digital Integration War Room:</strong> Imagine a real-time dashboard showing: integration progress by workstream (on track / at risk / off track), synergy tracking (is the deal actually delivering on the financial targets?), key decision status (which decisions are still open / resolved), resource utilization (are people overallocated?), and risk status (which risks are surfacing?). AI continuously updates this dashboard based on project management systems (Jira, Asana), financial tracking, and meeting minutes. Integration leaders have instant visibility into the entire program and can adjust course quickly. This is moving from POC into production in 2025-2026.</p>
+  </div>
+
+  <div class="section">
+    <h2>People and Culture Analytics in M&A</h2>
+    <p>The human dimension of M&A is the hardest, least predictable, and most impactful. Integration fails not because systems don't migrate, but because people leave, teams don't collaborate, and cultures clash. Yet this is the dimension where AI is least mature. That is changing.</p>
+
+    <p><strong>Retention Risk Modeling:</strong> Which employees will stay post-close? Which will leave? Who do you absolutely need to retain? AI can analyze historical data: compensation (are we significantly underpaying key people?), tenure (are certain groups more flight risk?), career trajectory (have they been passed over for promotions?), engagement scores (do surveys show disengagement?), skill gaps (does our organization have the capabilities they need?). By analyzing these patterns against historical turnover data, AI can identify high-risk individuals and teams. This enables targeted retention offers for critical people and reduces surprise departures.</p>
+
+    <p><strong>Cultural Compatibility Scoring:</strong> Some acquisitions integrate smoothly; others clash. AI can analyze organizational culture by processing employee surveys, analyzing communication patterns (who talks to whom in Slack/Teams), reviewing leadership assessment data, and examining organizational decision-making patterns. By comparing the target company's culture profile against the acquirer's, you can identify likely friction points and areas that will require explicit integration work (e.g., "target company is very hierarchical; acquirer is flat—this will require deliberate culture bridging").</p>
+
+    <p><strong>Org Design Optimization:</strong> Post-close, you need to design the integrated organization. This is traditionally done by consultants in rooms arguing about structure. AI can help: given your organizational principles (span of control, centralization level, cost targets), AI can generate multiple org design alternatives, model the implications of each, and stress-test against integration complexity. This doesn't replace judgment, but it accelerates the design process and surfaces options humans wouldn't naturally consider.</p>
+
+    <p><strong>Communication Effectiveness Measurement:</strong> During integration, you need regular communication about changes, timeline, progress. AI can analyze whether communication is landing: sentiment analysis of feedback, NLP analysis of comprehension of key messages, monitoring of rumor spread (when incorrect information is circulating). This gives you real-time insight into whether your communication strategy is working and where you need to course-correct.</p>
+
+    <p><strong>Training Needs Identification:</strong> New systems, new processes, new organizational structure—integration requires learning. AI can identify which people need which training based on their roles, skill gaps, and the specific changes affecting them. This moves from "everyone gets general training" to "person X needs hands-on training on system Y because their role is changing significantly."</p>
+
+    <p style="margin-top: 20px;"><strong>The Ethical Dimension:</strong> Using AI for retention risk modeling and organizational change raises fairness questions. Are you treating people at risk of leaving differently because the model flagged them? Are you using cultural compatibility scoring to make discriminatory decisions? These questions require explicit governance: transparency about how algorithms are used, bias auditing, human review of recommendations, and explicit policies about which model outputs drive decisions vs. which are advisory only.</p>
+  </div>
+
+  <div class="section">
+    <h2>Emerging AI-Native M&A Capabilities (2025-2026)</h2>
+    <p>The frontier moves fast. Here is what is just becoming possible:</p>
+
+    <div class="grid-2">
+      <div class="grid-item">
+        <h4>AI Negotiation Support</h4>
+        <p>Real-time analysis of counterproposals during negotiation: "Target's valuation now $50M higher than industry comps suggest; likely overvalued by 15%", "Their proposed earnout target is 20% above historical EBITDA for this business type; recommend countering at 15%". AI analyzes proposals against precedent and helps you calibrate positions during active negotiation.</p>
+      </div>
+      <div class="grid-item">
+        <h4>Predictive Integration Success</h4>
+        <p>Will this deal actually deliver synergies? Machine learning models trained on past deals can predict integration outcomes: "Based on deal characteristics (size, industry, cultural distance, geographic overlap), this deal has 65% probability of delivering 80%+ of identified synergies." This enables you to stress-test deal assumptions before signing.</p>
+      </div>
+      <div class="grid-item">
+        <h4>Autonomous Integration Project Management</h4>
+        <p>AI-assisted project management that reduces administrative overhead: auto-generating status reports from project data, flagging dependencies and risks, recommending priority changes based on progress vs. plan, escalating issues that need human attention.</p>
+      </div>
+      <div class="grid-item">
+        <h4>AI-Driven Carve-Out Planning</h4>
+        <p>For divestiture deals, carving out a business from a larger parent is extraordinarily complex. AI can analyze the target business's dependencies, recommend how to separate systems/processes/teams with minimal disruption, and plan the transition. This is just emerging but critical for portfolio optimization strategies.</p>
+      </div>
+    </div>
+
+    <p style="margin-top: 20px;"><strong>Digital Twins in M&A:</strong> The frontier: creating a computational model of the combined entity before integration begins. You simulate the integration, model customer behavior in the combined company, test operational changes, and identify issues in simulation before they happen in reality. This is computationally complex and only practical for the largest deals, but some advisory firms are experimenting with this for multi-billion dollar transactions.</p>
+  </div>
+
+  <div class="section">
+    <h2>What This Means for M&A Consultants</h2>
+    <p>The M&A consulting industry is in transition. Three tiers of consulting firms are emerging:</p>
+
+    <div class="capability-card">
+      <div class="capability-title">Tier 1: Full-Service Orchestration</div>
+      <div class="capability-desc">Top-tier firms (McKinsey, BCG, Bain, Deloitte) are building AI-powered platforms that orchestrate the entire M&A process: AI handles analysis and workflow automation; human consultants handle judgment, client relationship, and execution. These firms are investing heavily because they see that AI commoditizes the analytical work they've historically charged premium fees for. The future consultant is more like a project manager + strategist than an analyst.</div>
+    </div>
+
+    <div class="capability-card">
+      <div class="capability-title">Tier 2: Specialized Domain Experts</div>
+      <div class="capability-desc">Specialized firms (IT due diligence, integration planning, carve-out expertise) are embedding AI into their core offerings. Their differentiation becomes not "we analyze better" but "we have AI tools specialized for your domain and we know how to use them." These firms thrive by being faster and cheaper than generalists, enabled by AI automation.</div>
+    </div>
+
+    <div class="capability-card">
+      <div class="capability-title">Tier 3: In-House Teams</div>
+      <div class="capability-desc">Large corporations with high M&A frequency (Cisco, Facebook, Amazon, Microsoft in tech; JPMorgan, Goldman in finance) are building internal M&A teams and adopting AI tools directly. They no longer need external consultants for every deal. This structural shift reduces the overall consulting market for M&A in the long run.</div>
+    </div>
+
+    <p style="margin-top: 20px;"><strong>How to Position Yourself:</strong> If you are an M&A consultant, you need to explicitly decide which tier you're targeting and build skills accordingly. Tier 1 requires understanding not just M&A processes but AI orchestration and how to manage AI-human workflows. Tier 2 requires deep domain expertise combined with AI fluency. Either way, you should: (1) get hands-on with AI tools used in M&A (document analysis, integration planning platforms), (2) develop a point of view on which use cases drive real ROI vs. which are hype, (3) learn to evaluate and compare vendors in this space, and (4) be transparent with clients about AI use. Clients appreciate consultants who say "I used AI to accelerate this analysis and here's what it found" more than they appreciate opaque consulting work with hidden AI use.</p>
+  </div>
+
+  <div class="section">
+    <h2>Key Takeaways</h2>
+    <div class="callout">
+      <div class="callout-title">AI is fundamentally changing M&A economics</div>
+      <p>Same-quality M&A (comparable rigor, risk identification) can now be done faster (12 months vs. 18) and cheaper (40-50% of traditional advisor costs). This benefits acquirers and threatens traditional M&A advisory models.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">Due diligence is AI-mature; other phases are emerging</div>
+      <p>Contract analysis, document review, and technology assessment are using proven AI tools today with clear ROI. Integration planning, people analytics, and predictive modeling are emerging capabilities with high value but less maturity.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">People and culture remain the hardest dimension</div>
+      <p>AI can help predict retention risk and cultural compatibility, but the human challenges of integration (managing change, resolving conflicts, aligning teams) still require human judgment and relationship management.</p>
+    </div>
+
+    <div class="callout">
+      <div class="callout-title">M&A advisory is shifting from analysis to orchestration</div>
+      <p>The consultant's value moves from "we do the analysis" to "we orchestrate AI and human effort, manage risk, and drive execution." This requires new skills and a different engagement model.</p>
+    </div>
+  </div>
+
+  <div class="footer-nav">
+    <a href="p4-m1-agentic-ai.html" class="nav-btn">← Previous: Agentic AI in the Enterprise</a>
+    <a href="p4-m3-gcc2.html" class="nav-btn">Next: GCC 2.0: From Cost Center to Value Creator →</a>
+  </div>
+
+</div>
+
+</body>
+</html>

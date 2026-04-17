@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Plan - Tech Strategy Learning OS</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+    #gnav .gsp{flex:1}
+    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+    #gnav .gd::-webkit-scrollbar{display:none}
+    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+
+    .hero {
+      text-align: center;
+      margin-bottom: 60px;
+      padding: 40px 0;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .hero h1 {
+      font-size: 48px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #58a6ff, #79c0ff, #56d364);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: #8b949e;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .paths-section {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 80px;
+    }
+
+    @media (max-width: 768px) {
+      .paths-section { grid-template-columns: 1fr; }
+    }
+
+    .path-card {
+      background: #161b22;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 32px;
+      transition: all .3s;
+    }
+
+    .path-card:hover {
+      background: #21262d;
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .path-icon {
+      font-size: 48px;
+      margin-bottom: 16px;
+    }
+
+    .path-card h2 {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #e6edf3;
+    }
+
+    .path-card p {
+      color: #8b949e;
+      line-height: 1.7;
+    }
+
+    .phase-section {
+      margin-bottom: 80px;
+    }
+
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid rgba(255,255,255,.07);
+    }
+
+    .phase-badge {
+      background: #21262d;
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #58a6ff;
+      white-space: nowrap;
+    }
+
+    .phase-header h2 {
+      font-size: 32px;
+      flex: 1;
+    }
+
+    .phase-description {
+      color: #8b949e;
+      font-size: 16px;
+      margin-bottom: 24px;
+    }
+
+    .modules-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
+    }
+
+    .module-card {
+      background: #161b22;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all .3s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .module-card:hover {
+      background: #21262d;
+      border-color: rgba(255,255,255,.12);
+      transform: translateY(-2px);
+    }
+
+    .module-header {
+      padding: 20px;
+      background: linear-gradient(135deg, rgba(255,255,255,.03), rgba(255,255,255,.01));
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+
+    .module-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      font-size: 12px;
+    }
+
+    .module-num {
+      font-weight: 700;
+      color: #58a6ff;
+    }
+
+    .week-badge {
+      background: rgba(255,255,255,.05);
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #8b949e;
+    }
+
+    .module-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e6edf3;
+      margin-bottom: 8px;
+    }
+
+    .module-domain {
+      font-size: 12px;
+      font-weight: 600;
+      color: #8b949e;
+    }
+
+    .module-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .module-desc {
+      color: #8b949e;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 16px;
+      flex: 1;
+    }
+
+    .module-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #58a6ff;
+      font-weight: 600;
+      font-size: 14px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,.05);
+    }
+
+    .module-cta:hover {
+      color: #79c0ff;
+    }
+
+    .skills-matrix {
+      background: #161b22;
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 12px;
+      padding: 32px;
+      margin-bottom: 40px;
+    }
+
+    .skills-matrix h3 {
+      font-size: 20px;
+      margin-bottom: 24px;
+    }
+
+    .matrix-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+    }
+
+    .skill-item {
+      background: #21262d;
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 16px;
+      border-radius: 8px;
+    }
+
+    .skill-name {
+      font-weight: 700;
+      color: #e6edf3;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .skill-progression {
+      display: flex;
+      gap: 4px;
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255,255,255,.07);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #58a6ff;
+    }
+
+    .footer {
+      text-align: center;
+      padding: 40px 0;
+      border-top: 1px solid rgba(255,255,255,.07);
+      color: #8b949e;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <h1>📚 Your Learning Path</h1>
+    <p>Choose your journey through the 8 domains of technology strategy. Master foundations in 4 weeks or build cross-domain expertise in 11.</p>
+  </div>
+
+  <div class="paths-section">
+    <div class="path-card">
+      <div class="path-icon">🎯</div>
+      <h2>Path A: Domain Deep-Dive</h2>
+      <p>Go deep on one domain at a time. Each of the 8 domains has a dedicated one-pager AND a series of learning modules. Start with a domain relevant to your current project, then layer in complementary domains as your work evolves. Flexible, self-paced, project-aligned.</p>
+    </div>
+    <div class="path-card">
+      <div class="path-icon">🏗</div>
+      <h2>Path B: Phase-Based Curriculum</h2>
+      <p>Follow the 4-phase structured curriculum across all 8 domains. Builds an integrated, cross-domain picture over 11 weeks. You'll develop mental models for how domains interact, understand real constraints, and think like a tech strategy partner. Requires 8-10 hours per week.</p>
+    </div>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-badge">PHASE 1 • WEEKS 1-4</div>
+      <h2>🏛 Foundations</h2>
+    </div>
+    <p class="phase-description">Core concepts and mental models across all 8 domains. You'll build the vocabulary, frameworks, and pattern recognition you'll use in every engagement.</p>
+
+    <div class="modules-grid">
+      <!-- M1: M&A -->
+      <div class="module-card" style="border-left: 4px solid #f78166;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M1</span>
+            <span class="week-badge">Week 1</span>
+          </div>
+          <div class="module-title">M&A Technology Fundamentals</div>
+          <div class="module-domain">🤝 Mergers & Acquisitions</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">The M&A deal lifecycle from pre-LOI through synergy realization. What technology due diligence actually reveals. Integration vs. carve-out. Transition Service Agreements and Day 1 readiness planning.</p>
+          <a href="p1-m1-ma-foundations.html" class="module-cta">Start Module →</a>
+        </div>
+      </div>
+
+      <!-- M2: Cost -->
+      <div class="module-card" style="border-left: 4px solid #79c0ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M2</span>
+            <span class="week-badge">Week 1</span>
+          </div>
+          <div class="module-title">IT Cost Optimization Fundamentals</div>
+          <div class="module-domain">💰 IT Cost Optimization</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Building a Total Cost of Ownership. Application rationalization. Cloud FinOps. Vendor consolidation. Benchmarking and identifying structural savings vs. temporary cuts.</p>
+          <a href="p1-m2-cost-foundations.html" class="module-cta">Start Module →</a>
+        </div>
+      </div>
+
+      <!-- M3: Op Model -->
+      <div class="module-card" style="border-left: 4px solid #56d364;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M3</span>
+            <span class="week-badge">Week 2</span>
+          </div>
+          <div class="module-title">Tech Operating Model Fundamentals</div>
+          <div class="module-domain">🏗 Operating Model</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Organizational archetypes: centralized, federated, hybrid, product-led. Optimal spans and layers. Location strategy economics. The product operating model shift and how it changes funding, governance, roles, and metrics.</p>
+          <a href="p1-m3-opmodel-foundations.html" class="module-cta">Start Module →</a>
+        </div>
+      </div>
+
+      <!-- M4: Architecture -->
+      <div class="module-card" style="border-left: 4px solid #d2a8ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M4</span>
+            <span class="week-badge">Week 2</span>
+          </div>
+          <div class="module-title">Enterprise Architecture Fundamentals</div>
+          <div class="module-domain">🔷 Enterprise Architecture</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">The 4-layer architecture model. Application Portfolio Management and the TIME heatmap. Technical debt quantification. Cloud strategy and the 7Rs. API architecture evolution. Zero Trust security.</p>
+          <a href="p1-m4-arch-foundations.html" class="module-cta">Start Module →</a>
+        </div>
+      </div>
+
+      <!-- M5: CX -->
+      <div class="module-card" style="border-left: 4px solid #ffa657;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M5</span>
+            <span class="week-badge">Week 3</span>
+          </div>
+          <div class="module-title">Digital & CX Strategy Fundamentals</div>
+          <div class="module-domain">✨ Digital CX</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Customer journey mapping. Digital channel economics. CX technology stack: CRM, CDP, CMS, Commerce. Personalization maturity models. The omnichannel challenge. Digital product strategy.</p>
+          <a href="p1-m5-cx-foundations.html" class="module-cta">Start Module →</a>
+        </div>
+      </div>
+
+      <!-- M6: Data & AI -->
+      <div class="module-card" style="border-left: 4px solid #ff7b72;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M6</span>
+            <span class="week-badge">Week 3</span>
+          </div>
+          <div class="module-title">Data & AI Strategy Fundamentals</div>
+          <div class="module-domain">🧠 Data & AI</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">The data value chain. Modern data platforms: Warehouse, Lake, Lakehouse. Data mesh. Analytics operating models. AI/ML maturity: Descriptive to Autonomous. GenAI deployment patterns. Data governance.</p>
+          <a href="p1-m6-data-foundations.html" class="module-cta">Start Module →</a>
+        </div>
+      </div>
+
+      <!-- M7: Sourcing -->
+      <div class="module-card" style="border-left: 4px solid #e3b341;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M7</span>
+            <span class="week-badge">Week 4</span>
+          </div>
+          <div class="module-title">IT Sourcing Fundamentals</div>
+          <div class="module-domain">🔗 IT Sourcing</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">The sourcing spectrum: insource to outsource. Market context (TCS, Infosys, Wipro dominance). GCC economics. Contract models: T&M, Fixed Price, Outcome-based. Hyperscaler partnerships.</p>
+          <a href="p1-m7-sourcing-foundations.html" class="module-cta">Start Module →</a>
+        </div>
+      </div>
+
+      <!-- M8: Delivery -->
+      <div class="module-card" style="border-left: 4px solid #58a6ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M8</span>
+            <span class="week-badge">Week 4</span>
+          </div>
+          <div class="module-title">Program Delivery Fundamentals</div>
+          <div class="module-domain">🚀 Program Delivery</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Why large programs fail (70% failure rate). Program governance. Delivery model selection: Waterfall, Agile, SAFe, Hybrid. Benefits realization. ADKAR change management. RAG reporting and outcomes.</p>
+          <a href="p1-m8-delivery-foundations.html" class="module-cta">Start Module →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-badge">PHASE 2 • WEEKS 5-8</div>
+      <h2>🛠 Applied Frameworks</h2>
+    </div>
+    <p class="phase-description">Frameworks in practice. Each module builds on its Phase 1 foundation with real playbooks, case studies, and detailed how-to guidance.</p>
+
+    <div class="modules-grid">
+      <div class="module-card" style="border-left: 4px solid #f78166;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M1</span>
+            <span class="week-badge">Week 5</span>
+          </div>
+          <div class="module-title">M&A Carve-Out Playbook in Practice</div>
+          <div class="module-domain">🤝 Mergers & Acquisitions</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Real carve-out case study. Separation workstream planning. Clean team approach. TSA negotiation tactics. Divestiture timing and risk mitigation.</p>
+          <a href="p2-m1-ma-applied.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #79c0ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M2</span>
+            <span class="week-badge">Week 5</span>
+          </div>
+          <div class="module-title">The 90-Day Cost Optimization Sprint</div>
+          <div class="module-domain">💰 IT Cost Optimization</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Running a rapid cost optimization engagement. Quick wins. Vendor negotiations. Building business cases. Managing the savings trap.</p>
+          <a href="p2-m2-cost-applied.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #56d364;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M3</span>
+            <span class="week-badge">Week 6</span>
+          </div>
+          <div class="module-title">Designing the Future-State Operating Model</div>
+          <div class="module-domain">🏗 Operating Model</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Operating model design workshops. Balancing centralization and empowerment. Organizational design. Resourcing plans. Transition approach.</p>
+          <a href="p2-m3-opmodel-applied.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #d2a8ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M4</span>
+            <span class="week-badge">Week 6</span>
+          </div>
+          <div class="module-title">Architecture Modernization Business Cases</div>
+          <div class="module-domain">🔷 Enterprise Architecture</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Assessing legacy systems. Modernization approaches and trade-offs. Building ROI models. Platform selection. Migration sequencing.</p>
+          <a href="p2-m4-arch-applied.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #ffa657;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M5</span>
+            <span class="week-badge">Week 7</span>
+          </div>
+          <div class="module-title">From Digital Strategy to Roadmap</div>
+          <div class="module-domain">✨ Digital CX</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Running digital strategy workshops. Building customer-centric roadmaps. Prioritization frameworks. Capability roadmapping. Roadmap governance.</p>
+          <a href="p2-m5-cx-applied.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #ff7b72;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M6</span>
+            <span class="week-badge">Week 7</span>
+          </div>
+          <div class="module-title">AI Use Case Selection & Business Cases</div>
+          <div class="module-domain">🧠 Data & AI</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Identifying high-impact AI opportunities. Use case prioritization. Building AI ROI models. Pilot program design. Operationalization.</p>
+          <a href="p2-m6-data-applied.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #e3b341;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M7</span>
+            <span class="week-badge">Week 8</span>
+          </div>
+          <div class="module-title">Designing an IT Sourcing Strategy</div>
+          <div class="module-domain">🔗 IT Sourcing</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Sourcing strategy workshops. Make vs. buy analysis. Vendor selection. Contract negotiation. Governance design.</p>
+          <a href="p2-m7-sourcing-applied.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #58a6ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M8</span>
+            <span class="week-badge">Week 8</span>
+          </div>
+          <div class="module-title">Running a Complex Program End-to-End</div>
+          <div class="module-domain">🚀 Program Delivery</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Program setup and launch. Managing the first 100 days. Steering committee dynamics. Escalation management. Risk mitigation playbook.</p>
+          <a href="p2-m8-delivery-applied.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-badge">PHASE 3 • WEEKS 9-11</div>
+      <h2>🧩 Cross-Domain Mastery</h2>
+    </div>
+    <p class="phase-description">Integrated thinking. How domains interact in real engagements. You'll see how architecture decisions drive sourcing strategy, how cost optimization conflicts with innovation, and how to balance competing priorities.</p>
+
+    <div class="modules-grid">
+      <div class="module-card" style="border-left: 4px solid #56d364;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M1</span>
+            <span class="week-badge">Week 9</span>
+          </div>
+          <div class="module-title">M&A + Cost + Operating Model</div>
+          <div class="module-domain">🤝💰🏗</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">How to integrate cost optimization with carve-out planning. Designing the post-merger operating model. Synergy realization through operating model design.</p>
+          <a href="p3-m1-ma-cost-opmodel.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #ff7b72;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M2</span>
+            <span class="week-badge">Week 9</span>
+          </div>
+          <div class="module-title">Architecture + Data + AI</div>
+          <div class="module-domain">🔷🧠</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">How architecture decisions enable or constrain data/AI strategy. Data lake vs. warehouse trade-offs. GenAI operationalization requirements.</p>
+          <a href="p3-m2-arch-data-ai.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #ffa657;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M3</span>
+            <span class="week-badge">Week 10</span>
+          </div>
+          <div class="module-title">Digital CX + Operating Model + Delivery</div>
+          <div class="module-domain">✨🏗🚀</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">How CX transformation requires operating model change. Building and running digital product teams. Governance and decision-making for CX initiatives.</p>
+          <a href="p3-m3-cx-delivery.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #79c0ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M4</span>
+            <span class="week-badge">Week 10</span>
+          </div>
+          <div class="module-title">Sourcing + Cost + Operating Model</div>
+          <div class="module-domain">🔗💰🏗</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Sourcing as a lever for cost optimization. How outsourcing affects operating model. Building captive centers strategically.</p>
+          <a href="p3-m4-sourcing-cost.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #58a6ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M5</span>
+            <span class="week-badge">Week 11</span>
+          </div>
+          <div class="module-title">Full Engagement Simulation</div>
+          <div class="module-domain">🎯 Capstone</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">A simulated real engagement integrating all 8 domains. You'll synthesize learning, make trade-off decisions, and present recommendations like a consulting partner.</p>
+          <a href="p3-m5-full-simulation.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 4 -->
+  <div class="phase-section">
+    <div class="phase-header">
+      <div class="phase-badge">PHASE 4 • ONGOING</div>
+      <h2>⚡ Cutting Edge</h2>
+    </div>
+    <p class="phase-description">Emerging topics and advanced applications. These modules go beyond foundational knowledge into the frontier of tech strategy.</p>
+
+    <div class="modules-grid">
+      <div class="module-card" style="border-left: 4px solid #ff7b72;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M1</span>
+            <span class="week-badge">Advanced</span>
+          </div>
+          <div class="module-title">Agentic AI in the Enterprise</div>
+          <div class="module-domain">🧠 Data & AI</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">The shift from AI augmentation to autonomous agents. Agentic architecture patterns. Building and governing autonomous systems at scale.</p>
+          <a href="p4-m1-agentic-ai.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #f78166;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M2</span>
+            <span class="week-badge">Advanced</span>
+          </div>
+          <div class="module-title">AI-Accelerated M&A Integration</div>
+          <div class="module-domain">🤝 Mergers & Acquisitions</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">How AI tools are accelerating due diligence, integration planning, and synergy realization. Emerging best practices in AI-driven M&A.</p>
+          <a href="p4-m2-ai-ma.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #56d364;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M3</span>
+            <span class="week-badge">Advanced</span>
+          </div>
+          <div class="module-title">GCC 2.0: From Cost Center to Value Creator</div>
+          <div class="module-domain">🔗 IT Sourcing</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">The evolution of global capability centers. Beyond labor arbitrage to innovation hubs. Building high-skill centers in emerging markets.</p>
+          <a href="p4-m3-gcc2.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+
+      <div class="module-card" style="border-left: 4px solid #79c0ff;">
+        <div class="module-header">
+          <div class="module-meta">
+            <span class="module-num">M4</span>
+            <span class="week-badge">Advanced</span>
+          </div>
+          <div class="module-title">FinOps 2.0 & AI Cost Management</div>
+          <div class="module-domain">💰 IT Cost Optimization</div>
+        </div>
+        <div class="module-body">
+          <p class="module-desc">Managing the cost explosion from AI workloads. FinOps for generative AI. Building cost discipline at the model layer.</p>
+          <a href="p4-m4-finops2.html" class="module-cta">Coming Soon</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS MATRIX -->
+  <div class="skills-matrix">
+    <h3>📈 Skills Progression Matrix</h3>
+    <p style="color: #8b949e; margin-bottom: 24px;">By module, you'll develop mastery across these key consulting competencies:</p>
+    <div class="matrix-grid">
+      <div class="skill-item">
+        <div class="skill-name">Deal Architecture</div>
+        <div class="skill-progression">
+          <div class="progress-bar"><div class="progress-fill" style="width: 60%;"></div></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Financial Analysis</div>
+        <div class="skill-progression">
+          <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Organizational Design</div>
+        <div class="skill-progression">
+          <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Technology Roadmapping</div>
+        <div class="skill-progression">
+          <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Risk Assessment</div>
+        <div class="skill-progression">
+          <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Stakeholder Management</div>
+        <div class="skill-progression">
+          <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Cross-Domain Synthesis</div>
+        <div class="skill-progression">
+          <div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div>
+        </div>
+      </div>
+      <div class="skill-item">
+        <div class="skill-name">Program Governance</div>
+        <div class="skill-progression">
+          <div class="progress-bar"><div class="progress-fill" style="width: 72%;"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>Tech Strategy Learning OS © 2026 | Self-paced learning for technology consultants</p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,992 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enterprise Architecture | Strategy Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #21262d;
+            --border: rgba(255,255,255,0.08);
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #58a6ff;
+            --c-ma: #f78166;
+            --c-cost: #79c0ff;
+            --c-op: #56d364;
+            --c-arch: #d2a8ff;
+            --c-cx: #ffa657;
+            --c-data: #ff7b72;
+            --c-src: #e3b341;
+            --c-del: #58a6ff;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* TOP NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(to bottom, var(--surface), transparent);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--c-arch);
+            border-color: var(--c-arch);
+            background: rgba(210, 168, 255, 0.1);
+        }
+
+        /* LAYOUT */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--c-arch), #e5d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.5rem;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 5rem 0 3rem;
+            border-bottom: 2px solid var(--c-arch);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            background: linear-gradient(135deg, var(--c-arch), #e5d4ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--muted);
+            margin-bottom: 3rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-chip {
+            background: var(--surface2);
+            border: 2px solid var(--c-arch);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-chip:hover {
+            background: rgba(210, 168, 255, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(210, 168, 255, 0.2);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--c-arch);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        /* BIG PICTURE */
+        .big-picture {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .stack-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stack-layer {
+            background: var(--surface2);
+            border: 2px solid var(--c-arch);
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .stack-layer.layer1 {
+            border-color: #ff6b6b;
+            background: rgba(255, 107, 107, 0.05);
+        }
+
+        .stack-layer.layer2 {
+            border-color: #4ecdc4;
+            background: rgba(78, 205, 196, 0.05);
+        }
+
+        .stack-layer.layer3 {
+            border-color: var(--c-data);
+            background: rgba(255, 123, 114, 0.05);
+        }
+
+        .stack-layer.layer4 {
+            border-color: var(--c-cx);
+            background: rgba(255, 166, 87, 0.05);
+        }
+
+        .layer-num {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2.5rem;
+            font-weight: bold;
+            opacity: 0.15;
+        }
+
+        .layer-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+        }
+
+        .layer-desc {
+            font-size: 1rem;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+        }
+
+        .layer-content {
+            font-size: 0.95rem;
+            color: var(--text);
+        }
+
+        .stack-note {
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-left: 3px solid var(--c-arch);
+            background: rgba(210, 168, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        /* CORE CONCEPTS */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .concept-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--c-arch);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .concept-card:hover {
+            background: var(--surface2);
+            border-color: var(--c-arch);
+            box-shadow: 0 12px 32px rgba(210, 168, 255, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .concept-card h3 {
+            color: var(--c-arch);
+            margin-top: 0;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .concept-card p {
+            margin-bottom: 1rem;
+        }
+
+        .key-insight {
+            background: rgba(210, 168, 255, 0.1);
+            border: 1px solid rgba(210, 168, 255, 0.3);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #e5d4ff;
+            font-weight: 500;
+        }
+
+        /* KEY FRAMEWORKS */
+        .frameworks-container {
+            margin: 2rem 0;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .framework {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .framework h3 {
+            color: var(--c-arch);
+            margin-top: 0;
+        }
+
+        /* Heat Map 2x2 Grid */
+        .heatmap-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+            max-width: 600px;
+        }
+
+        .heatmap-cell {
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            min-height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .high-high {
+            background: rgba(86, 211, 100, 0.2);
+            border: 2px solid #56d364;
+            color: #a4e857;
+        }
+
+        .high-low {
+            background: rgba(255, 166, 87, 0.2);
+            border: 2px solid #ffa657;
+            color: #ffd89b;
+        }
+
+        .low-high {
+            background: rgba(78, 205, 196, 0.2);
+            border: 2px solid #4ecdc4;
+            color: #7ef0e8;
+        }
+
+        .low-low {
+            background: rgba(255, 107, 107, 0.2);
+            border: 2px solid #ff6b6b;
+            color: #ff9999;
+        }
+
+        .heatmap-label {
+            font-size: 0.8rem;
+            margin-top: 0.5rem;
+            opacity: 0.9;
+        }
+
+        .heatmap-axes {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.5rem;
+        }
+
+        /* Technical Debt Invoice */
+        .debt-calculation {
+            background: rgba(210, 168, 255, 0.05);
+            border: 1px solid rgba(210, 168, 255, 0.2);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .debt-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid rgba(210, 168, 255, 0.1);
+        }
+
+        .debt-row:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .debt-label {
+            color: var(--text);
+            font-weight: 600;
+        }
+
+        .debt-value {
+            color: var(--c-arch);
+            text-align: right;
+            font-weight: 600;
+        }
+
+        /* Wave Timeline */
+        .wave-timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .wave {
+            background: var(--surface2);
+            border: 2px solid var(--c-arch);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .wave-num {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--c-arch);
+            margin-bottom: 0.5rem;
+        }
+
+        .wave-timeline-item {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 0.5rem;
+        }
+
+        .wave-timeline-item strong {
+            color: var(--text);
+        }
+
+        /* HOW IT CONNECTS */
+        .connections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .connection-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .connection-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .connection-card p {
+            font-size: 0.95rem;
+        }
+
+        .c-cost { color: var(--c-cost); border-left: 4px solid var(--c-cost); }
+        .c-ma { color: var(--c-ma); border-left: 4px solid var(--c-ma); }
+        .c-data { color: var(--c-data); border-left: 4px solid var(--c-data); }
+        .c-src { color: var(--c-src); border-left: 4px solid var(--c-src); }
+
+        /* CUTTING EDGE */
+        .cutting-edge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .edge-card {
+            background: var(--surface);
+            border: 1px solid var(--c-arch);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--c-arch), #e5d4ff);
+        }
+
+        .edge-card:hover {
+            background: var(--surface2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(210, 168, 255, 0.15);
+        }
+
+        .edge-card h3 {
+            color: var(--c-arch);
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        .edge-card p {
+            font-size: 0.95rem;
+        }
+
+        /* QUICK REFERENCE */
+        .quick-ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .quick-ref-table th,
+        .quick-ref-table td {
+            padding: 1.25rem;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        .quick-ref-table th {
+            background: linear-gradient(135deg, var(--c-arch), #e5d4ff);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .quick-ref-table tr:nth-child(even) {
+            background: rgba(210, 168, 255, 0.03);
+        }
+
+        .quick-ref-table td:first-child {
+            color: var(--c-arch);
+            font-weight: 600;
+            width: 30%;
+        }
+
+        /* FOOTER NAV */
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 0;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-button:hover {
+            color: var(--c-arch);
+            border-color: var(--c-arch);
+            background: rgba(210, 168, 255, 0.1);
+        }
+
+        .nav-center {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .heatmap-grid {
+                max-width: 100%;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+            }
+
+            .nav-center {
+                order: -1;
+            }
+
+            .cutting-edge-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+<style>
+#globalNav{
+  position:sticky;top:0;z-index:999;
+  background:rgba(13,17,23,0.97);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  backdrop-filter:blur(12px);
+}
+#globalNav .gnav-top{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 20px;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+#globalNav .gnav-brand{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}
+#globalNav .gnav-brand span{color:#58a6ff}
+#globalNav .gnav-spacer{flex:1}
+#globalNav .gnav-link{
+  color:#8b949e;text-decoration:none;font-size:12px;
+  padding:4px 10px;border-radius:5px;
+  border:1px solid transparent;transition:all .15s;
+}
+#globalNav .gnav-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+#globalNav .gnav-domains{
+  display:flex;align-items:center;gap:4px;
+  padding:6px 20px;overflow-x:auto;
+  scrollbar-width:none;
+}
+#globalNav .gnav-domains::-webkit-scrollbar{display:none}
+.dn-link{
+  display:flex;align-items:center;gap:5px;
+  color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:6px;
+  border:1px solid transparent;
+  white-space:nowrap;transition:all .15s;
+  flex-shrink:0;
+}
+.dn-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+.dn-icon{font-size:12px}
+</style>
+<nav id="globalNav">
+  <div class="gnav-top">
+    <a href="index.html" class="gnav-brand">Tech Strategy <span>Learning OS</span></a>
+    <div class="gnav-spacer"></div>
+    <a href="index.html" class="gnav-link">🏠 Hub</a>
+    <a href="mindmap.html" class="gnav-link">🗺 Mind Map</a>
+    <a href="learning-plan.html" class="gnav-link">📋 Plan</a>
+  </div>
+  <div class="gnav-domains">
+    <a href="01-ma-technology.html" class="dn-link"><span class="dn-icon">🤝</span><span class="dn-label">M&A</span></a><a href="02-it-cost-optimization.html" class="dn-link"><span class="dn-icon">💰</span><span class="dn-label">IT Cost</span></a><a href="03-operating-model.html" class="dn-link"><span class="dn-icon">🏗</span><span class="dn-label">Op Model</span></a><a href="04-enterprise-architecture.html" class="dn-link" style="border-color:#d2a8ff;background:#d2a8ff22;color:#d2a8ff"><span class="dn-icon">🔷</span><span class="dn-label">Architecture</span></a><a href="05-digital-cx.html" class="dn-link"><span class="dn-icon">✨</span><span class="dn-label">Digital & CX</span></a><a href="06-data-ai-strategy.html" class="dn-link"><span class="dn-icon">🧠</span><span class="dn-label">Data & AI</span></a><a href="07-it-sourcing.html" class="dn-link"><span class="dn-icon">🔗</span><span class="dn-label">Sourcing</span></a><a href="08-program-delivery.html" class="dn-link"><span class="dn-icon">🚀</span><span class="dn-label">Delivery</span></a>
+  </div>
+</nav>
+    
+
+    <div class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <h1>🏛️ Enterprise Architecture</h1>
+            <p class="hero-subtitle">Designing the application, data, and infrastructure layers that enable business capabilities</p>
+            <div class="stats">
+                <div class="stat-chip">
+                    <div class="stat-value">800–1,200</div>
+                    <div class="stat-label">apps in typical enterprise</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-value">30–35%</div>
+                    <div class="stat-label">cloud spend is wasted</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-value">20–40%</div>
+                    <div class="stat-label">IT budget consumed by technical debt</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIG PICTURE -->
+        <section>
+            <h2>🔷 The Big Picture: The 4-Layer Architecture Stack</h2>
+            <p>Most consulting engagements focus on the Application layer — it's where cost and complexity concentrate. But changes cascade across all 4 layers.</p>
+            <div class="big-picture">
+                <div class="stack-layers">
+                    <div class="stack-layer layer4">
+                        <div class="layer-num">4</div>
+                        <div class="layer-title">BUSINESS LAYER</div>
+                        <div class="layer-desc">What the business does</div>
+                        <div class="layer-content">Capabilities, processes, value chains, customer journeys, revenue models</div>
+                    </div>
+
+                    <div class="stack-layer layer3">
+                        <div class="layer-num">3</div>
+                        <div class="layer-title">APPLICATION LAYER</div>
+                        <div class="layer-desc">What runs the business</div>
+                        <div class="layer-content">Systems that automate capabilities (CRM, ERP, billing, digital platforms, integrations)</div>
+                    </div>
+
+                    <div class="stack-layer layer2">
+                        <div class="layer-num">2</div>
+                        <div class="layer-title">DATA LAYER</div>
+                        <div class="layer-desc">What informs decisions</div>
+                        <div class="layer-content">Data flows, governance, quality, warehouses, lakehouses, master data, analytics, AI/ML pipelines</div>
+                    </div>
+
+                    <div class="stack-layer layer1">
+                        <div class="layer-num">1</div>
+                        <div class="layer-title">INFRASTRUCTURE LAYER</div>
+                        <div class="layer-desc">What everything runs on</div>
+                        <div class="layer-content">Cloud (AWS/Azure/GCP), servers, networking, storage, databases, containers, Kubernetes, observability</div>
+                    </div>
+                </div>
+                <div class="stack-note">⚠️ Changes cascade across layers: A migration to cloud (Layer 1) forces data architecture changes (Layer 2), which enable new applications (Layer 3), which unlock new business capabilities (Layer 4).</div>
+            </div>
+        </section>
+
+        <!-- CORE CONCEPTS -->
+        <section>
+            <h2>✅ Core Concepts</h2>
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <h3>Application Portfolio Management</h3>
+                    <p>Cataloguing and scoring every app on <strong>Business Fit</strong> (does it support current strategy?) × <strong>Technical Fitness</strong> (modern, supportable, secure?) × <strong>Cost</strong>. Output: heat map showing rationalization candidates.</p>
+                    <div class="key-insight">🎯 In a typical enterprise, 30–40% of apps are candidates for retirement or consolidation.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Technical Debt</h3>
+                    <p>Four types: <strong>Code debt</strong> (poor quality), <strong>Architecture debt</strong> (monoliths that can't scale), <strong>Platform debt</strong> (unsupported OS/DB/middleware), <strong>Infrastructure debt</strong> (aging hardware/data centers). Quantified as: Remediation Cost + Risk Cost + Opportunity Cost.</p>
+                    <div class="key-insight">🎯 Technical debt typically costs 20–40% of IT budget per year in maintenance — it's a tax on every future initiative.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Cloud Strategy</h3>
+                    <p>Key decisions: <strong>Which cloud</strong> (AWS/Azure/GCP/multi)? <strong>What approach</strong> (lift-and-shift vs re-architect)? <strong>What stays on-prem</strong> (regulated data, mainframe, latency-sensitive)? <strong>Cloud operating model</strong> (FinOps, governance).</p>
+                    <div class="key-insight">🎯 Most enterprises are cloud-first for new workloads — the debate is how fast to migrate the legacy estate, not whether to.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>The 7Rs of Migration</h3>
+                    <p><strong>Retire, Retain, Re-host</strong> (lift-and-shift), <strong>Re-platform</strong> (minor cloud optimizations), <strong>Re-purchase</strong> (SaaS), <strong>Re-architect</strong> (cloud-native redesign), <strong>Re-locate</strong> (move environment). Each R has different cost, speed, and risk.</p>
+                    <div class="key-insight">🎯 Re-host is fastest but gives the least cloud benefit; Re-architect gives the most but takes 3–5× longer.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>API & Integration Architecture</h3>
+                    <p>Four patterns: <strong>Point-to-point</strong> (legacy spaghetti), <strong>ESB/middleware</strong> (hub-and-spoke, 2000s era), <strong>API-first</strong> (modern REST/GraphQL), <strong>Event-driven</strong> (async, real-time). API strategy is now a competitive differentiator.</p>
+                    <div class="key-insight">🎯 Every application rationalization creates an integration cleanup obligation.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Cybersecurity Architecture</h3>
+                    <p><strong>Zero Trust</strong> (never trust, always verify — no implicit trust by network location), <strong>SASE</strong> (cloud-delivered security), <strong>NIST CSF</strong> (Identify/Protect/Detect/Respond/Recover). Cyber is now a first-class architecture workstream.</p>
+                    <div class="key-insight">🎯 Most M&A tech DD now includes mandatory cyber architecture review — post-breach liability from acquired companies is a real risk.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY FRAMEWORKS -->
+        <section>
+            <h2>⚡ Key Frameworks</h2>
+
+            <div class="frameworks-container">
+                <!-- Framework 1: Heat Map -->
+                <div class="framework">
+                    <h3>1. Application Portfolio Heat Map</h3>
+                    <p>2×2 grid: X-axis = Business Fit (Low → High), Y-axis = Technical Fitness (Low → High). Quadrants show rationalization strategy.</p>
+                    <div class="heatmap-grid">
+                        <div class="heatmap-cell high-high">
+                            <div>Invest &<br>Grow</div>
+                            <div class="heatmap-label">High Business Fit<br>High Technical Fitness</div>
+                        </div>
+                        <div class="heatmap-cell high-low">
+                            <div>Modernize<br>— Priority</div>
+                            <div class="heatmap-label">High Business Fit<br>Low Technical Fitness</div>
+                        </div>
+                        <div class="heatmap-cell low-high">
+                            <div>Repurpose<br>or Divest</div>
+                            <div class="heatmap-label">Low Business Fit<br>High Technical Fitness</div>
+                        </div>
+                        <div class="heatmap-cell low-low">
+                            <div>Retire</div>
+                            <div class="heatmap-label">Low Business Fit<br>Low Technical Fitness</div>
+                        </div>
+                    </div>
+                    <div class="heatmap-axes">
+                        <div>← Business Fit →</div>
+                        <div style="text-align: right;">Technical Fitness ↑</div>
+                    </div>
+                </div>
+
+                <!-- Framework 2: Technical Debt Invoice -->
+                <div class="framework">
+                    <h3>2. Technical Debt Cost Calculation</h3>
+                    <p><strong>Formula:</strong> Total Debt Cost = Remediation Cost + (Risk Probability × Business Impact) + (Blocked Features × Annual Value Per Feature)</p>
+                    <div class="debt-calculation">
+                        <div class="debt-row">
+                            <div class="debt-label">Code Remediation</div>
+                            <div class="debt-value">$2.5M</div>
+                        </div>
+                        <div class="debt-row">
+                            <div class="debt-label">Architecture Modernization</div>
+                            <div class="debt-value">$4.2M</div>
+                        </div>
+                        <div class="debt-row">
+                            <div class="debt-label">Risk Cost (Security/Compliance)</div>
+                            <div class="debt-value">$1.8M</div>
+                        </div>
+                        <div class="debt-row">
+                            <div class="debt-label">Blocked Feature Value (Annual)</div>
+                            <div class="debt-value">$3.5M</div>
+                        </div>
+                        <div class="debt-row" style="border-bottom: 2px solid rgba(210, 168, 255, 0.3); padding-top: 1rem; margin-bottom: 0.5rem;">
+                            <div class="debt-label" style="font-size: 1.1rem;">TOTAL 3-YEAR DEBT COST</div>
+                            <div class="debt-value" style="font-size: 1.2rem;">$11.5M</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 1rem; color: var(--text);"><strong>The CFO needs a number, not a tech assessment.</strong> This translates debt into business impact.</p>
+                </div>
+
+                <!-- Framework 3: Wave Timeline -->
+                <div class="framework">
+                    <h3>3. Cloud Migration Wave Plan</h3>
+                    <p>Phased approach de-risking cloud migration across 4–5 years. Each wave builds on lessons from prior waves.</p>
+                    <div class="wave-timeline">
+                        <div class="wave">
+                            <div class="wave-num">Wave 0</div>
+                            <div class="wave-timeline-item"><strong>0–3 months</strong></div>
+                            <div class="wave-timeline-item">Foundation: landing zone, FinOps, governance</div>
+                        </div>
+                        <div class="wave">
+                            <div class="wave-num">Wave 1</div>
+                            <div class="wave-timeline-item"><strong>3–9 months</strong></div>
+                            <div class="wave-timeline-item">Low-risk apps: dev/test, web, SaaS</div>
+                        </div>
+                        <div class="wave">
+                            <div class="wave-num">Wave 2</div>
+                            <div class="wave-timeline-item"><strong>9–24 months</strong></div>
+                            <div class="wave-timeline-item">Core workloads: business apps, databases</div>
+                        </div>
+                        <div class="wave">
+                            <div class="wave-num">Wave 3+</div>
+                            <div class="wave-timeline-item"><strong>24–48 months</strong></div>
+                            <div class="wave-timeline-item">Complex/regulated: mainframe, real-time</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT CONNECTS -->
+        <section>
+            <h2>🌐 How It Connects</h2>
+            <p>Enterprise Architecture intersects with these other domains in ways that drive strategy and investment.</p>
+            <div class="connections">
+                <div class="connection-card c-cost">
+                    <h4>IT Cost Optimization</h4>
+                    <p>App rationalization IS a cost program — retiring apps eliminates run cost immediately. Cloud migration enables FinOps optimization.</p>
+                </div>
+                <div class="connection-card c-ma">
+                    <h4>M&A Technology</h4>
+                    <p>Tech DD is fundamentally an architecture review. Integration decisions (which system survives?) are architecture decisions.</p>
+                </div>
+                <div class="connection-card c-data">
+                    <h4>Data & AI Strategy</h4>
+                    <p>The data architecture (lakehouse, mesh) lives inside the enterprise architecture. AI workloads require specific infra and API patterns.</p>
+                </div>
+                <div class="connection-card c-src">
+                    <h4>IT Sourcing</h4>
+                    <p>Cloud decisions transform the sourcing model — replacing data center hardware management and infra outsourcing with cloud-native governance.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUTTING EDGE -->
+        <section>
+            <h2>⭐ Cutting Edge 2025–26</h2>
+            <div class="cutting-edge-grid">
+                <div class="edge-card">
+                    <h3>1. Composable Architecture / MACH</h3>
+                    <p>Microservices, API-first, Cloud-native, Headless — the MACH pattern is the new standard for customer-facing systems. <strong>Gartner:</strong> organizations using composable architecture will outpace competition by 80% in new feature implementation speed.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>2. Platform Engineering & IDPs</h3>
+                    <p>Internal Developer Platforms (Backstage, Port, Cortex) abstract cloud infrastructure complexity. Developers self-serve environments in minutes vs weeks. Emerging standard for Fortune 500 engineering orgs.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>3. AI-Powered Portfolio Analysis</h3>
+                    <p>LeanIX, Ardoq, and ServiceNow now use AI to auto-map application dependencies, flag rationalization candidates, and generate modernization recommendations — compressing 8-week APM exercises into days.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>4. FinOps for AI/GPU Workloads</h3>
+                    <p>GPU infrastructure and LLM API costs (GPT-4 at $0.03/1K tokens at scale = millions/month) are now major architecture cost decisions. New discipline: AI FinOps — choosing between on-prem GPU, cloud GPU instances, or managed inference APIs.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>5. Sovereign Cloud & Data Residency</h3>
+                    <p>EU AI Act, GDPR, and US CLOUD Act are forcing architecture choices around data sovereignty — European-controlled cloud regions, on-prem LLM deployments (Llama, Mistral), and encrypted enclaves for regulated data.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>6. Green Architecture</h3>
+                    <p>ESG mandates driving cloud consolidation for carbon reduction. Azure, AWS, GCP now provide carbon dashboards. Architecture choices (region selection, compute efficiency, workload scheduling) directly impact Scope 3 emissions reporting.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK REFERENCE -->
+        <section>
+            <h2>📋 Quick Reference</h2>
+            <table class="quick-ref-table">
+                <thead>
+                    <tr>
+                        <th>Key Terms</th>
+                        <th>Key Deliverables</th>
+                        <th>Client Questions This Answers</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>APM / Heat Map</td>
+                        <td>Application portfolio heat map</td>
+                        <td>How many of our apps should we retire?</td>
+                    </tr>
+                    <tr>
+                        <td>Technical Debt</td>
+                        <td>Technical debt assessment</td>
+                        <td>What's our technical debt costing us?</td>
+                    </tr>
+                    <tr>
+                        <td>7Rs / Cloud Migration</td>
+                        <td>Cloud migration roadmap</td>
+                        <td>Should we go multi-cloud?</td>
+                    </tr>
+                    <tr>
+                        <td>MACH / Composable</td>
+                        <td>Architecture principles</td>
+                        <td>How long will cloud migration take?</td>
+                    </tr>
+                    <tr>
+                        <td>Zero Trust / SASE</td>
+                        <td>Security architecture review</td>
+                        <td>What's our API strategy?</td>
+                    </tr>
+                    <tr>
+                        <td>ESB / API-First</td>
+                        <td>Modernization business case</td>
+                        <td>Where are our biggest security architecture risks?</td>
+                    </tr>
+                    <tr>
+                        <td>TOGAF / EA Governance</td>
+                        <td>Wave plan & migration runbook</td>
+                        <td>How do we improve architecture quality?</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- FOOTER NAV -->
+        <section style="border-bottom: none; padding: 3rem 0 2rem;">
+            <div class="footer-nav">
+                <a href="03-operating-model.html" class="nav-button">← Tech Operating Model</a>
+                <div class="nav-center">
+                    <a href="index.html" style="color: var(--c-arch); text-decoration: none; font-weight: 600;">Back to Hub</a>
+                </div>
+                <a href="05-digital-cx.html" class="nav-button">Digital & CX Strategy →</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>

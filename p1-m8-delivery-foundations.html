@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Program Delivery Fundamentals - Tech Strategy Learning</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+    #gnav .gsp{flex:1}
+    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+    #gnav .gd::-webkit-scrollbar{display:none}
+    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    .hero { margin-bottom: 40px; padding: 40px; background: linear-gradient(135deg, rgba(88,166,255,.1), rgba(88,166,255,.05)); border: 1px solid rgba(88,166,255,.15); border-radius: 12px; }
+    .badge { display: inline-block; background: rgba(88,166,255,.2); color: #58a6ff; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+    .hero h1 { font-size: 42px; margin-bottom: 16px; color: #e6edf3; }
+    .objectives { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    @media (max-width: 768px) { .objectives { grid-template-columns: 1fr; } }
+    .objective-item { background: rgba(255,255,255,.03); padding: 12px; border-radius: 8px; border-left: 3px solid #58a6ff; font-size: 14px; }
+    .time-estimate { color: #8b949e; font-size: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); }
+    .section { margin-bottom: 48px; }
+    .section-title { font-size: 28px; font-weight: 700; margin-bottom: 20px; color: #e6edf3; padding-bottom: 12px; border-bottom: 2px solid rgba(88,166,255,.3); }
+    .concept-box { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; margin-bottom: 24px; border-radius: 8px; border-left: 4px solid #58a6ff; }
+    .concept-title { font-size: 18px; font-weight: 700; color: #e6edf3; margin-bottom: 12px; }
+    .concept-text { color: #8b949e; line-height: 1.8; margin-bottom: 12px; }
+    .concept-text:last-child { margin-bottom: 0; }
+    .diagram { background: #21262d; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin: 24px 0; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.8; color: #58a6ff; overflow-x: auto; }
+    .mistakes-list { background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.2); padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+    .mistake-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .mistake-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .mistake-title { color: #58a6ff; font-weight: 700; margin-bottom: 6px; }
+    .mistake-text { color: #8b949e; font-size: 14px; }
+    .quick-ref { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+    .quick-ref h4 { color: #e6edf3; font-size: 16px; margin-bottom: 12px; font-weight: 700; }
+    .quick-ref ul { list-style: none; margin-left: 0; }
+    .quick-ref li { color: #8b949e; font-size: 14px; margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .quick-ref li:before { content: "•"; color: #58a6ff; position: absolute; left: 0; }
+    .nav-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
+    .nav-link { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 16px; border-radius: 8px; text-align: center; transition: all .3s; }
+    .nav-link:hover { background: #21262d; border-color: rgba(255,255,255,.12); }
+    .nav-label { color: #8b949e; font-size: 12px; display: block; margin-bottom: 8px; }
+    .nav-title { color: #e6edf3; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <span class="badge">PHASE 1 • WEEK 4 • 50 MIN</span>
+    <h1>🚀 Program Delivery Fundamentals</h1>
+    <div class="objectives">
+      <div class="objective-item">Understand why 70% of large IT programs fail and root causes</div>
+      <div class="objective-item">Design governance structures that enable fast, good decisions</div>
+      <div class="objective-item">Select delivery models: Waterfall, Agile, SAFe, Hybrid</div>
+      <div class="objective-item">Master benefits realization and change management fundamentals</div>
+    </div>
+    <div class="time-estimate">💡 Estimated time: 50 minutes | Self-paced</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🎯 Why This Matters</div>
+    <p style="color: #8b949e; line-height: 1.8; margin-bottom: 16px;">
+      All the great strategy in the world means nothing if you can't execute it. 70% of large IT programs fail to deliver on time and budget (McKinsey research). Average cost overrun: 45%. Average schedule slip: 7 months. Root causes: poor governance (slow decisions), unrealistic planning (optimism bias), scope creep (requirements grow), weak change management (users don't adopt).
+    </p>
+    <p style="color: #8b949e; line-height: 1.8;">
+      Your ability to design programs that actually deliver, manage complexity, and drive user adoption separates good consultants from great ones. This module teaches the fundamentals.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🧠 Core Concepts</div>
+
+    <div class="concept-box">
+      <div class="concept-title">1. Why Large Programs Fail: Root Causes</div>
+      <div class="concept-text">
+        <strong>Poor Governance (40% of failures):</strong> Decision-making is slow or at wrong level. A program needs approval to add resources. Decision bounces through steering committee for 2 months. By then, the moment has passed. Result: cost overruns, schedule slips.
+      </div>
+      <div class="concept-text">
+        <strong>Scope Creep (30% of failures):</strong> Requirements grow during execution. Initial scope: "implement new ERP." Six months in: "we also want new reporting, mobile app, supply chain visibility." Original $50M budget balloons to $100M. Original 3-year timeline becomes 5 years.
+      </div>
+      <div class="concept-text">
+        <strong>Unrealistic Planning (35% of failures):</strong> Optimism bias during planning. "We can definitely migrate 500 applications in 18 months." Reality: 18 months moves 200 applications. Teams systematically under-estimate complexity, effort, and risk.
+      </div>
+      <div class="concept-text">
+        <strong>Change Management Gaps (25% of failures):</strong> Users don't adopt new systems. A company implements beautiful new software. Users keep using the old workaround. No business value realization. Classic example: CRM implementation where sales teams enter fake data into the system but continue using spreadsheets.
+      </div>
+      <div class="concept-text">
+        <strong>Key Insight:</strong> These aren't technology failures. They're program management failures. The best technology in the world fails if the program management is weak.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">2. Program Governance: Decision-Making Structures</div>
+      <div class="concept-text">
+        <strong>Steering Committee:</strong> Senior executives who make high-level decisions (approve major scope changes, resolve cross-functional issues, approve budget increases). Meets monthly. Decisions made in 1-2 days, not weeks.
+      </div>
+      <div class="concept-text">
+        <strong>Program Management Office (PMO):</strong> Central hub managing the program. Not doing the work (that's workstreams), but coordinating the work, tracking progress, managing risks, facilitating decisions. Good PMO is invisible (things just work). Bad PMO is a bottleneck.
+      </div>
+      <div class="concept-text">
+        <strong>Workstreams:</strong> Parallel work streams (e.g., infrastructure, applications, data migration, change management, training). Each stream has a workstream lead. Streams work in parallel, coordinate at integration points.
+      </div>
+      <div class="concept-text">
+        <strong>RACI Design:</strong> Who is Responsible, Accountable, Consulted, Informed for each decision/task? Clear RACI prevents decision delays.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">3. Delivery Model Selection: When to Use What</div>
+      <div class="concept-text">
+        <strong>Waterfall:</strong> Linear: requirements → design → build → test → deploy. Best for: stable requirements, compliance-heavy work, infrastructure projects. Assumes requirements don't change. Problems: slow, big bang risk (if something's wrong, you find out at the end).
+      </div>
+      <div class="concept-text">
+        <strong>Agile/Scrum:</strong> Iterative: work in 2-week sprints, demo every sprint, gather feedback, adjust. Best for: evolving requirements, product development, digital initiatives. Problems: hard for large distributed teams, requires product owner presence, not great for fixed-price contracts.
+      </div>
+      <div class="concept-text">
+        <strong>SAFe (Scaled Agile):</strong> Agile for large programs (50+ people, multiple teams). Uses PI Planning (Program Increment Planning every 10 weeks), cross-team dependencies, portfolio management. Best for: large transformations with multiple teams.
+      </div>
+      <div class="concept-text">
+        <strong>Hybrid:</strong> Most real programs use this. High-level requirements via waterfall (knowing what we need to build), delivery via agile (how we build it), governance structure adapts. Pure waterfall is rare. Pure agile at 500+ people is rare.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">4. Benefits Realization: Turning Projects Into Value</div>
+      <div class="concept-text">
+        <strong>The Benefits Hierarchy:</strong> Financial benefits (hard savings: headcount reduction, license elimination, cost elimination), Operational benefits (cost/efficiency improvements: faster processing, fewer errors), Strategic benefits (growth, market share, competitive advantage).
+      </div>
+      <div class="concept-text">
+        <strong>The Problem:</strong> Most programs don't track benefits post-launch. You implement a new system, go live, hand off to operations. Did you realize the benefits? Nobody knows. Programs typically realize 30-50% of projected benefits because: (1) business changes direction, (2) users don't adopt as expected, (3) implementation was partial.
+      </div>
+      <div class="concept-text">
+        <strong>Benefits Tracking:</strong> Build a benefits register (what benefits do we expect, how do we measure them, when, who owns). Assign an owner to each benefit. Track quarterly. Actively manage to realize benefits (if a benefit isn't being realized, what do we do about it?).
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">5. ADKAR Change Management Model</div>
+      <div class="concept-text">
+        <strong>Awareness:</strong> People understand why change is happening. What problem are we solving? Why is it important? Communicate early, repeatedly, from leaders.
+      </div>
+      <div class="concept-text">
+        <strong>Desire:</strong> People want to change. What's in it for them? How does this improve their work? Engage key influencers (respected people who will champion change).
+      </div>
+      <div class="concept-text">
+        <strong>Knowledge:</strong> People know how to work in the new way. Training, documentation, hands-on practice. Most training is forgotten in 2 weeks without reinforcement.
+      </div>
+      <div class="concept-text">
+        <strong>Ability:</strong> People can actually do the new work. Support (super-users, helpdesk, documentation) is critical first 90 days post-launch.
+      </div>
+      <div class="concept-text">
+        <strong>Reinforcement:</strong> Sustain the change. Celebrate wins. Reinforce desired behaviors. Without reinforcement, people revert to old ways.
+      </div>
+      <div class="concept-text">
+        <strong>Key Insight:</strong> Change management is 60% of program success. Underestimate it at your peril.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">6. RAG Reporting and Outcomes Tracking</div>
+      <div class="concept-text">
+        <strong>Red-Amber-Green (RAG) Status:</strong> Green (on track), Amber (at risk, corrective action planned), Red (off track, escalation needed). Most programs report status. But reporting status and fixing status are different. A program says "Red: cost is 20% over budget." What are you doing about it? That's the important conversation.
+      </div>
+      <div class="concept-text">
+        <strong>Reporting Antipatterns:</strong> Programs report activities instead of outcomes ("we completed 500 of 1,000 tests"). But are you actually ready to go live? They report schedule percentage ("we're 60% done") but provide no clarity on remaining risks. Good reporting: are we on track to deliver value? What are the top 3 risks? What decisions do we need from steering committee?
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📊 Key Frameworks</div>
+
+    <div class="diagram">
+PROGRAM GOVERNANCE STRUCTURE
+
+┌─────────────────────────────────────┐
+│  STEERING COMMITTEE (Monthly)        │
+│  (CFO, COO, CIO, BU Heads)          │
+│  Decisions: Budget, Major Scope,     │
+│  Escalations, Strategic Direction    │
+└────────────────┬────────────────────┘
+                 │
+┌────────────────▼────────────────────┐
+│  PROGRAM MANAGEMENT OFFICE (Weekly)  │
+│  (Program Director, PM, Controller)  │
+│  Coordinates workstreams,            │
+│  Manages risks, Tracks progress      │
+└────────────────┬────────────────────┘
+         │       │       │       │
+    ┌────▼─┐ ┌──▼──┐ ┌──▼──┐ ┌─▼────┐
+    │Infra │ │Apps │ │Data │ │CM&T  │
+    │Stream│ │ WS  │ │ WS  │ │ WS   │
+    └──────┘ └─────┘ └─────┘ └──────┘
+   (Workstream parallel execution)
+
+Key Principle:
+- Fast decisions (steering: 1-2 days, not weeks)
+- Parallel workstreams (5x faster than sequential)
+- Clear RACI (no ambiguity on decisions)
+- Risk focus (what can kill the program?)
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌍 Real-World Application</div>
+    <div class="concept-box">
+      <div class="concept-title">Example: Large ERP Implementation Program</div>
+      <div class="concept-text">
+        A $3B manufacturing company is implementing a new ERP (replacing legacy system). Scope: 5 plants, 500 users, $100M budget, 3-year timeline. High complexity: plants have different configurations, integration with supply chain systems required, parallel execution with ongoing operations.
+      </div>
+      <div class="concept-text">
+        <strong>Governance Setup:</strong> Steering committee (CFO, COO, Plant GMs, CIO) meets monthly. PMO of 8 people. Workstreams: Infrastructure, Applications, Data Migration, Supply Chain Integration, Change Management.
+      </div>
+      <div class="concept-text">
+        <strong>Delivery Model:</strong> Hybrid approach. Waterfall for enterprise requirements (finance, compliance). Agile for plant-specific customizations. SAFe governance with quarterly planning.
+      </div>
+      <div class="concept-text">
+        <strong>Benefits Tracking:</strong> Expected benefits: $50M in cost savings (reduced headcount, process efficiency), $20M in supply chain optimization (better demand forecasting). Benefits register tracks progress quarterly. Ownership: CFO for financial benefits, VP Supply Chain for supply chain benefits.
+      </div>
+      <div class="concept-text">
+        <strong>Change Management:</strong> ADKAR phases: Awareness (communicate why ERP is needed), Desire (show how plants will benefit), Knowledge (training on new system), Ability (super-user support first 90 days), Reinforcement (celebrate successes, reinforce behaviors).
+      </div>
+      <div class="concept-text">
+        <strong>Outcome:</strong> Program delivers on time, on budget, benefits are realized. Why? Strong governance, parallel execution, clear change management, benefits tracking.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⚠ Common Mistakes</div>
+    <div class="mistakes-list">
+      <div class="mistake-item">
+        <div class="mistake-title">1. Underestimating Complexity (Optimism Bias)</div>
+        <div class="mistake-text">
+          Teams confidently say "we can migrate 500 applications in 18 months." Reality: average speed is 2-3 apps/month (dependency issues, data quality problems, user training time). 500 apps = 200+ months, not 18. Build in realistic buffers.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">2. Governance Too Slow</div>
+        <div class="mistake-text">
+          Steering committee meets quarterly. Program needs approval for workstream decision. Decision delayed 3 months. Cost: $5M+ in delayed benefit realization. Steering should meet monthly for large programs.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">3. Ignoring Change Management</div>
+        <div class="mistake-text">
+          Focus entirely on technical delivery. Launch day comes. Users don't know how to use the system. No adoption. Benefits not realized. Change management isn't optional. Budget 20-30% of program cost for it.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">4. No Scope Control</div>
+        <div class="mistake-text">
+          Every request for change is approved. Scope grows 50-100% over planning. Budget balloons. Schedule slips 18+ months. Implement Change Control Board. Every scope change goes through formal assessment: impact to cost/schedule? If impact is high, requires steering approval.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔖 Quick Reference Card</div>
+
+    <div class="quick-ref">
+      <h4>Delivery Model Selection Criteria</h4>
+      <ul>
+        <li><strong>Waterfall:</strong> Stable requirements, compliance, infrastructure</li>
+        <li><strong>Agile:</strong> Evolving requirements, digital, product development</li>
+        <li><strong>SAFe:</strong> Large programs (50+ people, multiple teams)</li>
+        <li><strong>Hybrid:</strong> Most real programs (enterprise requirements + agile execution)</li>
+      </ul>
+    </div>
+
+    <div class="quick-ref">
+      <h4>ADKAR Change Management Phases</h4>
+      <ul>
+        <li><strong>Awareness:</strong> Why change? Communicate early, repeatedly</li>
+        <li><strong>Desire:</strong> Why should I care? Engage influencers</li>
+        <li><strong>Knowledge:</strong> How do I do this? Training, documentation</li>
+        <li><strong>Ability:</strong> Can I do this? Support, reinforcement</li>
+        <li><strong>Reinforcement:</strong> Sustain change. Celebrate wins</li>
+      </ul>
+    </div>
+
+    <div class="quick-ref">
+      <h4>Program Success Factors</h4>
+      <ul>
+        <li>Strong governance (fast decisions)</li>
+        <li>Realistic planning (pad estimates 30-50%)</li>
+        <li>Scope control (Change Control Board)</li>
+        <li>Change management (budget 20-30% of program cost)</li>
+        <li>Benefits tracking (measure and actively manage)</li>
+        <li>Risk management (identify top risks, mitigation plans)</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🚀 Next Steps</div>
+    <p style="color: #8b949e; margin-bottom: 24px;">
+      You've completed Phase 1! You now have foundations across all 8 domains. In Phase 2, you'll apply these concepts to real programs: design delivery strategies, build governance structures, drive benefits realization.
+    </p>
+    <p style="color: #8b949e;">
+      <strong>Congratulations on completing Phase 1 Foundations!</strong>
+    </p>
+  </div>
+
+  <div class="nav-footer">
+    <a href="p1-m7-sourcing-foundations.html" class="nav-link">
+      <span class="nav-label">← PREV MODULE</span>
+      <span class="nav-title">IT Sourcing</span>
+    </a>
+    <a href="learning-plan.html" class="nav-link">
+      <span class="nav-label">BACK TO</span>
+      <span class="nav-title">Learning Plan</span>
+    </a>
+    <a href="learning-plan.html" class="nav-link">
+      <span class="nav-label">PHASE 2 →</span>
+      <span class="nav-title">Applied Frameworks</span>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program Delivery | Tech Strategy Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #21262d;
+            --border: rgba(255,255,255,0.08);
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #58a6ff;
+            --accent-light: rgba(88, 166, 255, 0.1);
+            --accent-border: rgba(88, 166, 255, 0.3);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* STICKY NAV */
+        nav.sticky-top {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(180deg, var(--surface) 0%, rgba(22,27,34,0.95) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav.sticky-top .nav-left {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav.sticky-top a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        nav.sticky-top a:hover {
+            color: var(--accent);
+        }
+
+        nav.sticky-top .nav-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        nav.sticky-top .nav-right a {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        nav.sticky-top .nav-right a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--accent-light) 0%, transparent 100%),
+                        linear-gradient(to bottom, var(--surface) 0%, var(--bg) 100%);
+            border-bottom: 1px solid var(--accent-border);
+            padding: 4rem 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #79c0ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-chip {
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        /* SECTION */
+        section {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        /* BIG PICTURE - LIFECYCLE */
+        .lifecycle-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 3rem 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .lifecycle {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .lifecycle-stage {
+            background: var(--surface2);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 4px;
+            text-align: center;
+            position: relative;
+        }
+
+        .lifecycle-stage h4 {
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+
+        .lifecycle-stage p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .lifecycle-stage::after {
+            content: '→';
+            position: absolute;
+            right: -1.75rem;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 300;
+        }
+
+        .lifecycle-stage:last-child::after {
+            content: '';
+        }
+
+        .lifecycle-center {
+            background: linear-gradient(135deg, var(--accent-light) 0%, transparent 100%);
+            border: 2px solid var(--accent-border);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text);
+            font-style: italic;
+            margin-top: 2rem;
+        }
+
+        /* CARDS */
+        .grid-3x2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(88, 166, 255, 0.1);
+        }
+
+        .card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .key-insight {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--text);
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* FRAMEWORKS */
+        .frameworks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .framework-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .governance-tiers {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .tier {
+            background: var(--surface2);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .tier h5 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .tier p {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin: 0.25rem 0;
+        }
+
+        .rag-report {
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-top: 1.5rem;
+        }
+
+        .rag-status {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            align-items: center;
+        }
+
+        .rag-chip {
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .rag-chip.red {
+            background: rgba(248, 81, 73, 0.2);
+            color: #f85149;
+            border: 1px solid rgba(248, 81, 73, 0.3);
+        }
+
+        .rag-chip.amber {
+            background: rgba(255, 154, 158, 0.2);
+            color: #ff9a9e;
+            border: 1px solid rgba(255, 154, 158, 0.3);
+        }
+
+        .rag-chip.green {
+            background: rgba(91, 206, 118, 0.2);
+            color: #5bce76;
+            border: 1px solid rgba(91, 206, 118, 0.3);
+        }
+
+        .rag-report h6 {
+            color: var(--text);
+            font-size: 0.9rem;
+            margin-bottom: 0.75rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .rag-report h6:first-child {
+            margin-top: 0;
+        }
+
+        .rag-item {
+            font-size: 0.8rem;
+            color: var(--muted);
+            padding: 0.4rem 0;
+        }
+
+        .benefits-chain {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+            font-size: 0.9rem;
+        }
+
+        .chain-box {
+            background: var(--surface2);
+            padding: 1rem;
+            border-radius: 6px;
+            border-left: 3px solid var(--accent);
+            flex: 1;
+            min-width: 130px;
+            text-align: center;
+        }
+
+        .chain-box strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .chain-box p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.8rem;
+        }
+
+        .chain-arrow {
+            font-size: 1.5rem;
+            color: var(--accent);
+        }
+
+        /* CONNECTION CARDS */
+        .connections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .connection-card {
+            background: var(--surface);
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .connection-card h4 {
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .connection-card.ma { border-color: #f78166; }
+        .connection-card.ma h4 { color: #f78166; }
+
+        .connection-card.model { border-color: #56d364; }
+        .connection-card.model h4 { color: #56d364; }
+
+        .connection-card.cx { border-color: #ffa657; }
+        .connection-card.cx h4 { color: #ffa657; }
+
+        .connection-card.data { border-color: #ff7b72; }
+        .connection-card.data h4 { color: #ff7b72; }
+
+        /* CUTTING EDGE */
+        .cutting-edge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cutting-edge-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cutting-edge-card::before {
+            content: '✨';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .cutting-edge-card h4 {
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .cutting-edge-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* QUICK REFERENCE */
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .reference-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .reference-section h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .reference-section ul {
+            list-style: none;
+        }
+
+        .reference-section li {
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reference-section li:last-child {
+            border-bottom: none;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            margin-top: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .bottom-nav a:hover {
+            color: #79c0ff;
+        }
+
+        .bottom-nav .nav-center {
+            text-align: center;
+        }
+
+        .bottom-nav .nav-center a {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-stats { flex-direction: column; }
+            .stat-chip { min-width: auto; }
+            .lifecycle { grid-template-columns: 1fr; }
+            .lifecycle-stage::after { display: none; }
+            .grid-3x2 { grid-template-columns: 1fr; }
+            nav.sticky-top { flex-direction: column; gap: 1rem; }
+            .bottom-nav { flex-direction: column; gap: 1rem; }
+            .benefits-chain { flex-direction: column; }
+            .chain-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+<style>
+#globalNav{
+  position:sticky;top:0;z-index:999;
+  background:rgba(13,17,23,0.97);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  backdrop-filter:blur(12px);
+}
+#globalNav .gnav-top{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 20px;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+#globalNav .gnav-brand{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}
+#globalNav .gnav-brand span{color:#58a6ff}
+#globalNav .gnav-spacer{flex:1}
+#globalNav .gnav-link{
+  color:#8b949e;text-decoration:none;font-size:12px;
+  padding:4px 10px;border-radius:5px;
+  border:1px solid transparent;transition:all .15s;
+}
+#globalNav .gnav-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+#globalNav .gnav-domains{
+  display:flex;align-items:center;gap:4px;
+  padding:6px 20px;overflow-x:auto;
+  scrollbar-width:none;
+}
+#globalNav .gnav-domains::-webkit-scrollbar{display:none}
+.dn-link{
+  display:flex;align-items:center;gap:5px;
+  color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:6px;
+  border:1px solid transparent;
+  white-space:nowrap;transition:all .15s;
+  flex-shrink:0;
+}
+.dn-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+.dn-icon{font-size:12px}
+</style>
+<nav id="globalNav">
+  <div class="gnav-top">
+    <a href="index.html" class="gnav-brand">Tech Strategy <span>Learning OS</span></a>
+    <div class="gnav-spacer"></div>
+    <a href="index.html" class="gnav-link">🏠 Hub</a>
+    <a href="mindmap.html" class="gnav-link">🗺 Mind Map</a>
+    <a href="learning-plan.html" class="gnav-link">📋 Plan</a>
+  </div>
+  <div class="gnav-domains">
+    <a href="01-ma-technology.html" class="dn-link"><span class="dn-icon">🤝</span><span class="dn-label">M&A</span></a><a href="02-it-cost-optimization.html" class="dn-link"><span class="dn-icon">💰</span><span class="dn-label">IT Cost</span></a><a href="03-operating-model.html" class="dn-link"><span class="dn-icon">🏗</span><span class="dn-label">Op Model</span></a><a href="04-enterprise-architecture.html" class="dn-link"><span class="dn-icon">🔷</span><span class="dn-label">Architecture</span></a><a href="05-digital-cx.html" class="dn-link"><span class="dn-icon">✨</span><span class="dn-label">Digital & CX</span></a><a href="06-data-ai-strategy.html" class="dn-link"><span class="dn-icon">🧠</span><span class="dn-label">Data & AI</span></a><a href="07-it-sourcing.html" class="dn-link"><span class="dn-icon">🔗</span><span class="dn-label">Sourcing</span></a><a href="08-program-delivery.html" class="dn-link" style="border-color:#58a6ff;background:#58a6ff22;color:#58a6ff"><span class="dn-icon">🚀</span><span class="dn-label">Delivery</span></a>
+  </div>
+</nav>
+    <!-- STICKY NAV -->
+    
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">🚀 Program Delivery</h1>
+            <p class="hero-subtitle">From idea to value: governance, execution, risk management, and ensuring technology investments deliver real business outcomes</p>
+            <div class="hero-stats">
+                <div class="stat-chip">70% of large IT programs fail on time/budget</div>
+                <div class="stat-chip">Top cause: unclear governance & scope</div>
+                <div class="stat-chip">Agile programs deliver 3× faster than waterfall</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIG PICTURE -->
+    <section>
+        <h2>🎯 The Big Picture: Program Delivery Lifecycle</h2>
+        <div class="lifecycle-container">
+            <p style="color: var(--muted); margin-bottom: 2rem;">A program's journey from conception to value realization follows five critical stages:</p>
+
+            <div class="lifecycle">
+                <div class="lifecycle-stage">
+                    <h4>1️⃣ INITIATE</h4>
+                    <p>Define scope, governance, team, business case, charter</p>
+                </div>
+                <div class="lifecycle-stage">
+                    <h4>2️⃣ PLAN</h4>
+                    <p>Workstreams, dependencies, resources, risks, roadmap</p>
+                </div>
+                <div class="lifecycle-stage">
+                    <h4>3️⃣ EXECUTE</h4>
+                    <p>Sprints/phases, status, comms, risk management</p>
+                </div>
+                <div class="lifecycle-stage">
+                    <h4>4️⃣ CONTROL</h4>
+                    <p>Change control, scope, budget, benefits tracking</p>
+                </div>
+                <div class="lifecycle-stage">
+                    <h4>5️⃣ CLOSE</h4>
+                    <p>Benefits realization, lessons learned, handover</p>
+                </div>
+            </div>
+
+            <div class="lifecycle-center">
+                💡 The secret of delivery is not methodology — it's governance, communication, and relentless dependency management. Technology is the easy part.
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE CONCEPTS -->
+    <section>
+        <h2>📚 Core Concepts</h2>
+        <div class="grid-3x2">
+            <div class="card">
+                <h4>Program Governance</h4>
+                <p>The structural system for decision-making: Steering Committee (executive sponsors, direction + escalation), Program Board (workstream leads, PMO, decisions), Working Groups (topic-specific). RACI frameworks, escalation paths, and cadences are critical.</p>
+                <div class="key-insight">80% of program failures trace back to governance gaps — either decisions aren't made fast enough or aren't at the right level.</div>
+            </div>
+
+            <div class="card">
+                <h4>Delivery Model Selection</h4>
+                <p>Waterfall (sequential, stable requirements), Agile/Scrum (2-week sprints, evolving requirements), SAFe (multiple teams, PI Planning), Hybrid (waterfall for infrastructure, agile for applications). Best programs use hybrid deliberately.</p>
+                <div class="key-insight">No single methodology fits all workstreams — the best programs use hybrid approaches deliberately based on function.</div>
+            </div>
+
+            <div class="card">
+                <h4>Benefits Realization</h4>
+                <p>Ensuring technology investments deliver promised outcomes. Benefits hierarchy: Financial (cost, revenue) → Operational (efficiency, speed) → Strategic (capability, competitive position). Need owners, baselines, tracking, and realization timelines.</p>
+                <div class="key-insight">85% of programs track outputs delivered — fewer than 30% track whether business outcomes were actually realized.</div>
+            </div>
+
+            <div class="card">
+                <h4>Change Management</h4>
+                <p>Driving organizational adoption. ADKAR Model: Awareness (why) → Desire (want to) → Knowledge (how to) → Ability (can) → Reinforcement (sustain). Stakeholder mapping, communication, training, champion networks are critical.</p>
+                <div class="key-insight">Technology implementations fail from the people side 70% of the time, not the technology side.</div>
+            </div>
+
+            <div class="card">
+                <h4>Risk Management</h4>
+                <p>Identifying, assessing, mitigating program risks: Schedule (delays), Resource (departure, skill gaps), Technical (integration, migration), Commercial (vendor, contract), Stakeholder (disengagement), External (regulatory, market). Risk heat map: Probability × Impact.</p>
+                <div class="key-insight">Risks that kill programs are rarely on the register — they're the emerging risks no one wanted to escalate.</div>
+            </div>
+
+            <div class="card">
+                <h4>Day 1 Readiness</h4>
+                <p>In M&A/transformation contexts, ensuring an organization is operationally ready for go-live. Day 1 checklist: systems operational, reporting intact, processes tested, staff trained, fallback procedures, comms sent. Requires dress rehearsals.</p>
+                <div class="key-insight">Day 1 is the most dangerous moment. 90% of Day 1 failures were predictable in the prior 2 weeks.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY FRAMEWORKS -->
+    <section>
+        <h2>🛠️ Key Frameworks</h2>
+        <div class="frameworks-grid">
+            <div class="framework-box">
+                <h3>Program Governance Structure</h3>
+                <p style="color: var(--muted); margin-bottom: 1.5rem; font-size: 0.95rem;">Three-tier model for decision-making and escalation:</p>
+                <div class="governance-tiers">
+                    <div class="tier">
+                        <h5>🎯 Tier 1: Steering Committee</h5>
+                        <p><strong>Cadence:</strong> Monthly</p>
+                        <p><strong>Attendees:</strong> Executive sponsors, key stakeholders</p>
+                        <p><strong>Decisions:</strong> Strategic direction, major escalations, budget/resource allocation</p>
+                    </div>
+                    <div class="tier">
+                        <h5>📊 Tier 2: Program Board</h5>
+                        <p><strong>Cadence:</strong> Weekly/Bi-weekly</p>
+                        <p><strong>Attendees:</strong> Workstream leads, PMO, functional leads</p>
+                        <p><strong>Decisions:</strong> Issue resolution, dependency management, scope changes</p>
+                    </div>
+                    <div class="tier">
+                        <h5>⚙️ Tier 3: Workstream Teams</h5>
+                        <p><strong>Cadence:</strong> Daily/Weekly</p>
+                        <p><strong>Attendees:</strong> Delivery teams, technical leads</p>
+                        <p><strong>Decisions:</strong> Progress, blockers, task allocation, technical choices</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="framework-box">
+                <h3>RAG Status Reporting</h3>
+                <p style="color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem;">Red/Amber/Green framework for executive visibility:</p>
+                <div class="rag-report">
+                    <div class="rag-status">
+                        <span>Overall Status:</span>
+                        <div class="rag-chip amber">AMBER</div>
+                    </div>
+                    <h6>📅 Schedule</h6>
+                    <div class="rag-item">Status: <strong>AMBER</strong> | Critical Path: 2 weeks behind on Data Migration</div>
+                    <h6>💰 Budget</h6>
+                    <div class="rag-item">Status: <strong>GREEN</strong> | Burn Rate: $2.3M/month (on forecast)</div>
+                    <h6>⚠️ Top Risks</h6>
+                    <div class="rag-item">1. Integration testing reveals 40 defects (Owner: Dev Lead)</div>
+                    <div class="rag-item">2. 3 key resources at risk of departure (Owner: HR/PMO)</div>
+                    <div class="rag-item">3. Vendor SLA misses could delay cutover (Owner: Vendor Mgmt)</div>
+                    <h6>🚨 Top Issues</h6>
+                    <div class="rag-item">1. Training completion 65% vs. 95% target (Due: Week 3)</div>
+                    <div class="rag-item">2. Stakeholder sign-off on cutover plan pending (Due: Week 1)</div>
+                </div>
+            </div>
+
+            <div class="framework-box">
+                <h3>Benefits Realization Map</h3>
+                <p style="color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem;">Connecting technology to business outcomes:</p>
+                <div class="benefits-chain">
+                    <div class="chain-box">
+                        <strong>Technology</strong>
+                        <p>Deploy AI Customer Service Agent</p>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-box">
+                        <strong>Process</strong>
+                        <p>Reduce handling time per ticket</p>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-box">
+                        <strong>Capability</strong>
+                        <p>Faster resolution, lower cost/contact</p>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-box">
+                        <strong>Business Outcome</strong>
+                        <p>Improved NPS + 40% CS cost reduction</p>
+                    </div>
+                    <div class="chain-arrow">→</div>
+                    <div class="chain-box">
+                        <strong>Financial</strong>
+                        <p>$12M annual savings</p>
+                    </div>
+                </div>
+                <p style="color: var(--muted); font-size: 0.85rem; margin-top: 1rem; font-style: italic;">This is the logic chain CFOs care about — connect technology to CFO-friendly numbers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT CONNECTS -->
+    <section>
+        <h2>🔗 How It Connects</h2>
+        <div class="connections-grid">
+            <div class="connection-card ma">
+                <h4>M&A Technology</h4>
+                <p>M&A integrations and carve-outs are the most complex program delivery challenges — IMO setup, Day 1 pressure, and multi-workstream dependency management all require elite program delivery discipline.</p>
+            </div>
+            <div class="connection-card model">
+                <h4>Tech Operating Model</h4>
+                <p>An operating model transformation (product model shift, org redesign) is a 12–24 month program requiring all the delivery discipline covered here.</p>
+            </div>
+            <div class="connection-card cx">
+                <h4>Digital & CX Strategy</h4>
+                <p>Digital transformation programs have the highest failure rate — primarily due to poor governance, unclear benefits ownership, and underestimating change management investment.</p>
+            </div>
+            <div class="connection-card data">
+                <h4>Data & AI Strategy</h4>
+                <p>87% of ML models never reach production. The bottleneck is delivery discipline — MLOps, governance, and stakeholder adoption, not algorithm quality.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUTTING EDGE -->
+    <section>
+        <h2>🚀 Cutting Edge 2025–26</h2>
+        <div class="cutting-edge-grid">
+            <div class="cutting-edge-card">
+                <h4>AI-Powered PMO</h4>
+                <p>AI tools for program management: Microsoft Copilot for Project (auto-generating status reports from transcripts), Asana AI (risk prediction), Notion AI (workstream summaries). PMO teams reporting 40–60% reduction in administrative effort.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Continuous Value Delivery (CVD)</h4>
+                <p>Moving beyond "big bang" releases to continuous delivery of business value in small increments. Requires investment in DevOps/CI-CD infrastructure and benefits tracking cadence.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Product-Led Transformation</h4>
+                <p>Traditional PMO structures being replaced by product portfolio management — persistent product teams with ongoing OKRs replacing waterfall transformation programs with defined end dates.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Agile at Scale — Beyond SAFe</h4>
+                <p>SAFe was dominant 2018–2023, but organizations simplifying to lighter approaches (LeSS, Spotify model, custom hybrid). Trend: fewer ceremonies, more outcomes, AI-assisted sprint planning.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Digital Twins for Program Planning</h4>
+                <p>Using digital twin concepts + AI to predict schedule risks, resource bottlenecks, and cost overruns before they occur. ServiceNow and Planview building this into PPM platforms.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Outcome Contracts with SI Partners</h4>
+                <p>Systems integrators (Accenture, Deloitte, McKinsey) being pushed toward outcome-based contracts — paid on benefits realized, not hours delivered. Changes incentive structure fundamentally.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK REFERENCE -->
+    <section>
+        <h2>📋 Quick Reference</h2>
+        <div class="reference-grid">
+            <div class="reference-section">
+                <h4>Key Terms</h4>
+                <ul>
+                    <li>PMO, IMO, RACI, RAG Status</li>
+                    <li>PI Planning (SAFe)</li>
+                    <li>SAFe, LeSS, Agile</li>
+                    <li>ADKAR Model</li>
+                    <li>Benefits Realization</li>
+                    <li>Change Management</li>
+                    <li>Day 1 Readiness</li>
+                    <li>Critical Path</li>
+                    <li>Dependency Management</li>
+                </ul>
+            </div>
+            <div class="reference-section">
+                <h4>Key Deliverables</h4>
+                <ul>
+                    <li>Program charter & vision</li>
+                    <li>Governance structure & RACI</li>
+                    <li>Integrated program plan</li>
+                    <li>Risk register & mitigation</li>
+                    <li>Status report templates</li>
+                    <li>Benefits realization framework</li>
+                    <li>Change management plan</li>
+                    <li>Day 1 readiness checklist</li>
+                    <li>Lessons learned report</li>
+                </ul>
+            </div>
+            <div class="reference-section">
+                <h4>Client Questions This Answers</h4>
+                <ul>
+                    <li>Why is this program falling behind?</li>
+                    <li>How do we ensure benefits realization?</li>
+                    <li>What governance structure do we need?</li>
+                    <li>How do we manage dependencies?</li>
+                    <li>What does good reporting look like?</li>
+                    <li>How do we drive user adoption?</li>
+                    <li>What's our Day 1 readiness?</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <a href="07-it-sourcing.html">← IT Sourcing & Vendors</a>
+        <div class="nav-center">
+            <a href="index.html">🏠</a>
+        </div>
+        <a href="index.html">Back to Hub →</a>
+    </div>
+</body>
+</html>

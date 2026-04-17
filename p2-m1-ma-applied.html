@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M&A Carve-Out Playbook in Practice</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+        a { color: #58a6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .hero { background: linear-gradient(135deg, #f78166 20%, rgba(247, 129, 102, 0.1) 100%); border: 1px solid rgba(247, 129, 102, 0.3); border-radius: 8px; padding: 40px; margin-bottom: 40px; }
+        .hero-badge { display: inline-block; background: rgba(247, 129, 102, 0.2); border: 1px solid #f78166; color: #f78166; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+        .hero h1 { font-size: 2.5em; margin-bottom: 8px; color: #f78166; }
+        .hero-meta { display: flex; gap: 20px; margin-bottom: 20px; font-size: 14px; color: #8b949e; }
+        .hero-objectives { margin-top: 20px; }
+        .hero-objectives h3 { color: #e6edf3; margin-bottom: 10px; font-size: 14px; }
+        .hero-objectives ul { margin-left: 20px; }
+        .hero-objectives li { margin-bottom: 8px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #f78166; font-size: 1.8em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .section h3 { color: #58a6ff; font-size: 1.2em; margin-top: 20px; margin-bottom: 12px; }
+        .section p { margin-bottom: 14px; color: #e6edf3; }
+        .section strong { color: #79c0ff; }
+        .framework { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
+        .framework-title { color: #f78166; font-size: 1.1em; font-weight: 600; margin-bottom: 16px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .grid-item { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; border-radius: 6px; }
+        .grid-item h4 { color: #f78166; margin-bottom: 10px; }
+        .grid-item p { font-size: 14px; color: #8b949e; }
+        .callout { background: rgba(247, 129, 102, 0.05); border-left: 3px solid #f78166; padding: 16px; margin: 20px 0; border-radius: 4px; }
+        .callout-title { color: #f78166; font-weight: 600; margin-bottom: 8px; }
+        .code-block { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; margin: 20px 0; border-radius: 6px; overflow-x: auto; font-size: 13px; font-family: monospace; color: #79c0ff; }
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-marker { position: absolute; left: -10px; top: 0; width: 20px; height: 20px; background: #f78166; border: 2px solid #0d1117; border-radius: 50%; }
+        .timeline-item h4 { color: #f78166; margin-bottom: 8px; }
+        .table-wrapper { overflow-x: auto; margin: 20px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: #161b22; color: #f78166; padding: 12px; text-align: left; border: 1px solid rgba(255, 255, 255, 0.07); }
+        td { padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.07); }
+        tr:nth-child(even) { background: rgba(247, 129, 102, 0.02); }
+        .footer-nav { display: flex; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+        .nav-btn { flex: 1; padding: 12px 16px; background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; color: #58a6ff; text-align: center; font-size: 14px; }
+        .nav-btn:hover { background: #21262d; }
+        #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+        #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+        #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+        #gnav .gsp{flex:1}
+        #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+        #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+        #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+        .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+        .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    </style>
+</head>
+<body>
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="hero">
+        <div class="hero-badge">PHASE 2 — APPLIED FRAMEWORKS</div>
+        <h1>M&A Carve-Out Playbook in Practice</h1>
+        <div class="hero-meta">
+            <span>📅 Week 3-4</span>
+            <span>⏱ 90 minutes</span>
+            <span>🎯 Advanced</span>
+        </div>
+        <div class="hero-objectives">
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Execute a technology carve-out from conception to Day 1 cutover</li>
+                <li>Structure complex separation projects across identity, network, ERP, and customer systems</li>
+                <li>Run a Transition Services Agreement (TSA) scoping workshop like a senior partner</li>
+                <li>Build a synergy quantification model that passes PE sponsor due diligence</li>
+                <li>Recognize and mitigate common carve-out surprises before they derail the schedule</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Why This Matters in Client Engagements</h2>
+        <p>M&A carve-out is the single most complex technology engagement type. A PE firm acquires a division from a larger parent; your job is to separate 12-24 months of technology integration work into 9-12 months of hypercompressed execution. This is where strategy meets execution, where the CFO's acquisition model meets the CIO's technical reality, and where a single missed shared service can blow a deal apart.</p>
+        <p>The stakes are enormous. A $500M acquisition that assumes $8M of annual IT cost reduction needs that reduction realized on Day 1—not Day 400. The target company's finance system is integrated with the parent's. Customer data runs through parent-owned data centers. Every email address is on the parent's domain. The network backbone is shared. You must unwind all of this while the business is being run, during the busiest post-acquisition period when the CEO is demanding 100-day priorities and the CFO is auditing every consulting dollar. This module teaches you to navigate that chaos systematically.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Carve-Out Engagement Structure</h2>
+        <p>A successful technology carve-out breaks into seven core workstreams, each with distinct technical, organizational, and timeline constraints. Understanding how these interact is the fundamental skill that separates senior consultants from those who execute tasks in isolation.</p>
+
+        <h3>Workstream 1: Identity & Access Management</h3>
+        <p>This is always the critical path. The target company needs its own Active Directory domain and user access governance on Day 1. Most PE-backed carve-outs must separate from the parent's domain architecture within 12 months, meaning you're building a new IAM infrastructure while supporting 5,000+ employees and maintaining access during the transition. Start with an inventory of all identity systems: how many systems does the target company integrate with? SAP, Workday, Salesforce, ServiceNow, legacy mainframe applications? Each integration point becomes a migration workstream. SAP migrations alone can take 6-9 months and represent $2-4M in cost. The good news: identity separation is one of the cleanest technical separations you can execute. The bad news: get it wrong and you lock employees out of critical systems on Day 1.</p>
+
+        <h3>Workstream 2: Network & Data Center</h3>
+        <p>Most target companies run on parent infrastructure. You must decide: do you migrate to cloud (AWS, Azure), lease new data center capacity, or move to the parent's backlog IT estate (older, cheaper data centers in secondary locations)? This decision drives 18-24 months of execution and represents 15-25% of the total carve-out cost. The network separation is particularly complex. Many PE-owned companies consolidate operations post-acquisition (sales from multiple offices, customer service centers, manufacturing plants). You're not just separating from the parent—you're potentially re-platforming the entire network, which intersects with every other workstream. Budget 6-9 months for network design and 3-6 months for implementation. This is typically a $3-8M workstream.</p>
+
+        <h3>Workstream 3: Email & Collaboration</h3>
+        <p>The target company needs its own email domain and tenant by Day 1. This is usually straightforward (Microsoft 365 tenant creation takes days), but the data migration is not. Years of emails are archived on the parent system. You need to migrate without disrupting business operations. Most companies use a "follow the sun" approach: migrate Americas users during their night, Europe users on their evening, Asia the next morning. This still takes 4-8 weeks and requires extensive user testing and support. Budget 15-20% of IT staff effort for the first month post-cutover on email troubleshooting.</p>
+
+        <h3>Workstream 4: ERP & Finance</h3>
+        <p>This is often the biggest surprise. Most PE-backed companies are financially consolidated in SAP or Oracle at the parent level. You need independent financial reporting from Day 1. This could mean: (a) standing up a separate ERP instance for the target company, (b) breaking the consolidated ERP into separate legal entities with separate charts of accounts, or (c) cutting over to a new ERP entirely. Option A takes 8-12 months and $3-6M (depending on complexity). Option B is cleaner technically but requires financial system re-architecture and 6-9 months. Option C is the option you choose only if both the parent and target systems are so misaligned that separation is impossible—expect 12-18 months and $6-12M. Most consultants underestimate this workstream. It's not just IT; it's finance, accounting, HR (payroll ties into finance), and operations.</p>
+
+        <h3>Workstream 5: HR Systems & Payroll</h3>
+        <p>Independent payroll is usually required by Day 1 (legal requirement in most jurisdictions). You need to migrate employee records, benefits, compensation history, and tax withholding details to a new system or instance. If the target company has 3,000+ employees, this is a 4-6 month workstream. Complexity increases with multinational operations—different tax jurisdictions, different benefit structures, different compliance requirements. Budget 8-12 weeks for design and cutover validation, plus 4-6 weeks of hypercare post-cutover. Payroll errors are the fastest way to lose the confidence of the new company's management team.</p>
+
+        <h3>Workstream 6: Customer-Facing Systems</h3>
+        <p>Depending on the industry, this could be your most critical workstream. A SaaS company needs to separate customer data, billing, and support systems from the parent's shared infrastructure. A retailer needs separate POS systems. A manufacturer needs separate supply chain planning. You typically cannot simply "copy" a customer database from the parent—you need historical data (orders, payments, support tickets), you need to maintain data integrity across the separation, and you need zero downtime on Day 1. This often takes 8-12 months and represents 20-35% of total carve-out cost. The hidden complexity: most parent systems share pricing systems, product catalogs, promotion engines, etc. Separating these requires detailed business analysis and often custom integration work.</p>
+
+        <h3>Workstream 7: Vendor Contracts & Software Licenses</h3>
+        <p>The target company often inherits complex vendor relationships. Are they on shared software licenses with the parent? (If so, you need renegotiation.) Are they on shared cloud contracts? (You need to request separate subscriptions or migrate providers.) Are they in long-term outsourcing contracts? (Can the vendor provide separate services to the new entity?) This is primarily a procurement/legal workstream, but IT must advise on technical dependencies and cost implications. Budget 6-9 months to untangle and renegotiate the vendor landscape. This workstream is easy to underestimate but represents significant hidden costs—software vendors often increase pricing when you separate, cloud providers often require minimum commitments, and outsourcing vendors may need to establish separate delivery centers or bill at higher rates for smaller volumes.</p>
+    </div>
+
+    <div class="section">
+        <h2>The Separation Planning Methodology</h2>
+        <p>Senior consultants follow a consistent methodology: Identify → Assess Dependency → Define Target Architecture → Plan Migration Sequence → Execute and Test. This framework applies to every workstream.</p>
+
+        <div class="framework">
+            <div class="framework-title">5-Phase Separation Planning Process</div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <h4>Phase 1: Identify All Shared Services (Weeks 1-2)</h4>
+                    <p>Comprehensive inventory of every system, data store, infrastructure component, and service that the target company uses today. Interview each department: finance, HR, operations, IT, customer service. Question: "What systems do you use? Which are shared with the parent?" You'll typically find 80-120 systems. Most companies think they have 40-50. The hidden systems (custom reporting tools, shadow IT, older legacy systems) are where problems hide. Create a detailed inventory: system name, owner, current location (parent data center, cloud, etc.), complexity (simple—just a user account vs complex—integrated with 15 other systems), and criticality (must work Day 1 vs can be offline briefly for cutover).</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <h4>Phase 2: Assess Dependency (Weeks 2-4)</h4>
+                    <p>For each system, answer: (1) Is this system critical to Day 1 operations? (2) If it stays on parent infrastructure, what SLA gaps exist? (3) If it's integrated with other systems, what integration points need to change? (4) What data consistency issues exist? This is where most consultants fail. They complete the inventory but don't deeply assess dependencies. You learn that the target company's order management system (critical, Day 1) receives pricing data from the parent's central pricing system. You need to either: (a) set up a data feed from the parent to the target, (b) copy the pricing data to the target system, or (c) re-architect the pricing logic in the target system. Each option has different costs, timelines, and risks.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <h4>Phase 3: Define Target Architecture (Weeks 4-8)</h4>
+                    <p>For each system, decide: stay on parent (with TSA), migrate to separate target infrastructure, migrate to cloud, retire, or consolidate with another system. This is a decision-making session with the CFO (what can you afford?), the CIO (what's technically feasible?), and the target company's management (what do they need?). The target architecture should be documented in a "System Transition Map" that shows the current state (all systems, today), the interim state (Day 1 post-acquisition), and the final state (where the company wants to be in 24 months). Most mistakes happen here: a CFO decides to move everything to the cloud because it's "modern," but cloud migration of legacy ERP systems takes 12-18 months and costs $4-6M. A CIO wants to build custom integration work that takes 9 months. A business leader wants zero cutover risk, which means running parallel systems for months (massive cost). Your job is to facilitate trade-offs and lock in decisions.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <h4>Phase 4: Plan Migration Sequence (Weeks 8-12)</h4>
+                    <p>Which systems migrate first? Typically: (1) identity and access (prerequisite for everything else), (2) non-critical systems (gain momentum, work out process), (3) customer-facing systems (Day 1 critical but with more testing time), (4) financial systems (cut over on accounting close weekend, minimize business disruption). Sequence matters enormously. If you cut over identity before your target infrastructure is ready, you've locked users out of systems. If you cut over customer systems before you've migrated the full customer database, you've potentially lost customer data. Create a detailed Gantt chart showing each system migration with its dependencies. Identify the critical path—the sequence of migrations that determines the overall project timeline.</p>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-marker"></div>
+                    <h4>Phase 5: Execute and Test (Weeks 12+)</h4>
+                    <p>Run each migration following the plan. The rigor matters: detailed technical runbooks for each system, comprehensive user acceptance testing, parallel run validation (if feasible), rollback procedures. This is where execution excellence separates good carve-out consultants from great ones. A good consultant follows the plan. A great consultant updates the plan as issues emerge, escalates risks early, and builds flexibility for learning. Budget 30-40% contingency on timelines; carve-outs always encounter surprises.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Running a TSA Scoping Workshop</h2>
+        <p>A Transition Services Agreement is a temporary contract where the parent company provides IT services to the newly separated company (usually for 3-24 months while the target builds independent infrastructure). The TSA scope directly drives the carve-out budget and timeline. A poorly scoped TSA is expensive (you're paying the parent for every service you haven't migrated away from), inflexible (the parent can terminate services with 30-90 days notice), and risky (the parent has no incentive to help you migrate if they're making money keeping you dependent).</p>
+
+        <h3>Pre-Workshop Preparation</h3>
+        <p>Before the workshop, you need three inputs: (1) inventory of all shared services the target currently uses, (2) parent company's cost allocations (what do they charge for each service?), (3) target company's business continuity requirements (which services must work 24/7, which can tolerate outages?). Get this wrong and you'll be in a 12-hour workshop where nobody agrees on what services are even in scope.</p>
+
+        <h3>Workshop Structure (Typically 2 Full Days)</h3>
+        <p>Day 1 Morning: Walk through each service category (infrastructure, applications, communications, support). For each service, the parent's IT leader describes how it's currently delivered. Day 1 Afternoon: The target company's business stakeholders describe what they need. You (the consultant) facilitate the delta discussion: what stays on TSA, what needs to be migrated, what's not needed at all. Day 2 Morning: The parent's finance team walks through current costs. The target company's CFO challenges: "That $2M/year for ERP support seems high. We're only 15% of the total company." Budget negotiations begin. Day 2 Afternoon: You lock in the TSA services list, cost allocations, performance SLAs, and notice periods for service termination.</p>
+
+        <h3>Key Questions You Must Ask</h3>
+        <div class="callout">
+            <div class="callout-title">Critical TSA Scoping Questions</div>
+            <p><strong>"What happens if we're still migrating on the TSA notice period?"</strong> If you have 90 days' notice and you're 80% through a migration, you're exposed. Most parent companies will force you off their infrastructure on day 91 regardless. Get contractual language that allows for extension or service degradation.</p>
+            <p><strong>"Who owns the cost if the parent's infrastructure fails during TSA?"</strong> If the parent's data center has a power outage and your systems go down, is that a breach of the SLA? What's the financial penalty? This matters enormously to the target company's CFO.</p>
+            <p><strong>"How do we handle capacity growth?"</strong> The target company is growing. Six months in, it needs 30% more database capacity. Who pays for the parent's infrastructure expansion? Is it in the TSA cost or an overage?</p>
+            <p><strong>"What's the process for changes to the target's systems while on TSA?"</strong> If the target needs to modify the shared ERP system, who implements it? The parent's IT team? The target's team? The cost can swing wildly depending on this decision.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Day 1 Cutover Planning and Execution</h2>
+        <p>The cutover is the culminating 72-hour window where the target company transitions from integrated parent systems to independent operations. It's chaos. There's a reason every M&A engagement has a carve-out playbook: because cutover week is predictable chaos and you need rigid structure to survive it.</p>
+
+        <h3>The Three-Day Cutover Window</h3>
+        <p>Friday 6 PM - Sunday 11:59 PM. Most companies choose a weekend cutover to minimize business disruption. The target company's operations have 72 hours to migrate systems, validate data integrity, and be ready for Monday morning 8 AM. Here's what that looks like:</p>
+
+        <div class="grid-2">
+            <div class="grid-item">
+                <h4>Friday Evening (6 PM - Midnight)</h4>
+                <p>Parallel shut down of parent systems and spin-up of target systems. Migrate final datasets. Validate infrastructure readiness. If you find critical issues, this is your last moment to abort and stay on the parent system.</p>
+            </div>
+            <div class="grid-item">
+                <h4>Saturday (24-Hour Shift)</h4>
+                <p>Full data validation. Check database integrity. Validate all integrations. Run comprehensive smoke tests. This is when you discover that the customer database didn't migrate correctly, or the identity system isn't authenticating correctly. You have 24 hours to fix it.</p>
+            </div>
+            <div class="grid-item">
+                <h4>Saturday Night (User Testing)</h4>
+                <p>Call in a small group of super-users from each department. Can they access systems? Can they perform critical tasks? Payroll department: can you run payroll? Finance: can you access the GL? Customer service: can you look up customer orders? Find issues while users are testing, not when 500 people log in Monday morning.</p>
+            </div>
+            <div class="grid-item">
+                <h4>Sunday (Final Validation & Readiness)</h4>
+                <p>Final system checks. Brief the command center leadership. Confirm all backup and recovery procedures are ready. Final communications to the business. By Sunday 5 PM, you have a go/no-go decision: proceed with cutover or rollback and try again next weekend.</p>
+            </div>
+        </div>
+
+        <h3>Go/No-Go Criteria</h3>
+        <p>Before the cutover, the steering committee locks in go/no-go criteria. These are measurable indicators that tell you if cutover should proceed. Typical criteria: (1) all critical systems are accessible from the target's independent infrastructure, (2) all critical data migrations have been validated and the data is correct, (3) all integrations are working (e.g., orders flow from the order system to the ERP), (4) all 25 critical super-users can perform their key job functions without blocking issues, (5) backup and recovery procedures have been tested and work correctly. If you have even one "red" on these criteria, you don't cut over. Period. The cost of staying integrated with the parent for one more week is far less than the cost of a failed cutover.</p>
+
+        <h3>Command Center Setup</h3>
+        <p>During cutover weekend, you need a command center: a war room with the target company's key IT stakeholders (CIO, infrastructure lead, database lead, applications lead, security lead), your consulting team, and representatives from the parent company (who are managing TSA handoff). The command center has: (1) a real-time status dashboard (green/yellow/red status for each critical system), (2) a war board tracking all open issues and their resolution status, (3) a decision authority (usually the CIO or a partner-level consultant) with the power to make judgment calls, (4) escalation paths for issues that can't be resolved at the team level. The command center operates continuously Friday 6 PM through Monday 8 AM. You'll have a team rotating shifts. Plan for at least 30-40 people involved in cutover weekend activities.</p>
+
+        <h3>Fallback and Rollback Procedures</h3>
+        <p>What if something goes catastrophically wrong on Saturday and you realize you can't cut over? You need a rollback plan. This is typically: (1) reverse the data migrations (put data back on the parent system), (2) reset access to parent infrastructure, (3) communicate to the business that cutover is delayed. Sounds simple, but it's complex. A rollback takes 12-24 hours. During that time, the business is offline. You're not usually prepared for complete rollback; it's a "emergency procedure" you execute only if absolutely necessary. The team running the project is exhausted by Sunday night. A rollback extends the pain for another 24 hours and delays cutover for at least one week (time for postmortems, fixes, and re-testing).</p>
+    </div>
+
+    <div class="section">
+        <h2>Building the Synergy Quantification Model</h2>
+        <p>The PE sponsor invested $500M in the acquisition under the assumption of specific IT cost reductions. Your job is to quantify what those reductions will actually be, time-phase them, and show the path to realization.</p>
+
+        <div class="framework">
+            <div class="framework-title">Synergy Model Structure</div>
+            <table>
+                <tr>
+                    <th>Synergy Category</th>
+                    <th>Baseline</th>
+                    <th>Year 1</th>
+                    <th>Year 2</th>
+                    <th>Year 3</th>
+                    <th>Mechanism</th>
+                </tr>
+                <tr>
+                    <td>Infrastructure Cost Reduction</td>
+                    <td>$12.4M</td>
+                    <td>$9.8M (-21%)</td>
+                    <td>$8.2M (-34%)</td>
+                    <td>$6.8M (-45%)</td>
+                    <td>Right-sizing data center, cloud migration, vendor renegotiation</td>
+                </tr>
+                <tr>
+                    <td>Application License Optimization</td>
+                    <td>$3.2M</td>
+                    <td>$2.8M (-13%)</td>
+                    <td>$2.2M (-31%)</td>
+                    <td>$1.8M (-44%)</td>
+                    <td>Retire legacy apps, negotiate cloud licensing, cancel unused subscriptions</td>
+                </tr>
+                <tr>
+                    <td>Support & Operations Headcount</td>
+                    <td>$8.1M</td>
+                    <td>$7.5M (-8%)</td>
+                    <td>$6.9M (-15%)</td>
+                    <td>$6.2M (-23%)</td>
+                    <td>Eliminate duplicate support roles, shift to GCC, automation</td>
+                </tr>
+                <tr>
+                    <td>Outsourcing Renegotiation</td>
+                    <td>$4.5M</td>
+                    <td>$3.6M (-20%)</td>
+                    <td>$3.6M (-20%)</td>
+                    <td>$3.6M (-20%)</td>
+                    <td>Renegotiate parent's contracts at target company scale</td>
+                </tr>
+                <tr>
+                    <td><strong>Total IT Spend</strong></td>
+                    <td><strong>$28.2M</strong></td>
+                    <td><strong>$23.7M (-16%)</strong></td>
+                    <td><strong>$20.9M (-26%)</strong></td>
+                    <td><strong>$18.4M (-35%)</strong></td>
+                    <td><strong></strong></td>
+                </tr>
+            </table>
+        </div>
+
+        <h3>Key Principles for Credible Synergy Models</h3>
+        <p><strong>Start with the baseline.</strong> What's the target company's current IT spend? This sounds obvious, but you'd be surprised how many synergy models are built on incomplete or incorrect baseline data. You need current-year spend, ideally broken down by category (infrastructure, applications, support, outsourcing). Spend 2-3 weeks validating this with finance and IT. Ask: "Are we accounting for all shared services costs? Are we excluding non-IT costs that were allocated to the IT budget?" A $28M baseline might hide $3-4M in allocations that don't actually go away post-acquisition.</p>
+
+        <p><strong>Distinguish between reductions that happen immediately vs. those that take time.</strong> Infrastructure cost reduction from data center consolidation doesn't happen on Day 1; you're paying for redundant infrastructure for 6-12 months while you migrate. Application license cost reduction from retiring legacy applications doesn't happen until the applications are actually retired. Support headcount reduction doesn't happen until you've re-trained teams or hired offshore resources. Your synergy model should show a realistic realization schedule. Most PE sponsors expect 40-50% of Year 1 synergies to be realized by Year-End 1 (Dec 31), 80-90% realized by Year-End 2, and 95-100% by Year-End 3. If your model shows 90% realization in Year 1, the PE sponsor will know something is wrong and will pressure you on realism.</p>
+
+        <p><strong>Include the costs of achieving the synergies.</strong> This is where most junior consultants fail. They model $10M in savings but forget the $3M in data migration costs, the $2M in new infrastructure spending, the $1M in severance/retention bonuses for IT staff, and the $500K in consulting fees (yes, you have to model your own fees). A mature synergy model shows gross synergies and then subtracts realization costs to show net synergies. For the PE sponsor: if gross synergies are $10M and realization costs are $6M, the net Year 1 benefit is $4M (and the net cumulative benefit over 3 years is $25M after you account for realization costs).</p>
+
+        <p><strong>Sensitivity analysis.</strong> Build scenarios. What if cloud migration costs 30% more than estimated? What if you can't offshore as much IT work to the GCC as planned? What if critical application licenses can't be renegotiated? Show downside, base case, and upside scenarios. This builds credibility with the PE sponsor: they know you've thought about risk.</p>
+    </div>
+
+    <div class="section">
+        <h2>Common Carve-Out Surprises</h2>
+        <p>After dozens of carve-outs, the surprises are usually predictable. Here are the four most common and how to mitigate them.</p>
+
+        <h3>Surprise 1: Shared Data Centers and the "Hostage Infrastructure" Problem</h3>
+        <p>The target company's infrastructure runs in a data center the parent owns. Extracting it should be straightforward: migrate to new infrastructure, turn off the old servers, done. Except: the data center is running 15 different companies' systems (the parent owns multiple divisions). The data center has physical constraints (limited cooling, limited power). The parent's IT team can't physically remove the target's servers until new infrastructure is ready. Meanwhile, both teams are managing a shared facility with no separation of concerns. This is a recipe for conflict. Mitigation: in your first week, get a physical audit of the data center. Document exactly which racks, which power circuits, which network ports the target company uses. Document the physical separation points. Work with the parent's facilities team to plan the physical decommissioning timeline. Budget for this to take 6-9 months after the logical systems migration; don't assume Day 1 physical separation.</p>
+
+        <h3>Surprise 2: Bundled Software Licenses and Vendor Lock-In</h3>
+        <p>The target company uses Microsoft software (Office, Windows, Exchange, SQL Server). The parent has an enterprise agreement covering the entire parent company at a volume discount. Removing the target company's 3,000 employees from the agreement increases the per-seat cost for both the remaining parent and the new target. The parent's discount drops, so the parent has to pay more. The target has to pay more because it has no volume leverage. This is a negotiation problem, not just a technical problem. The vendor (Microsoft) doesn't want the customer to separate. Mitigation: in your first month, conduct a comprehensive license audit. Which systems use enterprise licenses? Which are on parent agreements? Engage the parent's procurement and the vendor simultaneously. Propose solutions: (a) the target company stays on the parent's enterprise agreement but pays a fair allocation of cost, (b) the target buys a separate enterprise agreement (negotiates its own discount), or (c) the target buys a hybrid (some software stays on parent agreement, some migrates to new agreement). Start negotiations 6-9 months before cutover; vendors move slowly.</p>
+
+        <h3>Surprise 3: Intercompany IT Services That Weren't Documented</h3>
+        <p>You inventory the major systems: ERP, CRM, email, etc. But six weeks before cutover, a business leader mentions: "Oh, we get reporting from the parent's data warehouse." Another says: "The parent's HR team handles our recruitment system." A third: "We feed transaction data to the parent's analytics platform every night." These undocumented integrations are common because they're handled by business stakeholders, not IT. But they're critical for operations. Mitigation: in your systems inventory phase, do not rely solely on IT's list of systems. Interview business leaders in each department and ask: "What systems do you interact with every day? What data do you export or import?" This invariably uncovers 10-15 systems IT didn't mention. For each, document the dependency: "Reporting system—nightly data feed from parent's data warehouse to the target's analytics system. Business impact if offline: business cannot generate P&L reports."</p>
+
+        <h3>Surprise 4: Data Consistency and the "Dirty Data" Problem</h3>
+        <p>You migrate customer data from the parent's system to the target's system. The migration completes. You think you're ready for cutover. Then customer service discovers: "We have customers with blank email addresses. We have duplicate customer records. We have orders that don't match invoices." Data inconsistencies exist in every parent system—they're usually invisible because someone at the parent handles the exceptions manually. Once you separate, the target company has to handle all those exceptions themselves. Mitigation: plan for a data cleansing phase (6-12 weeks) before cutover. Run a full data quality assessment on every system being migrated. Document data issues. Work with business teams to decide: (a) which issues must be fixed before cutover, (b) which can be fixed post-cutover with support, (c) which can be left as-is because they're not critical to operations. Build into your timeline and budget a "data remediation workstream" that handles these issues.</p>
+    </div>
+
+    <div class="section">
+        <h2>Quick Reference Card: The Carve-Out Playbook</h2>
+        <div class="framework">
+            <div class="framework-title">Critical Carve-Out Terms & Definitions</div>
+            <p><strong>TSA (Transition Services Agreement):</strong> Temporary contract where the parent provides IT services to the separated company during the transition period (typically 3-24 months).</p>
+            <p><strong>Workstream:</strong> A distinct area of the carve-out project (e.g., identity & access, network, ERP, payroll). Each has its own timeline, budget, and technical team.</p>
+            <p><strong>Critical Path:</strong> The sequence of dependent activities that determines the overall project timeline. Missing a critical path milestone delays the entire carve-out.</p>
+            <p><strong>Cutover:</strong> The 72-hour (typically) window during which the target company transitions from parent systems to independent systems.</p>
+            <p><strong>Synergy:</strong> Quantified IT cost reduction from the separation (e.g., $10M savings from infrastructure consolidation).</p>
+            <p><strong>Go/No-Go Criteria:</strong> Measurable conditions that must be met for cutover to proceed (all systems accessible, all data validated, all critical integrations working).</p>
+        </div>
+
+        <div class="framework" style="margin-top: 20px;">
+            <div class="framework-title">Key Deliverables for a Carve-Out Engagement</div>
+            <p><strong>Systems Transition Map (Week 4-6):</strong> Detailed inventory showing current-state systems, interim-state (Day 1 post-acquisition), and final-state (24 months post-acquisition). Must be reviewed and signed by IT leadership and finance.</p>
+            <p><strong>Detailed Carve-Out Roadmap (Week 8-10):</strong> Gantt chart with each system migration, dependencies, and timeline. Critical path clearly marked.</p>
+            <p><strong>TSA Scope Document (Week 12):</strong> Listing all services provided by the parent to the target post-cutover, with cost allocations and performance SLAs.</p>
+            <p><strong>Synergy Model (Week 14):</strong> 3-year financial projection of IT cost reductions, with realization methodology and sensitivity scenarios.</p>
+            <p><strong>Cutover Runbook (Week 16-18):</strong> Detailed procedures for each system migration, with roles, responsibilities, success criteria, and escalation paths.</p>
+            <p><strong>PMO Charter & Governance (Week 6):</strong> Steering committee structure, decision-making authority, escalation paths, and reporting cadence.</p>
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <a href="learning-plan.html" class="nav-btn">← Back to Learning Plan</a>
+        <a href="p2-m2-cost-applied.html" class="nav-btn">Next: IT Cost Optimization →</a>
+    </div>
+</div>
+
+</body>
+</html>

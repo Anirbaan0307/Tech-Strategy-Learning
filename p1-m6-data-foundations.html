@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data & AI Strategy Fundamentals - Tech Strategy Learning</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+    #gnav .gsp{flex:1}
+    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+    #gnav .gd::-webkit-scrollbar{display:none}
+    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    .hero { margin-bottom: 40px; padding: 40px; background: linear-gradient(135deg, rgba(255,123,114,.1), rgba(255,123,114,.05)); border: 1px solid rgba(255,123,114,.15); border-radius: 12px; }
+    .badge { display: inline-block; background: rgba(255,123,114,.2); color: #ff7b72; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+    .hero h1 { font-size: 42px; margin-bottom: 16px; color: #e6edf3; }
+    .objectives { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    @media (max-width: 768px) { .objectives { grid-template-columns: 1fr; } }
+    .objective-item { background: rgba(255,255,255,.03); padding: 12px; border-radius: 8px; border-left: 3px solid #ff7b72; font-size: 14px; }
+    .time-estimate { color: #8b949e; font-size: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); }
+    .section { margin-bottom: 48px; }
+    .section-title { font-size: 28px; font-weight: 700; margin-bottom: 20px; color: #e6edf3; padding-bottom: 12px; border-bottom: 2px solid rgba(255,123,114,.3); }
+    .concept-box { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; margin-bottom: 24px; border-radius: 8px; border-left: 4px solid #ff7b72; }
+    .concept-title { font-size: 18px; font-weight: 700; color: #e6edf3; margin-bottom: 12px; }
+    .concept-text { color: #8b949e; line-height: 1.8; margin-bottom: 12px; }
+    .concept-text:last-child { margin-bottom: 0; }
+    .diagram { background: #21262d; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin: 24px 0; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.8; color: #ff7b72; overflow-x: auto; }
+    .mistakes-list { background: rgba(255,123,114,.1); border: 1px solid rgba(255,123,114,.2); padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+    .mistake-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .mistake-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .mistake-title { color: #ff7b72; font-weight: 700; margin-bottom: 6px; }
+    .mistake-text { color: #8b949e; font-size: 14px; }
+    .quick-ref { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+    .quick-ref h4 { color: #e6edf3; font-size: 16px; margin-bottom: 12px; font-weight: 700; }
+    .quick-ref ul { list-style: none; margin-left: 0; }
+    .quick-ref li { color: #8b949e; font-size: 14px; margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .quick-ref li:before { content: "•"; color: #ff7b72; position: absolute; left: 0; }
+    .nav-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
+    .nav-link { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 16px; border-radius: 8px; text-align: center; transition: all .3s; }
+    .nav-link:hover { background: #21262d; border-color: rgba(255,255,255,.12); }
+    .nav-label { color: #8b949e; font-size: 12px; display: block; margin-bottom: 8px; }
+    .nav-title { color: #e6edf3; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <span class="badge">PHASE 1 • WEEK 3 • 50 MIN</span>
+    <h1>🧠 Data & AI Strategy Fundamentals</h1>
+    <div class="objectives">
+      <div class="objective-item">Understand the data value chain: from raw data to business decisions to financial value</div>
+      <div class="objective-item">Compare modern data platforms: Warehouse, Lake, Lakehouse</div>
+      <div class="objective-item">Master analytics operating models and data governance fundamentals</div>
+      <div class="objective-item">Assess AI/ML maturity and GenAI deployment patterns</div>
+    </div>
+    <div class="time-estimate">💡 Estimated time: 50 minutes | Self-paced</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🎯 Why This Matters</div>
+    <p style="color: #8b949e; line-height: 1.8; margin-bottom: 16px;">
+      Data and AI are the frontier of competitive advantage. Companies with better data capabilities grow faster, make better decisions, and develop AI-driven products faster than competitors. But many organizations are still struggling with legacy data architectures, fragmented data, and no clear path to AI.
+    </p>
+    <p style="color: #8b949e; line-height: 1.8;">
+      Your ability to assess data maturity, design modern data platforms, and build business cases for data/AI investments is critical to strategic value. This module covers the essentials.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🧠 Core Concepts</div>
+
+    <div class="concept-box">
+      <div class="concept-title">1. The Data Value Chain</div>
+      <div class="concept-text">
+        Raw data alone is worthless. Value emerges through a chain: (1) Collect data (transactions, sensors, logs), (2) Store data (databases, data warehouse, data lake), (3) Process data (transform, clean, aggregate), (4) Analyze data (create insights, dashboards), (5) Decide (act on insights), (6) Financial value (revenue from better decisions, cost savings from efficiency).
+      </div>
+      <div class="concept-text">
+        <strong>Where Companies Break:</strong> Most organizations fail at steps 3-4. They collect data but can't process it (data fragmentation, technical debt). Or they process it but can't analyze it (no analytics capability). Or they analyze it but can't act on it (slow decision-making, organizational silos).
+      </div>
+      <div class="concept-text">
+        <strong>The Financial Impact:</strong> A company with complete data chain (good data, good analytics, fast decision-making) generates 20-40% better business outcomes than competitors. Better pricing decisions, better demand forecasting, better fraud detection, better customer segmentation.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">2. Modern Data Platforms: Warehouse vs. Lake vs. Lakehouse</div>
+      <div class="concept-text">
+        <strong>Data Warehouse (Snowflake, BigQuery, Redshift):</strong> Structured, optimized for fast queries of historical data. Schema-on-write (data must conform to schema before loading). Expensive for unstructured data. Typical cost: $50-500K annually depending on volume. Best for: traditional BI, defined reporting.
+      </div>
+      <div class="concept-text">
+        <strong>Data Lake (S3, ADLS, Hadoop):</strong> Cheap storage for any data (structured, unstructured, raw). Schema-on-read (interpret data on query time). Hard to query efficiently. Typical cost: $10-50K annually (cheap storage, expensive compute). Risk: becomes a data swamp (unmanaged mess).
+      </div>
+      <div class="concept-text">
+        <strong>Data Lakehouse (Databricks, Delta Lake, Iceberg):</strong> Emerging standard combining warehouse structure with lake flexibility. Cheap storage, fast queries, handles any data type. Typical cost: $100-300K annually. Best for: modern analytics, ML pipelines, real-time analytics.
+      </div>
+      <div class="concept-text">
+        <strong>Selection Criterion:</strong> If data is mostly structured and historical, warehouse. If data is diverse (logs, images, unstructured text), lake or lakehouse. For modern organizations: lakehouse is the default.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">3. Data Mesh vs. Centralized Data Warehouse</div>
+      <div class="concept-text">
+        <strong>Centralized Warehouse:</strong> Single data team owns all data. Business units submit requests for data access. Faster to set up, simpler governance. But bottleneck: data team can't keep up with business demand. Slow to add new data sources.
+      </div>
+      <div class="concept-text">
+        <strong>Data Mesh:</strong> Domain-oriented, decentralized data ownership. Each business domain owns their data, treats it as a product. Central data platform provides shared infrastructure. Faster, more scalable. But requires mature data culture and engineering practices.
+      </div>
+      <div class="concept-text">
+        <strong>Emerging Reality:</strong> Most large organizations are moving toward data mesh because the data warehouse approach doesn't scale. But it requires organizational change (decentralized ownership), technical change (shared platforms), and cultural change (treating data as product).
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">4. AI/ML Maturity: From Descriptive to Autonomous</div>
+      <div class="concept-text">
+        <strong>Level 1 (Descriptive):</strong> Answer "what happened?" with dashboards and reports. Basic BI. Most companies operate here.
+      </div>
+      <div class="concept-text">
+        <strong>Level 2 (Diagnostic):</strong> Answer "why did it happen?" by analyzing root causes. More advanced analytics. Common in mature analytics organizations.
+      </div>
+      <div class="concept-text">
+        <strong>Level 3 (Predictive):</strong> Answer "what will happen?" with ML models. Forecast demand, predict churn, detect fraud. ML models require data infrastructure and data science teams. Common in tech companies, emerging in traditional enterprises.
+      </div>
+      <div class="concept-text">
+        <strong>Level 4 (Prescriptive):</strong> Answer "what should I do?" by recommending actions. Optimize pricing, recommend products. Requires predictive models + decision logic. Less common but growing.
+      </div>
+      <div class="concept-text">
+        <strong>Level 5 (Autonomous):</strong> System makes and executes decisions automatically. Autonomous vehicles, autonomous trading, autonomous supply chain optimization. Rare outside tech/finance.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">5. GenAI in the Enterprise: Four Deployment Patterns</div>
+      <div class="concept-text">
+        <strong>Pattern 1 (Augmentation):</strong> GenAI augments human work (write faster, summarize faster, code faster). ChatGPT for document summarization, GitHub Copilot for coding. Low risk, high adoption. ROI: 15-20% productivity improvement in affected roles.
+      </div>
+      <div class="concept-text">
+        <strong>Pattern 2 (Agents):</strong> GenAI acts autonomously (customer service bot, data analyst bot). Agents understand questions, fetch data, reason through answers. Medium risk, medium adoption. ROI: 30-40% reduction in service cost.
+      </div>
+      <div class="concept-text">
+        <strong>Pattern 3 (RAG: Retrieval-Augmented Generation):</strong> GenAI augmented with company knowledge base. Combined with custom data (contracts, customer data), GenAI becomes domain-specific. Medium risk, high value. ROI: enables new use cases (intelligent search, smart recommendations).
+      </div>
+      <div class="concept-text">
+        <strong>Pattern 4 (Fine-Tuned Models):</strong> Custom LLMs trained on company data. Most expensive, most powerful, most complex. Use only for high-value, domain-specific tasks. ROI: significant for specialized use cases.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">6. Data Governance Fundamentals</div>
+      <div class="concept-text">
+        <strong>What Data Governance Covers:</strong> Data quality (accuracy, completeness), data security (who can access what), data privacy (compliance with GDPR, CCPA), data ownership (who owns each dataset), metadata management (documentation of data).
+      </div>
+      <div class="concept-text">
+        <strong>Why It Matters:</strong> Without governance, data quality degrades (bad data makes bad decisions), security risk increases (data breaches), privacy violations (regulatory fines). Companies without governance spend 20-30% of analytics effort fixing data quality issues.
+      </div>
+      <div class="concept-text">
+        <strong>Governance Operating Model:</strong> Chief Data Officer or Chief Analytics Officer owns governance. Data stewards in each domain ensure quality/compliance. Data tools (catalogs, quality tools, lineage tools) provide visibility and enforcement. Requires both people and tools.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📊 Key Frameworks</div>
+
+    <div class="diagram">
+DATA VALUE CHAIN
+
+Collect Data
+├─ Transactions
+├─ Sensors/Logs
+├─ Third-party data
+└─ Machine data
+
+Store Data
+├─ Data Warehouse
+├─ Data Lake
+└─ Lakehouse
+
+Process Data
+├─ Transform
+├─ Clean
+├─ Aggregate
+└─ Feature Engineering
+
+Analyze Data
+├─ Dashboards
+├─ Reports
+├─ ML Models
+└─ AI Agents
+
+Make Decisions
+├─ Strategic decisions
+├─ Tactical decisions
+└─ Automated decisions
+
+Generate Value
+├─ Revenue (new products, better pricing)
+├─ Cost savings (efficiency, fraud prevention)
+└─ Risk reduction (better risk models)
+
+Financial Impact: 20-40% better business outcomes
+    </div>
+
+    <div style="background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin: 24px 0;">
+      <h4 style="color: #e6edf3; margin-bottom: 16px; font-weight: 700;">GenAI Deployment Patterns & ROI</h4>
+      <table style="width: 100%; color: #8b949e; font-size: 13px; border-collapse: collapse;">
+        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
+          <td style="padding: 8px 0; font-weight: 700; color: #e6edf3;">Pattern</td>
+          <td style="padding: 8px 0;">Example</td>
+          <td style="padding: 8px 0;">ROI</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
+          <td style="padding: 8px 0;"><strong>Augmentation</strong></td>
+          <td style="padding: 8px 0;">ChatGPT for summaries, Copilot for coding</td>
+          <td style="padding: 8px 0;">15-20% productivity</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
+          <td style="padding: 8px 0;"><strong>Agents</strong></td>
+          <td style="padding: 8px 0;">Customer service bot, analyst bot</td>
+          <td style="padding: 8px 0;">30-40% cost reduction</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
+          <td style="padding: 8px 0;"><strong>RAG</strong></td>
+          <td style="padding: 8px 0;">GenAI + company knowledge base</td>
+          <td style="padding: 8px 0;">New product value</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0;"><strong>Fine-Tuned</strong></td>
+          <td style="padding: 8px 0;">Custom LLM on company data</td>
+          <td style="padding: 8px 0;">High value, high cost</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌍 Real-World Application</div>
+    <div class="concept-box">
+      <div class="concept-title">Example: Insurance Company Data Modernization</div>
+      <div class="concept-text">
+        A $2B insurance company has legacy data infrastructure: 15+ separate data sources, multiple data warehouses (siloed by department), limited analytics capability (mostly SQL reports). Claims processing is manual, pricing is rule-based (not data-driven).
+      </div>
+      <div class="concept-text">
+        <strong>Current State:</strong> Claims take 3 weeks to process (manual review, multiple approvals). Pricing is reactive (underwriting rules, not predictive). Fraud detection is reactive (spot-check suspicious claims). Cost of poor data: $50M annually (processing delays, fraud losses, suboptimal pricing).
+      </div>
+      <div class="concept-text">
+        <strong>Modernization Strategy:</strong> (1) Build centralized data lakehouse (consolidate all data sources), (2) Implement analytics operating model (data teams by domain), (3) Deploy ML models for claims scoring, fraud detection, pricing optimization.
+      </div>
+      <div class="concept-text">
+        <strong>Impact Forecast:</strong> Claims processing time drops from 3 weeks to 3 days (70% reduction). Fraud losses decline 20-30% through predictive detection. Pricing accuracy improves, driving 5-10% margin improvement. Investment: $15M over 2 years. ROI: $100M+ in net value by Year 3.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⚠ Common Mistakes</div>
+    <div class="mistakes-list">
+      <div class="mistake-item">
+        <div class="mistake-title">1. Data Lake Without Governance = Data Swamp</div>
+        <div class="mistake-text">
+          Building a data lake without governance, ownership, metadata management creates chaos. No one knows what data exists, quality degrades, utilization drops. Add governance infrastructure from day one.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">2. GenAI Without ROI Focus</div>
+        <div class="mistake-text">
+          Some companies use GenAI for interesting use cases that don't move the business. Focus on high-impact problems: customer service cost, sales productivity, pricing optimization. Measure ROI explicitly.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">3. Assuming ML Models are Magic</div>
+        <div class="mistake-text">
+          ML models are only as good as their data. Garbage data in = garbage predictions out. Invest in data quality before ML. Feature engineering (turning raw data into useful signals) is 80% of ML work.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">4. Data Mesh Without Organizational Change</div>
+        <div class="mistake-text">
+          Data mesh is an organizational pattern, not just technology. You can't implement it without moving decision-making and ownership to domains. Organization must follow architecture.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔖 Quick Reference Card</div>
+
+    <div class="quick-ref">
+      <h4>Data Platform Selection</h4>
+      <ul>
+        <li><strong>Data Warehouse:</strong> Structured, fast queries, expensive (Snowflake, BigQuery)</li>
+        <li><strong>Data Lake:</strong> Cheap, unstructured, slow queries (S3, ADLS)</li>
+        <li><strong>Lakehouse:</strong> Best of both, emerging standard (Databricks, Delta)</li>
+      </ul>
+    </div>
+
+    <div class="quick-ref">
+      <h4>AI/ML Maturity Levels</h4>
+      <ul>
+        <li><strong>1 (Descriptive):</strong> "What happened?" (dashboards)</li>
+        <li><strong>2 (Diagnostic):</strong> "Why?" (root cause analysis)</li>
+        <li><strong>3 (Predictive):</strong> "What will?" (ML models)</li>
+        <li><strong>4 (Prescriptive):</strong> "What should?" (recommendations)</li>
+        <li><strong>5 (Autonomous):</strong> System makes decisions</li>
+      </ul>
+    </div>
+
+    <div class="quick-ref">
+      <h4>GenAI ROI by Use Case</h4>
+      <ul>
+        <li><strong>Augmentation:</strong> 15-20% productivity gains</li>
+        <li><strong>Agents:</strong> 30-40% cost reduction</li>
+        <li><strong>RAG:</strong> New product capabilities</li>
+        <li><strong>Fine-tuned:</strong> High value, high cost</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🚀 Next Steps</div>
+    <p style="color: #8b949e; margin-bottom: 24px;">
+      You now understand data and AI fundamentals. In Phase 2, you'll select and prioritize high-impact AI use cases, build business cases, and design AI transformation programs.
+    </p>
+  </div>
+
+  <div class="nav-footer">
+    <a href="p1-m5-cx-foundations.html" class="nav-link">
+      <span class="nav-label">← PREV MODULE</span>
+      <span class="nav-title">Digital CX</span>
+    </a>
+    <a href="learning-plan.html" class="nav-link">
+      <span class="nav-label">BACK TO</span>
+      <span class="nav-title">Learning Plan</span>
+    </a>
+    <a href="p1-m7-sourcing-foundations.html" class="nav-link">
+      <span class="nav-label">NEXT MODULE →</span>
+      <span class="nav-title">IT Sourcing</span>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

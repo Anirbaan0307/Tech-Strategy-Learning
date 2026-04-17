@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tech Strategy Learning OS</title>
+<style>
+:root{
+  --bg:#0d1117;--s1:#161b22;--s2:#21262d;--bd:rgba(255,255,255,0.07);
+  --txt:#e6edf3;--mut:#8b949e;--acc:#58a6ff;
+  --ma:#f78166;--co:#79c0ff;--op:#56d364;--ar:#d2a8ff;
+  --cx:#ffa657;--da:#ff7b72;--sr:#e3b341;--de:#58a6ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+
+/* NAV */
+nav{
+  position:sticky;top:0;z-index:50;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 32px;height:52px;
+  background:rgba(13,17,23,0.96);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--bd);
+}
+.brand{font-size:14px;font-weight:700;color:var(--txt)}
+.brand span{color:var(--acc)}
+.nav-r{display:flex;gap:6px}
+.nl{color:var(--mut);text-decoration:none;font-size:12px;padding:5px 11px;border-radius:5px;transition:all .15s}
+.nl:hover{background:var(--s2);color:var(--txt)}
+
+/* HERO */
+.hero{
+  padding:72px 32px 60px;text-align:center;max-width:700px;margin:0 auto;
+  position:relative;
+}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(88,166,255,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.eyebrow{
+  display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--acc);
+  background:rgba(88,166,255,0.1);border:1px solid rgba(88,166,255,0.2);
+  border-radius:20px;padding:4px 14px;margin-bottom:22px;
+}
+.hero h1{font-size:clamp(28px,5vw,46px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:16px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero p{font-size:15px;color:var(--mut);line-height:1.75;margin-bottom:32px}
+.hero-btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{
+  display:inline-flex;align-items:center;gap:7px;
+  text-decoration:none;padding:11px 22px;border-radius:8px;
+  font-size:13px;font-weight:600;transition:all .18s;
+}
+.btn-p{background:var(--acc);color:#000}
+.btn-p:hover{background:#79b8ff;transform:translateY(-1px)}
+.btn-s{background:var(--s1);color:var(--txt);border:1px solid var(--bd)}
+.btn-s:hover{background:var(--s2);transform:translateY(-1px)}
+
+/* PATHS STRIP */
+.paths{
+  max-width:860px;margin:0 auto;padding:0 32px 64px;
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;
+}
+.path-card{
+  background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:22px;
+  text-decoration:none;color:var(--txt);transition:all .18s;
+}
+.path-card:hover{border-color:rgba(88,166,255,.35);transform:translateY(-2px)}
+.path-card h3{font-size:15px;font-weight:700;margin-bottom:6px}
+.path-card p{font-size:12px;color:var(--mut);line-height:1.65}
+.path-tag{
+  display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.07em;padding:3px 10px;border-radius:4px;margin-bottom:10px;
+}
+
+/* SECTION */
+.sec{max-width:860px;margin:0 auto;padding:0 32px 64px}
+.sec-label{
+  font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+  color:var(--mut);display:flex;align-items:center;gap:12px;margin-bottom:22px;
+}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--bd)}
+
+/* DOMAIN GRID */
+.domains{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.dc{
+  background:var(--s1);border:1px solid var(--bd);
+  border-radius:12px;padding:18px;
+  text-decoration:none;color:var(--txt);
+  display:flex;flex-direction:column;gap:8px;
+  transition:all .18s;
+  position:relative;overflow:hidden;
+}
+.dc::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:var(--dc)}
+.dc:hover{transform:translateY(-3px);box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.dc:hover{border-color:var(--dc)}
+.dc-num{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--dc)}
+.dc-icon{font-size:22px}
+.dc h3{font-size:13px;font-weight:700;line-height:1.3}
+.dc p{font-size:11px;color:var(--mut);line-height:1.55;flex:1}
+.dc-arr{font-size:11px;color:var(--dc);text-align:right;transition:transform .15s}
+.dc:hover .dc-arr{transform:translateX(3px)}
+
+footer{
+  border-top:1px solid var(--bd);padding:28px 32px;
+  text-align:center;font-size:11px;color:#484f58;
+}
+footer span{color:var(--acc)}
+
+@media(max-width:750px){.domains{grid-template-columns:repeat(2,1fr)}.paths{grid-template-columns:1fr}.hero{padding:48px 20px 40px}}
+@media(max-width:480px){.domains{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">Tech Strategy <span>Learning OS</span></div>
+  <div class="nav-r">
+    <a href="mindmap.html" class="nl">🗺 Mind Map</a>
+    <a href="learning-plan.html" class="nl">📋 Learning Plan</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="eyebrow">Technology Strategy Consulting</div>
+  <h1>Your personal<br><em>Learning OS</em></h1>
+  <p>8 domain deep-dives, a 4-phase structured curriculum, and an interactive knowledge map — built for technology strategy consultants who want to grow from practitioner to trusted advisor.</p>
+  <div class="hero-btns">
+    <a href="mindmap.html" class="btn btn-p">🗺 Explore the Mind Map</a>
+    <a href="learning-plan.html" class="btn btn-s">📋 Start the Learning Plan</a>
+  </div>
+</div>
+
+<!-- TWO PATHS -->
+<div class="paths">
+  <a href="learning-plan.html#path-domain" class="path-card">
+    <div class="path-tag" style="background:rgba(88,166,255,.1);color:var(--acc);border:1px solid rgba(88,166,255,.2)">Path A</div>
+    <h3>🔍 Go deep on one domain</h3>
+    <p>Pick a domain — M&A, Cost Optimization, Operating Model, etc. — and master it end to end. Each domain has its own one-pager plus a module series taking you from foundations to cutting edge.</p>
+  </a>
+  <a href="learning-plan.html#path-phase" class="path-card">
+    <div class="path-tag" style="background:rgba(86,211,100,.1);color:#56d364;border:1px solid rgba(86,211,100,.2)">Path B</div>
+    <h3>🔗 Learn across domains by phase</h3>
+    <p>Follow the 4-phase curriculum — Foundations, Applied Frameworks, Cross-Domain Mastery, and Cutting Edge. Each phase takes you across all 8 domains, building an integrated picture.</p>
+  </a>
+</div>
+
+<!-- 8 DOMAINS -->
+<div class="sec">
+  <div class="sec-label">The 8 Core Domains</div>
+  <div class="domains">
+
+    <a href="01-ma-technology.html" class="dc" style="--dc:var(--ma)">
+      <div class="dc-num">Domain 01</div>
+      <div class="dc-icon">🤝</div>
+      <h3>M&A Technology</h3>
+      <p>Due diligence, carve-outs, TSAs, integration, synergy realization.</p>
+      <div class="dc-arr">Open →</div>
+    </a>
+
+    <a href="02-it-cost-optimization.html" class="dc" style="--dc:var(--co)">
+      <div class="dc-num">Domain 02</div>
+      <div class="dc-icon">💰</div>
+      <h3>IT Cost Optimization</h3>
+      <p>TCO, benchmarking, app rationalization, FinOps, vendor consolidation.</p>
+      <div class="dc-arr">Open →</div>
+    </a>
+
+    <a href="03-operating-model.html" class="dc" style="--dc:var(--op)">
+      <div class="dc-num">Domain 03</div>
+      <div class="dc-icon">🏗</div>
+      <h3>Tech Operating Model</h3>
+      <p>Org design, spans & layers, location strategy, GCC, product model.</p>
+      <div class="dc-arr">Open →</div>
+    </a>
+
+    <a href="04-enterprise-architecture.html" class="dc" style="--dc:var(--ar)">
+      <div class="dc-num">Domain 04</div>
+      <div class="dc-icon">🔷</div>
+      <h3>Enterprise Architecture</h3>
+      <p>Application portfolio, technical debt, cloud strategy, modernization.</p>
+      <div class="dc-arr">Open →</div>
+    </a>
+
+    <a href="05-digital-cx.html" class="dc" style="--dc:var(--cx)">
+      <div class="dc-num">Domain 05</div>
+      <div class="dc-icon">✨</div>
+      <h3>Digital & CX Strategy</h3>
+      <p>Customer journeys, CX tech stack, personalization, omnichannel.</p>
+      <div class="dc-arr">Open →</div>
+    </a>
+
+    <a href="06-data-ai-strategy.html" class="dc" style="--dc:var(--da)">
+      <div class="dc-num">Domain 06</div>
+      <div class="dc-icon">🧠</div>
+      <h3>Data & AI Strategy</h3>
+      <p>Data platforms, analytics, AI/ML strategy, GenAI adoption, governance.</p>
+      <div class="dc-arr">Open →</div>
+    </a>
+
+    <a href="07-it-sourcing.html" class="dc" style="--dc:var(--sr)">
+      <div class="dc-num">Domain 07</div>
+      <div class="dc-icon">🔗</div>
+      <h3>IT Sourcing & Vendors</h3>
+      <p>Outsourcing strategy, GCC setup, vendor selection, hyperscalers.</p>
+      <div class="dc-arr">Open →</div>
+    </a>
+
+    <a href="08-program-delivery.html" class="dc" style="--dc:var(--de)">
+      <div class="dc-num">Domain 08</div>
+      <div class="dc-icon">🚀</div>
+      <h3>Program Delivery</h3>
+      <p>Governance, delivery models, benefits realization, change management.</p>
+      <div class="dc-arr">Open →</div>
+    </a>
+
+  </div>
+</div>
+
+<footer>
+  <p>Built for <span>Anirbaan Das</span> · Tech Strategy Learning OS · v2.0</p>
+  <p style="margin-top:5px">Sector deep-dives coming next: Financial Services · Healthcare · Retail · Industrial</p>
+</footer>
+
+</body>
+</html>

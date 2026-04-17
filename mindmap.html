@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Knowledge Mind Map — Tech Strategy Consulting</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117;font-family:'Segoe UI',system-ui,sans-serif;color:#e6edf3;overflow:hidden;height:100vh;width:100vw}
+
+/* ── NAV ─────────────────────────────────────────────────── */
+#topnav{
+  position:fixed;top:0;left:0;right:0;z-index:300;height:48px;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 20px;
+  background:rgba(13,17,23,0.96);backdrop-filter:blur(14px);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+}
+.nav-brand{font-size:13px;font-weight:700;color:#e6edf3}
+.nav-brand span{color:#58a6ff}
+.nav-links{display:flex;gap:6px}
+.nbtn{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  color:#c9d1d9;padding:5px 12px;border-radius:6px;font-size:12px;
+  cursor:pointer;transition:all .15s;text-decoration:none;
+}
+.nbtn:hover{background:rgba(255,255,255,0.13);color:#e6edf3}
+.nbtn.on{background:rgba(88,166,255,0.12);border-color:rgba(88,166,255,0.35);color:#58a6ff}
+
+/* ── SVG CANVAS ──────────────────────────────────────────── */
+#canvas{position:fixed;top:48px;left:0;bottom:0;right:0}
+svg{width:100%;height:100%;cursor:grab}
+svg:active{cursor:grabbing}
+
+/* ── LINKS ───────────────────────────────────────────────── */
+.spoke{stroke-width:1.5;opacity:0.4;fill:none}
+.subspoke{stroke-width:1;opacity:0;fill:none;transition:opacity .3s}
+.subspoke.visible{opacity:0.22}
+.crosslink{fill:none;stroke:#58a6ff;stroke-width:1.5;stroke-dasharray:6,4;opacity:0;transition:opacity .35s;pointer-events:none}
+.crosslink.on{opacity:0.55}
+
+/* ── NODES ───────────────────────────────────────────────── */
+.dom-node{cursor:pointer}
+.dom-node .ring{transition:filter .2s,r .2s;stroke-width:2}
+.dom-node:hover .ring{filter:brightness(1.35)}
+.dom-node.active .ring{stroke-width:3;filter:brightness(1.4)}
+
+.sub-node{cursor:pointer;opacity:0;transition:opacity .35s}
+.sub-node.visible{opacity:1}
+.sub-node .sub-ring{stroke-width:1.5;transition:filter .2s}
+.sub-node:hover .sub-ring{filter:brightness(1.3)}
+.sub-node.pinned .sub-ring{stroke-width:2.5;filter:brightness(1.4)}
+
+.center-node{pointer-events:none}
+
+/* ── LABELS ──────────────────────────────────────────────── */
+.dom-label{font-size:12px;font-weight:700;pointer-events:none;paint-order:stroke;stroke:#0d1117;stroke-width:4;stroke-linejoin:round}
+.sub-label{font-size:10px;fill:#8b949e;pointer-events:none;opacity:0;transition:opacity .3s;paint-order:stroke;stroke:#0d1117;stroke-width:3;stroke-linejoin:round}
+.sub-label.visible{opacity:1}
+
+/* ── INSTRUCTION PILL ────────────────────────────────────── */
+#hint{
+  position:fixed;bottom:20px;left:50%;transform:translateX(-50%);
+  background:rgba(22,27,34,0.9);border:1px solid rgba(255,255,255,0.09);
+  border-radius:20px;padding:7px 18px;font-size:11px;color:#484f58;
+  backdrop-filter:blur(8px);pointer-events:none;z-index:100;
+  transition:opacity .3s;white-space:nowrap;
+}
+
+/* ── SIDE PANEL ──────────────────────────────────────────── */
+#panel{
+  position:fixed;top:48px;right:0;bottom:0;width:340px;
+  background:#161b22;border-left:1px solid rgba(255,255,255,0.07);
+  transform:translateX(100%);transition:transform .32s cubic-bezier(.4,0,.2,1);
+  z-index:200;display:flex;flex-direction:column;overflow:hidden;
+}
+#panel.open{transform:translateX(0)}
+
+#panel-colorbar{height:3px;flex-shrink:0}
+#panel-head{
+  padding:16px 18px 12px;flex-shrink:0;
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:flex-start;justify-content:space-between;gap:10px;
+}
+#panel-icon{font-size:26px;display:block;margin-bottom:5px;line-height:1}
+#panel-meta{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
+#panel-title{font-size:17px;font-weight:800;line-height:1.25}
+.pcls{
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);
+  color:#8b949e;width:28px;height:28px;border-radius:6px;flex-shrink:0;
+  cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;
+  transition:all .15s;
+}
+.pcls:hover{background:rgba(255,255,255,0.12);color:#e6edf3}
+
+#panel-body{flex:1;overflow-y:auto;padding:16px 18px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,0.1) transparent}
+#panel-body::-webkit-scrollbar{width:4px}
+#panel-body::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:2px}
+
+.p-section{margin-bottom:18px}
+.p-sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:#484f58;margin-bottom:8px}
+.p-desc{font-size:13px;color:#8b949e;line-height:1.7}
+.p-tags{display:flex;flex-wrap:wrap;gap:5px}
+.ptag{font-size:10px;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,0.07);color:#8b949e;border:1px solid rgba(255,255,255,0.08)}
+.p-bullets{list-style:none}
+.p-bullets li{font-size:12px;color:#8b949e;line-height:1.6;padding:3px 0 3px 14px;position:relative}
+.p-bullets li::before{content:"→";position:absolute;left:0;font-size:10px}
+.p-questions{list-style:none}
+.p-questions li{font-size:12px;color:#8b949e;line-height:1.6;padding:3px 0 3px 16px;position:relative}
+.p-questions li::before{content:""";position:absolute;left:0;font-size:14px;color:#484f58}
+
+.sub-list{list-style:none}
+.sub-list li{
+  display:flex;align-items:center;gap:8px;
+  padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.05);
+  font-size:12px;color:#c9d1d9;cursor:pointer;transition:color .15s;
+}
+.sub-list li:hover{color:#e6edf3}
+.sub-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+
+#panel-footer{padding:14px 18px;flex-shrink:0;border-top:1px solid rgba(255,255,255,0.06)}
+#goto-btn{
+  display:block;width:100%;padding:11px;border-radius:8px;
+  border:none;font-size:13px;font-weight:700;cursor:pointer;
+  text-align:center;text-decoration:none;transition:filter .2s,transform .2s;
+  color:#000;
+}
+#goto-btn:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+/* ── CROSS LEGEND ────────────────────────────────────────── */
+#crosslegend{
+  position:fixed;bottom:20px;left:20px;z-index:200;
+  background:rgba(13,17,23,0.92);border:1px solid rgba(255,255,255,0.07);
+  border-radius:10px;padding:12px 16px;backdrop-filter:blur(8px);
+  max-width:280px;display:none;
+}
+#crosslegend h4{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#484f58;margin-bottom:9px}
+.cl-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11px;color:#8b949e}
+.cl-dash{width:18px;height:0;border-top:2px dashed #58a6ff;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<div id="topnav">
+  <div class="nav-brand">🗺 <span>Mind Map</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="nbtn">← Hub</a>
+    <a href="learning-plan.html" class="nbtn">Learning Plan</a>
+    <button class="nbtn" id="btnConn" onclick="toggleConn()">Show Connections</button>
+    <button class="nbtn" onclick="resetView()">Reset</button>
+  </div>
+</div>
+
+<div id="canvas"><svg id="svg"></svg></div>
+
+<div id="hint">Click a domain to explore · Scroll to zoom · Drag to pan</div>
+
+<!-- SIDE PANEL -->
+<div id="panel">
+  <div id="panel-colorbar"></div>
+  <div id="panel-head">
+    <div>
+      <span id="panel-icon">●</span>
+      <div id="panel-meta"></div>
+      <div id="panel-title"></div>
+    </div>
+    <button class="pcls" onclick="closePanel()">✕</button>
+  </div>
+  <div id="panel-body">
+    <div class="p-section" id="ps-desc">
+      <div class="p-sec-title">Overview</div>
+      <div class="p-desc" id="panel-desc"></div>
+    </div>
+    <div class="p-section" id="ps-subs">
+      <div class="p-sec-title">Sub-Topics — click to explore</div>
+      <ul class="sub-list" id="panel-subs"></ul>
+    </div>
+    <div class="p-section" id="ps-frames">
+      <div class="p-sec-title">Core Frameworks</div>
+      <ul class="p-bullets" id="panel-frames"></ul>
+    </div>
+    <div class="p-section" id="ps-qs">
+      <div class="p-sec-title">Client Questions This Answers</div>
+      <ul class="p-questions" id="panel-qs"></ul>
+    </div>
+    <div class="p-section" id="ps-connections">
+      <div class="p-sec-title">Connects To</div>
+      <div class="p-tags" id="panel-conn-tags"></div>
+    </div>
+  </div>
+  <div id="panel-footer">
+    <a id="goto-btn" href="#">Open Full One-Pager →</a>
+  </div>
+</div>
+
+<div id="crosslegend"><h4>Key Domain Connections</h4><div id="cl-rows"></div></div>
+
+<script>
+// ─────────────────────────────────────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────────────────────────────────────
+const DOMAINS = [
+  { id:"ma", label:"M&A Technology", icon:"🤝", color:"#f78166", file:"01-ma-technology.html",
+    desc:"The technology discipline of mergers, acquisitions, and divestitures — from pre-deal due diligence through Day 1 cutover to synergy realization. In today's market, carve-outs and separations are the dominant deal type.",
+    frameworks:["5R Integration Framework (Retain/Replace/Rationalize/Retire/Re-platform)","TSA Design: MECE scope, incentivized exit, SLA-driven","Technology Synergy Value Tree: cost synergies + revenue synergies"],
+    questions:["What technology risks exist in this target?","What does Day 1 look like for IT?","Where are the cost and revenue synergies from technology?","How do we exit TSAs and remove stranded cost?"],
+    connections:["IT Cost Optimization","Tech Operating Model","Program Delivery","Enterprise Architecture"],
+    subs:[
+      {id:"ma1",label:"Tech Due Diligence",    desc:"Assessing the target's tech estate — apps, debt, team, contracts, cyber posture. Identifies deal risks before signing.",tags:["Pre-deal","Risk","Portfolio"]},
+      {id:"ma2",label:"Carve-Out Planning",     desc:"Separating a business unit's systems from the parent — defining the cut line, TSA scope, and Day 1 minimum viable state.",tags:["TSA","Separation","Day 1"]},
+      {id:"ma3",label:"Tech Integration",       desc:"Post-merger merging of IT systems, data, and teams. Sequenced by business priority and dependency mapping.",tags:["Integration","PMI","Synergies"]},
+      {id:"ma4",label:"Synergy Assessment",     desc:"Quantifying cost and revenue synergies from technology — shared platforms, headcount reduction, vendor consolidation.",tags:["Cost","Revenue","Value"]},
+      {id:"ma5",label:"TSA Management",         desc:"Transition Service Agreements — scoping, pricing, SLA governance, and exit planning post-close.",tags:["TSA","Commercial","Exit"]},
+      {id:"ma6",label:"IMO Setup",              desc:"Integration Management Office — governance model, workstream design, decision rights, and reporting rhythm.",tags:["PMO","Governance","Program"]},
+    ]},
+  { id:"cost", label:"IT Cost Optimization", icon:"💰", color:"#79c0ff", file:"02-it-cost-optimization.html",
+    desc:"Reducing and rationalizing technology spend while preserving capability. The most common entry point for tech strategy engagements — every CFO wants to know if IT is overspending.",
+    frameworks:["IT Spend Taxonomy: Run (60-70%) / Change (25-35%) / Invest (5-10%)","Benchmarking Traffic Light: Red >30% above peer median, Amber 10-30%, Green at median","Cost Reduction Sequencing: Quick wins → Structural → Operating model → Architecture-driven"],
+    questions:["How much do we really spend on IT vs. industry peers?","Where are the biggest savings opportunities in our IT estate?","What's the plan to reduce IT cost by 20% in 18 months?","How do we cut cost without cutting capability?"],
+    connections:["Tech Operating Model","Enterprise Architecture","IT Sourcing & Vendors","M&A Technology"],
+    subs:[
+      {id:"c1",label:"Total Cost of Ownership", desc:"Full-stack IT cost model — direct budget, shadow IT, business-side tech spend, and hidden costs. The baseline for all decisions.",tags:["TCO","Baseline","Finance"]},
+      {id:"c2",label:"Cost Benchmarking",        desc:"Comparing IT spend ratios (% of revenue, per employee) against industry peers via Gartner, ISG, and Everest databases.",tags:["Benchmarks","Peers","Ratios"]},
+      {id:"c3",label:"App Rationalization",      desc:"Retire/consolidate/replace decisions across the portfolio. Typical enterprise has 30–40% rationalizable apps. Saves 20–40% of application cost.",tags:["Portfolio","Savings","Rationalize"]},
+      {id:"c4",label:"Cloud FinOps",             desc:"Eliminating cloud waste via rightsizing, reserved instances, tagging discipline. Average enterprise wastes 30-35% of cloud spend.",tags:["Cloud","FinOps","AWS"]},
+      {id:"c5",label:"Vendor Rationalization",   desc:"Reduce vendor count, renegotiate key contracts, consolidate SaaS licensing. Top 10 vendors typically = 60-70% of spend.",tags:["Vendors","Contracts","SaaS"]},
+      {id:"c6",label:"Zero-Based Budgeting",     desc:"Build IT budget from zero each cycle — justify every dollar against business value. Eliminates entrenched spend invisible in incremental budgeting.",tags:["ZBB","Budget","Finance"]},
+    ]},
+  { id:"opmodel", label:"Tech Operating Model", icon:"🏗", color:"#56d364", file:"03-operating-model.html",
+    desc:"How the technology organization is structured, governed, sourced, and located. Five dimensions — structure, governance, delivery, sourcing, location — that must work as a coherent system. Changing one without the others creates friction.",
+    frameworks:["5-Dimension Design Canvas: Structure / Governance / Delivery / Sourcing / Location","Spans & Layers Diagnostic: average span vs. benchmark, management cost model","Location Economics: (FTE Cost × Location Factor) ÷ (Productivity - Coordination Overhead)"],
+    questions:["Are we organized the right way to deliver technology efficiently?","Should we set up a GCC / captive center?","How do we shift to a product operating model?","Why do IT decisions take so long?"],
+    connections:["IT Cost Optimization","IT Sourcing & Vendors","M&A Technology","Program Delivery"],
+    subs:[
+      {id:"op1",label:"IT Org Design",     desc:"Centralized vs federated vs hybrid vs product-led. Spans & layers analysis to optimize management structure and cost.",tags:["Org","Spans","Layers"]},
+      {id:"op2",label:"Location Strategy", desc:"Optimal onshore/nearshore/offshore/GCC mix. GCC delivery runs 40-60% cheaper than onshore with quality parity after 12-18 months.",tags:["Offshore","GCC","Labor"]},
+      {id:"op3",label:"Sourcing Strategy", desc:"What to insource vs outsource vs GCC. The 'who does the work' dimension of the operating model.",tags:["Outsource","Insource","MSP"]},
+      {id:"op4",label:"Product Model",     desc:"Shifting from project-based IT to persistent product teams — changes funding model, governance, roles, and metrics.",tags:["Agile","Product Teams","SAFe"]},
+      {id:"op5",label:"IT Governance",     desc:"Decision rights, demand management, investment prioritization, architecture governance. The most complained-about IT problem.",tags:["Governance","CIO","Decisions"]},
+      {id:"op6",label:"Talent Strategy",   desc:"Build/Buy/Borrow/Bot for skills. Closing the cloud, AI, and engineering skills gap that most IT orgs face.",tags:["Talent","Skills","Reskilling"]},
+    ]},
+  { id:"arch", label:"Enterprise Architecture", icon:"🔷", color:"#d2a8ff", file:"04-enterprise-architecture.html",
+    desc:"The technology blueprint across 4 layers — business capabilities, applications, data, and infrastructure. A typical enterprise has 800–1,200 applications; 30–40% are rationalization candidates.",
+    frameworks:["Application Portfolio Heat Map: Business Fit × Technical Fitness → 4 quadrants","7Rs of Migration: Retire, Retain, Re-host, Re-platform, Re-purchase, Re-architect, Re-locate","Technical Debt Invoice: Remediation Cost + Risk Cost + Opportunity Cost (blocked features)"],
+    questions:["How many of our apps should we retire and what does that save?","What's our technical debt really costing us?","Should we go multi-cloud or standardize?","How do we modernize without disrupting operations?"],
+    connections:["IT Cost Optimization","M&A Technology","Data & AI Strategy","Digital & CX Strategy"],
+    subs:[
+      {id:"ar1",label:"App Portfolio Mgmt",   desc:"Score every app on business fit × technical fitness × cost. Output is a heat map that drives rationalization decisions.",tags:["APM","Portfolio","Heat Map"]},
+      {id:"ar2",label:"Cloud Strategy",        desc:"Cloud adoption plan — which cloud, what migration approach (7Rs), what stays on-prem, and FinOps governance.",tags:["Cloud","Azure","AWS","7Rs"]},
+      {id:"ar3",label:"Technical Debt",        desc:"Code, architecture, platform, and infrastructure debt. Quantified as a financial 'invoice' the CFO can act on.",tags:["Tech Debt","Legacy","Risk"]},
+      {id:"ar4",label:"API & Integration",     desc:"From legacy ESB spaghetti to API-first and event-driven patterns. API strategy as competitive differentiator.",tags:["API","Microservices","Events"]},
+      {id:"ar5",label:"Cybersecurity Arch",    desc:"Zero Trust, SASE, NIST CSF — aligning security architecture to business risk. Now a first-class M&A DD workstream.",tags:["Security","Zero Trust","CISO"]},
+      {id:"ar6",label:"Modernization Roadmap", desc:"Phased plan from legacy to modern — sequenced by value, risk, and dependency. Builds the CFO-ready business case.",tags:["Modernization","Roadmap","Legacy"]},
+    ]},
+  { id:"cx", label:"Digital & CX Strategy", icon:"✨", color:"#ffa657", file:"05-digital-cx.html",
+    desc:"Using technology to improve customer experience and enable digital growth. The average enterprise has 91 marketing and CX tools — most clients have a data integration problem, not a technology problem.",
+    frameworks:["CX Stack Map: Channels → Engagement Platforms → Data & Intelligence → APIs","Channel Investment Matrix: Customer Preference × Cost-to-Serve → 4 quadrants","Personalization Maturity Ladder: No personalization → Segment → Rules → ML-driven → Real-time AI"],
+    questions:["Why is our digital experience losing customers?","Do we have too many CX tools — what should we cut?","How do we personalize at scale?","How does AI change our customer service model?"],
+    connections:["Data & AI Strategy","Enterprise Architecture","IT Cost Optimization","Program Delivery"],
+    subs:[
+      {id:"cx1",label:"Customer Journey Map",    desc:"Map every technology-enabled touchpoint across the customer lifecycle. Average enterprise: 7–11 different systems touching one journey.",tags:["Journey","Touchpoints","CX"]},
+      {id:"cx2",label:"Digital Channel Strategy",desc:"Channel prioritization: web, mobile, chatbot, in-store — by cost-to-serve and customer preference. Self-serve costs 80-90% less.",tags:["Digital","Channels","Mobile"]},
+      {id:"cx3",label:"CX Technology Stack",     desc:"CRM, CDP, CMS, Commerce, AI engine — selection, integration, and governance of the CX ecosystem.",tags:["CRM","CDP","MarTech"]},
+      {id:"cx4",label:"Personalization & AI",    desc:"ML-driven next-best-action and recommendation engines. Moving from segment-based to ML-driven lifts conversion 15-30%.",tags:["AI","Personalization","ML"]},
+      {id:"cx5",label:"Omnichannel Architecture",desc:"Unified CX across channels — single customer ID, shared real-time data, consistent brand. It's a data problem, not a channel problem.",tags:["Omnichannel","Real-time","CDP"]},
+      {id:"cx6",label:"Digital Product Strategy",desc:"Treating apps and portals as strategic products — persistent teams, OKRs, and build vs buy decisions.",tags:["Product","Platform","Build/Buy"]},
+    ]},
+  { id:"data", label:"Data & AI Strategy", icon:"🧠", color:"#ff7b72", file:"06-data-ai-strategy.html",
+    desc:"Turning data into a strategic asset and deploying AI to drive business value. 90% of enterprise data goes unused. Only 13% of AI pilots reach production — the bottleneck is always governance, talent, and operating model.",
+    frameworks:["AI Use Case Matrix: Business Value × Feasibility → Quick Wins / Strategic Bets / Don't Do","Data Maturity Spectrum: Chaos → Aware → Informed → Data-Driven → AI-Native","Build vs Buy vs Extend: Differentiating? Unique data edge? → Build / Buy / Fine-tune"],
+    questions:["Where can AI create the most value for us?","Should we build our own AI models or buy?","Why do our AI pilots never reach production?","How do we govern AI responsibly at scale?"],
+    connections:["Digital & CX Strategy","Enterprise Architecture","IT Cost Optimization","Tech Operating Model"],
+    subs:[
+      {id:"da1",label:"Data Architecture",        desc:"Lakehouse (Databricks/Snowflake), data mesh, streaming vs batch — the modern data platform designed for AI readiness.",tags:["Lakehouse","Data Mesh","MDM"]},
+      {id:"da2",label:"Analytics Operating Model",desc:"Central CoE vs federated vs hub-and-spoke. Hub-and-spoke is the current gold standard.",tags:["Analytics","CoE","Self-serve"]},
+      {id:"da3",label:"AI/ML Strategy",           desc:"Use case prioritization, build vs buy, MLOps maturity assessment, and responsible AI governance framework.",tags:["AI","MLOps","Governance"]},
+      {id:"da4",label:"GenAI Adoption",           desc:"Four enterprise patterns: augmentation (Copilot), AI agents, RAG over internal docs, fine-tuned models. 90% of value is in the first two.",tags:["GenAI","LLM","RAG"]},
+      {id:"da5",label:"Data Governance",          desc:"Quality, lineage, ownership, MDM, and regulatory compliance (GDPR, EU AI Act). You can't govern AI without governing data.",tags:["Governance","GDPR","Quality"]},
+      {id:"da6",label:"Data Monetization",        desc:"Internal (better decisions), external (data products, APIs, marketplace). Fewer than 20% of enterprises have external monetization programs.",tags:["Revenue","Data Product","Monetize"]},
+    ]},
+  { id:"src", label:"IT Sourcing & Vendors", icon:"🔗", color:"#e3b341", file:"07-it-sourcing.html",
+    desc:"Managing the external technology partner ecosystem. The $1.3T IT outsourcing market is shifting — from lift-and-shift labor arbitrage to outcome-based models, cloud-native managed services, and GCCs as strategic capability hubs.",
+    frameworks:["Sourcing Spectrum: Full Insource → Staff Aug → Managed Services → GCC → Full Outsource","GCC Business Case: Setup cost → 12-24mo ramp → Steady state 40-60% savings vs onshore","Vendor Governance Pyramid: Operational (weekly) → Management (quarterly) → Strategic (annual)"],
+    questions:["Should we outsource IT or set up a GCC?","How do we reduce vendor complexity?","Are we getting value from our outsourcing agreements?","What's the right hyperscaler partnership strategy?"],
+    connections:["Tech Operating Model","IT Cost Optimization","M&A Technology","Program Delivery"],
+    subs:[
+      {id:"sr1",label:"Outsourcing Strategy",  desc:"Which IT functions to outsource vs retain. ITO, BPO, managed services — evaluated on strategic importance + economics.",tags:["ITO","BPO","MSP"]},
+      {id:"sr2",label:"Vendor Selection & RFP",desc:"RFI/RFP design, evaluation scorecards, shortlisting, demos, reference checks, and commercial negotiation.",tags:["RFP","Procurement","Evaluate"]},
+      {id:"sr3",label:"Contract Models",       desc:"T&M vs fixed price vs outcome-based. Outcome-based is growing but requires mature measurement from both parties.",tags:["Contracts","Commercial","Negotiate"]},
+      {id:"sr4",label:"Hyperscaler Strategy",  desc:"AWS, Azure, GCP partnerships — EDP commitments, co-sell, marketplace credits, and co-innovation agreements.",tags:["AWS","Azure","GCP","EDP"]},
+      {id:"sr5",label:"GCC / Captive Centers", desc:"Setting up owned offshore centers — location, entity, talent, governance, and maturity evolution from transactional to strategic.",tags:["GCC","Captive","Offshore"]},
+      {id:"sr6",label:"Vendor Risk Mgmt",      desc:"Concentration risk, financial health, SLA performance management. Poorly governed vendor relationships can cost as much as the savings.",tags:["Risk","SLA","Performance"]},
+    ]},
+  { id:"del", label:"Program Delivery", icon:"🚀", color:"#58a6ff", file:"08-program-delivery.html",
+    desc:"Managing large, complex technology programs. 70% of large IT programs fail to deliver on time and budget — almost always due to governance gaps, not technical failures.",
+    frameworks:["Program Governance: Steering Committee → Program Board → Workstream Teams (3-tier)","RAG Status Framework: Schedule / Budget / Risks / Issues / Dependencies — each Red/Amber/Green","Benefits Realization Map: Tech Output → Process Change → Capability → Business Outcome → Financial Benefit"],
+    questions:["Why is this transformation program falling behind?","How do we ensure benefits are actually realized?","What governance do we need for this program?","How do we get user adoption of the new system?"],
+    connections:["M&A Technology","Tech Operating Model","Digital & CX Strategy","Data & AI Strategy"],
+    subs:[
+      {id:"de1",label:"Program Governance",  desc:"Steering committees, decision rights, escalation paths. 80% of program failures trace to governance gaps.",tags:["Governance","Steering","PMO"]},
+      {id:"de2",label:"Delivery Model",      desc:"Waterfall, Agile/SAFe, hybrid — choosing and combining delivery approaches for complex multi-workstream programs.",tags:["SAFe","LeSS","Agile"]},
+      {id:"de3",label:"Benefits Realization",desc:"Tracking whether investments deliver promised outcomes. Fewer than 30% of programs track actual business outcomes.",tags:["Benefits","KPIs","OKRs"]},
+      {id:"de4",label:"Change Management",   desc:"ADKAR: Awareness → Desire → Knowledge → Ability → Reinforcement. Tech fails from the people side 70% of the time.",tags:["Change","ADKAR","Adoption"]},
+      {id:"de5",label:"Risk Management",     desc:"Risk registers, heat maps, dependency management. The risks that kill programs are rarely the ones on the register.",tags:["Risk","Dependencies","Mitigation"]},
+      {id:"de6",label:"Day 1 Readiness",     desc:"Operational readiness for critical go-lives — for M&A, product launches, or regulatory deadlines. Dress rehearsals are non-negotiable.",tags:["Day 1","Go-live","Readiness"]},
+    ]},
+];
+
+const CROSS_LINKS = [
+  {s:"ma",   t:"cost",    label:"Synergy realization is a cost program"},
+  {s:"ma",   t:"opmodel", label:"Carve-outs force full NewCo org design"},
+  {s:"ma",   t:"del",     label:"M&A complexity demands delivery rigor"},
+  {s:"cost", t:"opmodel", label:"Labor design is the #1 cost lever"},
+  {s:"cost", t:"src",     label:"Vendor strategy drives 20-40% of IT spend"},
+  {s:"cost", t:"arch",    label:"App rationalization cuts run cost directly"},
+  {s:"opmodel",t:"src",   label:"Sourcing = 'who does the work' dimension"},
+  {s:"arch", t:"data",    label:"Data platform lives inside architecture"},
+  {s:"data", t:"cx",      label:"AI & data power CX personalization"},
+  {s:"cx",   t:"del",     label:"Digital products need delivery discipline"},
+];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// LAYOUT
+// ─────────────────────────────────────────────────────────────────────────────
+const W = () => window.innerWidth;
+const H = () => window.innerHeight - 48;
+const CX = () => W() / 2;
+const CY = () => H() / 2;
+const DOMAIN_R = () => Math.min(W(), H()) * 0.26;
+const SUB_R    = () => Math.min(W(), H()) * 0.415;
+const R_DOM = 30, R_SUB = 11, R_CTR = 44;
+
+function computePositions() {
+  DOMAINS.forEach((d, i) => {
+    const angle = (2 * Math.PI * i / DOMAINS.length) - Math.PI / 2;
+    d.angle = angle;
+    d.x = CX() + DOMAIN_R() * Math.cos(angle);
+    d.y = CY() + DOMAIN_R() * Math.sin(angle);
+    const arcSpan = Math.PI * 0.58;
+    d.subs.forEach((s, j) => {
+      const sa = angle - arcSpan/2 + (arcSpan / (d.subs.length-1)) * j;
+      s.angle = sa;
+      s.x = CX() + SUB_R() * Math.cos(sa);
+      s.y = CY() + SUB_R() * Math.sin(sa);
+    });
+  });
+}
+computePositions();
+
+// ─────────────────────────────────────────────────────────────────────────────
+// SVG
+// ─────────────────────────────────────────────────────────────────────────────
+const svg = d3.select("#svg");
+const zoom = d3.zoom().scaleExtent([0.2,3.5])
+  .on("zoom", e => g.attr("transform", e.transform));
+svg.call(zoom).on("click", (e) => { if(e.target===svg.node()) closeAll(); });
+
+const g = svg.append("g");
+
+// ── CROSS LINKS ───────────────────────────────────────────
+const crossG = g.append("g").attr("class","cross-group");
+const crossEls = crossG.selectAll(".crosslink")
+  .data(CROSS_LINKS).enter().append("path")
+  .attr("class","crosslink")
+  .each(function(d){ drawCrossPath(d3.select(this), d); });
+
+function drawCrossPath(sel, d) {
+  const src = DOMAINS.find(x=>x.id===d.s);
+  const tgt = DOMAINS.find(x=>x.id===d.t);
+  const mx = (src.x+tgt.x)/2 + (CY()-(src.y+tgt.y)/2)*0.22;
+  const my = (src.y+tgt.y)/2 - (CX()-(src.x+tgt.x)/2)*0.22;
+  sel.attr("d", `M${src.x},${src.y} Q${mx},${my} ${tgt.x},${tgt.y}`);
+}
+
+// ── SPOKES ────────────────────────────────────────────────
+const spokeG = g.append("g");
+DOMAINS.forEach(d => {
+  spokeG.append("line").attr("class","spoke")
+    .attr("id",`spoke-${d.id}`)
+    .attr("stroke",d.color)
+    .attr("x1",CX()).attr("y1",CY())
+    .attr("x2",d.x).attr("y2",d.y);
+});
+
+// Sub spokes (hidden initially)
+const subSpokeG = g.append("g");
+DOMAINS.forEach(d => {
+  d.subs.forEach(s => {
+    subSpokeG.append("line")
+      .attr("class",`subspoke subspoke-${d.id}`)
+      .attr("id",`subspoke-${s.id}`)
+      .attr("stroke",d.color)
+      .attr("x1",d.x).attr("y1",d.y)
+      .attr("x2",s.x).attr("y2",s.y);
+  });
+});
+
+// ── SUB NODES (hidden initially at domain position) ───────
+const subNodesG = g.append("g");
+DOMAINS.forEach(d => {
+  d.subs.forEach(s => {
+    const sg = subNodesG.append("g")
+      .attr("class","sub-node")
+      .attr("id",`sub-${s.id}`)
+      .attr("transform",`translate(${d.x},${d.y})`); // start at domain
+
+    sg.append("circle").attr("class","sub-ring")
+      .attr("r", R_SUB)
+      .attr("fill", s.domainColor||d.color+"18")
+      .attr("stroke", d.color)
+      .on("click",(e)=>{ e.stopPropagation(); pinSub(s,d); });
+
+    const off = subLabelOffset(s);
+    const anc = textAnchor(s.angle);
+    const words = s.label.split(" ");
+    if(words.length<=2) {
+      sg.append("text").attr("class","sub-label")
+        .attr("id",`sublabel-${s.id}`)
+        .attr("x",off.x).attr("y",off.y+3)
+        .attr("text-anchor",anc).attr("fill",d.color)
+        .text(s.label);
+    } else {
+      const h = Math.ceil(words.length/2);
+      sg.append("text").attr("class","sub-label")
+        .attr("id",`sublabel-${s.id}a`)
+        .attr("x",off.x).attr("y",off.y-4)
+        .attr("text-anchor",anc).attr("fill",d.color)
+        .text(words.slice(0,h).join(" "));
+      sg.append("text").attr("class","sub-label")
+        .attr("id",`sublabel-${s.id}b`)
+        .attr("x",off.x).attr("y",off.y+9)
+        .attr("text-anchor",anc).attr("fill",d.color)
+        .text(words.slice(h).join(" "));
+    }
+  });
+});
+
+// ── DOMAIN NODES ─────────────────────────────────────────
+const domG = g.append("g");
+DOMAINS.forEach(d => {
+  const dg = domG.append("g")
+    .attr("class","dom-node")
+    .attr("id",`dom-${d.id}`)
+    .attr("transform",`translate(${d.x},${d.y})`);
+
+  dg.append("circle").attr("class","ring")
+    .attr("r",R_DOM)
+    .attr("fill",d.color+"1a")
+    .attr("stroke",d.color)
+    .on("click",(e)=>{ e.stopPropagation(); clickDomain(d); });
+
+  dg.append("text").attr("text-anchor","middle").attr("dy","-7px")
+    .attr("font-size","18px").attr("pointer-events","none").text(d.icon);
+
+  // Label — angle-aware position
+  const loff = domLabelOffset(d);
+  const anc  = textAnchor(d.angle);
+  const words = d.label.split(" ");
+  if(words.length<=2) {
+    dg.append("text").attr("class","dom-label")
+      .attr("x",loff.x).attr("y",loff.y)
+      .attr("text-anchor",anc).attr("fill",d.color).text(d.label);
+  } else {
+    const h = Math.ceil(words.length/2);
+    dg.append("text").attr("class","dom-label")
+      .attr("x",loff.x).attr("y",loff.y-7)
+      .attr("text-anchor",anc).attr("fill",d.color)
+      .text(words.slice(0,h).join(" "));
+    dg.append("text").attr("class","dom-label")
+      .attr("x",loff.x).attr("y",loff.y+8)
+      .attr("text-anchor",anc).attr("fill",d.color)
+      .text(words.slice(h).join(" "));
+  }
+});
+
+// ── CENTER NODE ───────────────────────────────────────────
+const cg = g.append("g").attr("class","center-node")
+  .attr("transform",`translate(${CX()},${CY()})`);
+cg.append("circle").attr("r",R_CTR).attr("fill","#0d1117").attr("stroke","#58a6ff").attr("stroke-width","2");
+cg.append("text").attr("dy","-16px").attr("font-size","9.5px").attr("font-weight","800").attr("fill","#58a6ff").attr("text-anchor","middle").text("TECH STRATEGY");
+cg.append("text").attr("dy","-4px").attr("font-size","8.5px").attr("fill","#8b949e").attr("text-anchor","middle").text("CONSULTING");
+cg.append("text").attr("dy","14px").attr("font-size","18px").attr("text-anchor","middle").text("⚡");
+
+// ─────────────────────────────────────────────────────────────────────────────
+// HELPERS
+// ─────────────────────────────────────────────────────────────────────────────
+function normalAngle(a){ return ((a%(2*Math.PI))+2*Math.PI)%(2*Math.PI); }
+function textAnchor(a) {
+  const n=normalAngle(a);
+  if(n>Math.PI*0.12&&n<Math.PI*0.88) return "middle"; // bottom arc
+  if(n>Math.PI*1.12&&n<Math.PI*1.88) return "middle"; // top arc
+  if(n>=Math.PI*0.88&&n<=Math.PI*1.12) return "end";  // left
+  return "start";                                        // right
+}
+function domLabelOffset(d) {
+  const n=normalAngle(d.angle), p=R_DOM+11;
+  if(n>Math.PI*1.12&&n<Math.PI*1.88) return{x:0,y:-p-5};
+  if(n>Math.PI*0.12&&n<Math.PI*0.88) return{x:0,y:p+15};
+  if(n>=Math.PI*0.88&&n<=Math.PI*1.12) return{x:-p-5,y:5};
+  return{x:p+5,y:5};
+}
+function subLabelOffset(s) {
+  const n=normalAngle(s.angle), p=R_SUB+5;
+  if(n>Math.PI*1.12&&n<Math.PI*1.88) return{x:0,y:-p-2};
+  if(n>Math.PI*0.12&&n<Math.PI*0.88) return{x:0,y:p+11};
+  if(n>=Math.PI*0.88&&n<=Math.PI*1.12) return{x:-p-3,y:2};
+  return{x:p+3,y:2};
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// EXPAND / COLLAPSE
+// ─────────────────────────────────────────────────────────────────────────────
+let expandedDomain = null;
+let pinnedSub = null;
+
+function clickDomain(d) {
+  const alreadyOpen = expandedDomain === d.id;
+
+  // Collapse any currently open domain
+  if(expandedDomain) {
+    const prev = DOMAINS.find(x=>x.id===expandedDomain);
+    collapseSubs(prev);
+    d3.select(`#dom-${expandedDomain}`).classed("active",false);
+  }
+
+  if(alreadyOpen) {
+    expandedDomain = null;
+    closePanel();
+  } else {
+    expandedDomain = d.id;
+    expandSubs(d);
+    d3.select(`#dom-${d.id}`).classed("active",true);
+    showDomainPanel(d);
+  }
+}
+
+function expandSubs(d) {
+  d.subs.forEach(s => {
+    d3.select(`#sub-${s.id}`)
+      .classed("visible",true)
+      .transition().duration(420).ease(d3.easeBackOut.overshoot(1.1))
+      .attr("transform",`translate(${s.x},${s.y})`);
+    d3.select(`#sublabel-${s.id}a, #sublabel-${s.id}b, #sublabel-${s.id}`)
+      .classed("visible",true);
+    // multi-part labels
+    d3.selectAll(`[id^="sublabel-${s.id}"]`).classed("visible",true);
+  });
+  d3.selectAll(`.subspoke-${d.id}`).classed("visible",true);
+}
+
+function collapseSubs(d) {
+  d.subs.forEach(s => {
+    d3.select(`#sub-${s.id}`)
+      .classed("pinned",false).classed("visible",false)
+      .transition().duration(280)
+      .attr("transform",`translate(${d.x},${d.y})`);
+    d3.selectAll(`[id^="sublabel-${s.id}"]`).classed("visible",false);
+  });
+  d3.selectAll(`.subspoke-${d.id}`).classed("visible",false);
+  pinnedSub = null;
+}
+
+function closeAll() {
+  if(expandedDomain){
+    const d = DOMAINS.find(x=>x.id===expandedDomain);
+    collapseSubs(d);
+    d3.select(`#dom-${expandedDomain}`).classed("active",false);
+    expandedDomain = null;
+  }
+  closePanel();
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// PANEL
+// ─────────────────────────────────────────────────────────────────────────────
+function showDomainPanel(d) {
+  document.getElementById("panel-colorbar").style.background = d.color;
+  document.getElementById("panel-icon").textContent = d.icon;
+  document.getElementById("panel-meta").textContent = "DOMAIN";
+  document.getElementById("panel-meta").style.color = d.color;
+  document.getElementById("panel-title").textContent = d.label;
+  document.getElementById("panel-desc").textContent = d.desc;
+
+  // Sub-topics list
+  const sl = document.getElementById("panel-subs");
+  sl.innerHTML = d.subs.map(s =>
+    `<li onclick="pinSub(DOMAINS.flatMap(x=>x.subs).find(x=>x.id==='${s.id}'), DOMAINS.find(x=>x.id==='${d.id}'))">
+       <span class="sub-dot" style="background:${d.color}"></span>${s.label}
+     </li>`
+  ).join("");
+
+  // Frameworks
+  document.getElementById("panel-frames").innerHTML =
+    d.frameworks.map(f=>`<li>${f}</li>`).join("");
+
+  // Questions
+  document.getElementById("panel-qs").innerHTML =
+    d.questions.map(q=>`<li>${q}</li>`).join("");
+
+  // Connections
+  document.getElementById("panel-conn-tags").innerHTML =
+    d.connections.map(c=>{
+      const cd = DOMAINS.find(x=>x.label===c||x.id===c.toLowerCase().replace(/[^a-z]/g,""));
+      const col = cd ? cd.color : "#58a6ff";
+      return `<span class="ptag" style="border-color:${col}40;color:${col};background:${col}12">${c}</span>`;
+    }).join("");
+
+  const btn = document.getElementById("goto-btn");
+  btn.style.background = d.color;
+  btn.href = d.file;
+  btn.textContent = `Open Full One-Pager: ${d.label} →`;
+
+  document.getElementById("panel").classList.add("open");
+}
+
+function pinSub(s, d) {
+  if(!s||!d) return;
+  if(pinnedSub===s.id){ closePanel(); pinnedSub=null; return; }
+  if(pinnedSub) d3.select(`#sub-${pinnedSub}`).classed("pinned",false);
+  pinnedSub = s.id;
+  d3.select(`#sub-${s.id}`).classed("pinned",true);
+
+  document.getElementById("panel-colorbar").style.background = d.color;
+  document.getElementById("panel-icon").textContent = "◉";
+  document.getElementById("panel-meta").textContent = "SUB-TOPIC · " + d.label.toUpperCase();
+  document.getElementById("panel-meta").style.color = d.color;
+  document.getElementById("panel-title").textContent = s.label;
+  document.getElementById("panel-desc").textContent = s.desc;
+  document.getElementById("panel-subs").innerHTML = "";
+  document.getElementById("panel-frames").innerHTML = (s.tags||[]).map(t=>`<li>${t}</li>`).join("");
+  document.getElementById("panel-qs").innerHTML = "";
+  document.getElementById("panel-conn-tags").innerHTML =
+    (s.tags||[]).map(t=>`<span class="ptag">${t}</span>`).join("");
+
+  const btn = document.getElementById("goto-btn");
+  btn.style.background = d.color;
+  btn.href = d.file;
+  btn.textContent = `Open ${d.label} One-Pager →`;
+  document.getElementById("panel").classList.add("open");
+}
+
+function closePanel() {
+  document.getElementById("panel").classList.remove("open");
+  if(pinnedSub){ d3.select(`#sub-${pinnedSub}`).classed("pinned",false); pinnedSub=null; }
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// TOGGLES
+// ─────────────────────────────────────────────────────────────────────────────
+let connOn = false;
+function toggleConn() {
+  connOn = !connOn;
+  crossEls.classed("on", connOn);
+  document.getElementById("crosslegend").style.display = connOn ? "block" : "none";
+  document.getElementById("btnConn").classList.toggle("on", connOn);
+  document.getElementById("btnConn").textContent = connOn ? "Hide Connections" : "Show Connections";
+}
+function resetView() {
+  svg.transition().duration(500).call(zoom.transform, d3.zoomIdentity);
+}
+
+// ── CROSS LEGEND ─────────────────────────────────────────
+const clRows = document.getElementById("cl-rows");
+CROSS_LINKS.forEach(cl => {
+  const s = DOMAINS.find(x=>x.id===cl.s), t = DOMAINS.find(x=>x.id===cl.t);
+  const row = document.createElement("div");
+  row.className = "cl-row";
+  row.innerHTML = `<div class="cl-dash"></div>
+    <span style="color:${s.color}">${s.icon}</span>
+    <span style="color:#484f58">↔</span>
+    <span style="color:${t.color}">${t.icon}</span>
+    <span>${cl.label}</span>`;
+  clRows.appendChild(row);
+});
+
+// ── RESIZE ────────────────────────────────────────────────
+window.addEventListener("resize", () => {
+  computePositions();
+  // update spokes + nodes
+  DOMAINS.forEach(d => {
+    d3.select(`#spoke-${d.id}`).attr("x1",CX()).attr("y1",CY()).attr("x2",d.x).attr("y2",d.y);
+    d3.select(`#dom-${d.id}`).attr("transform",`translate(${d.x},${d.y})`);
+    d.subs.forEach(s => {
+      d3.select(`#subspoke-${s.id}`).attr("x1",d.x).attr("y1",d.y).attr("x2",s.x).attr("y2",s.y);
+      if(expandedDomain===d.id)
+        d3.select(`#sub-${s.id}`).attr("transform",`translate(${s.x},${s.y})`);
+      else
+        d3.select(`#sub-${s.id}`).attr("transform",`translate(${d.x},${d.y})`);
+    });
+  });
+  crossEls.each(function(d){ drawCrossPath(d3.select(this),d); });
+  d3.select(".center-node").attr("transform",`translate(${CX()},${CY()})`);
+});
+
+// make pinSub globally accessible for inline onclick
+window.pinSub = pinSub;
+window.DOMAINS = DOMAINS;
+</script>
+</body>
+</html>

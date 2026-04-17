@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT Sourcing Fundamentals - Tech Strategy Learning</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+    #gnav .gsp{flex:1}
+    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+    #gnav .gd::-webkit-scrollbar{display:none}
+    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+    .hero { margin-bottom: 40px; padding: 40px; background: linear-gradient(135deg, rgba(227,179,65,.1), rgba(227,179,65,.05)); border: 1px solid rgba(227,179,65,.15); border-radius: 12px; }
+    .badge { display: inline-block; background: rgba(227,179,65,.2); color: #e3b341; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 700; margin-bottom: 16px; }
+    .hero h1 { font-size: 42px; margin-bottom: 16px; color: #e6edf3; }
+    .objectives { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 24px 0; }
+    @media (max-width: 768px) { .objectives { grid-template-columns: 1fr; } }
+    .objective-item { background: rgba(255,255,255,.03); padding: 12px; border-radius: 8px; border-left: 3px solid #e3b341; font-size: 14px; }
+    .time-estimate { color: #8b949e; font-size: 14px; margin-top: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.07); }
+    .section { margin-bottom: 48px; }
+    .section-title { font-size: 28px; font-weight: 700; margin-bottom: 20px; color: #e6edf3; padding-bottom: 12px; border-bottom: 2px solid rgba(227,179,65,.3); }
+    .concept-box { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; margin-bottom: 24px; border-radius: 8px; border-left: 4px solid #e3b341; }
+    .concept-title { font-size: 18px; font-weight: 700; color: #e6edf3; margin-bottom: 12px; }
+    .concept-text { color: #8b949e; line-height: 1.8; margin-bottom: 12px; }
+    .concept-text:last-child { margin-bottom: 0; }
+    .diagram { background: #21262d; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin: 24px 0; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.8; color: #e3b341; overflow-x: auto; }
+    .mistakes-list { background: rgba(227,179,65,.1); border: 1px solid rgba(227,179,65,.2); padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+    .mistake-item { margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.05); }
+    .mistake-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+    .mistake-title { color: #e3b341; font-weight: 700; margin-bottom: 6px; }
+    .mistake-text { color: #8b949e; font-size: 14px; }
+    .quick-ref { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin-bottom: 24px; }
+    .quick-ref h4 { color: #e6edf3; font-size: 16px; margin-bottom: 12px; font-weight: 700; }
+    .quick-ref ul { list-style: none; margin-left: 0; }
+    .quick-ref li { color: #8b949e; font-size: 14px; margin-bottom: 8px; padding-left: 20px; position: relative; }
+    .quick-ref li:before { content: "•"; color: #e3b341; position: absolute; left: 0; }
+    .nav-footer { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.07); }
+    .nav-link { background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 16px; border-radius: 8px; text-align: center; transition: all .3s; }
+    .nav-link:hover { background: #21262d; border-color: rgba(255,255,255,.12); }
+    .nav-label { color: #8b949e; font-size: 12px; display: block; margin-bottom: 8px; }
+    .nav-title { color: #e6edf3; font-weight: 600; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="hero">
+    <span class="badge">PHASE 1 • WEEK 4 • 45 MIN</span>
+    <h1>🔗 IT Sourcing Fundamentals</h1>
+    <div class="objectives">
+      <div class="objective-item">Understand the sourcing spectrum: insource vs. outsource vs. hybrid</div>
+      <div class="objective-item">Master Global Capability Center (GCC) economics and market context</div>
+      <div class="objective-item">Compare contract models: T&M, Fixed Price, Outcome-based</div>
+      <div class="objective-item">Design sourcing strategies that align cost, quality, and strategic goals</div>
+    </div>
+    <div class="time-estimate">💡 Estimated time: 45 minutes | Self-paced</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🎯 Why This Matters</div>
+    <p style="color: #8b949e; line-height: 1.8; margin-bottom: 16px;">
+      Sourcing decisions affect costs, capability, speed, and risk. A company can either build IT capabilities in-house (full control, high cost), outsource to vendors (low cost, less control), or use a hybrid model. Getting this decision right saves millions. Getting it wrong creates dependency and quality issues.
+    </p>
+    <p style="color: #8b949e; line-height: 1.8;">
+      The market has evolved dramatically. Global Capability Centers (GCCs) are increasingly hubs of innovation, not just cost arbitrage. The best outsourcing partnerships are outcome-based, not time-and-materials. Your ability to design sourcing strategies that balance cost, quality, and strategic goals is critical.
+    </p>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🧠 Core Concepts</div>
+
+    <div class="concept-box">
+      <div class="concept-title">1. The Sourcing Spectrum</div>
+      <div class="concept-text">
+        <strong>Full Insource:</strong> Everything built and managed in-house. Full control, high cost, slow to scale. Used for: strategic capabilities, competitive advantage. Example: Google building its own data centers instead of relying on outsourcers.
+      </div>
+      <div class="concept-text">
+        <strong>Hybrid (Most Common):</strong> Core capabilities in-house, commodity functions outsourced. Insource: application development, architecture, innovation. Outsource: infrastructure operations, support, maintenance. Balanced: cost control, speed, strategic focus.
+      </div>
+      <div class="concept-text">
+        <strong>Full Outsource:</strong> Everything outsourced. Low cost, less control, dependency risk. Used for: non-strategic functions, companies without IT expertise. Example: small companies outsourcing all IT to managed service providers.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">2. Global Capability Center (GCC) Economics</div>
+      <div class="concept-text">
+        <strong>Market Context (2024):</strong> 1,700+ GCCs in India employing 1.9M people. Emerging alternatives: Poland (skilled, timezone advantage for Europe), Philippines (English-speaking, customer service), Brazil/LatAm (nearshore for Americas).
+      </div>
+      <div class="concept-text">
+        <strong>Cost Index (vs. US = 100):</strong> India: 25-35%, Poland: 45-55%, Eastern Europe: 35-50%, LatAm: 40-50%, Philippines: 20-30%.
+      </div>
+      <div class="concept-text">
+        <strong>GCC Setup Economics:</strong> Initial investment to set up 500-person center in India: $2-5M (real estate, IT infrastructure, security, hiring). Ramp timeline: 12-24 months to full productivity. Annual fully-loaded cost per person: $30-50K (including overhead, management, attrition). Attrition typical: 20-25% annually.
+      </div>
+      <div class="concept-text">
+        <strong>When to Use GCC:</strong> Best for: sustained, repeatable work (infrastructure operations, application maintenance, testing, business process outsourcing). Worse for: strategic development, architecture, client-facing roles. Long-term commitment (minimum 3-5 years) to break even on setup costs.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">3. Contract Commercial Models</div>
+      <div class="concept-text">
+        <strong>Time & Materials (T&M):</strong> Vendor bills for time spent + expenses. Flexibility (scope can evolve), but cost risk on buyer (unbounded spend). Common for: projects with uncertain scope, professional services. Risk: cost overruns, vendor incentive misalignment (more hours = more revenue).
+      </div>
+      <div class="concept-text">
+        <strong>Fixed Price:</strong> Vendor commits to fixed cost for defined scope. Cost certainty for buyer, but scope lock (changes are expensive). Risk: vendor under-invests in quality, scope disputes. Best for: well-defined projects (e.g., infrastructure migration), where scope is clear upfront.
+      </div>
+      <div class="concept-text">
+        <strong>Outcome-Based (Emerging):</strong> Vendor compensated based on outcomes (cost savings achieved, uptime maintained, revenue driven). Aligns vendor/buyer incentives, but complex to measure. Best for: strategic partnerships, long-term relationships. Example: vendor paid based on how much cost they reduce or revenue they enable.
+      </div>
+      <div class="concept-text">
+        <strong>Staffing Models:</strong> Dedicated team (vendor assigns people exclusively to buyer), shared resources (vendor shares people across clients), on-demand (buy from vendor's pool as needed). Dedicated = consistency, shared = cost efficiency, on-demand = maximum flexibility.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">4. Vendor Landscape: The "Big 5" Global Services</div>
+      <div class="concept-text">
+        <strong>TCS (Tata Consultancy Services):</strong> $28B revenue, 600K+ employees, strong in IT services, digital, infrastructure. India-based, global presence. Known for: large transformations, infrastructure management.
+      </div>
+      <div class="concept-text">
+        <strong>Infosys:</strong> $21B revenue, 300K+ employees. Similar to TCS, strong in digital, cloud, applications development.
+      </div>
+      <div class="concept-text">
+        <strong>Wipro:</strong> $11B revenue, 250K+ employees. Strong in cloud, applications, IT infrastructure.
+      </div>
+      <div class="concept-text">
+        <strong>Accenture:</strong> $65B revenue, primarily consulting and digital. Higher-cost but stronger on consulting and transformation strategy.
+      </div>
+      <div class="concept-text">
+        <strong>IBM:</strong> $60B revenue, diversified (cloud, AI, infrastructure). Global, but increasingly focusing on hybrid cloud and AI.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">5. Hyperscaler Partnerships</div>
+      <div class="concept-text">
+        AWS, Azure, GCP offer partnership programs for managed services. Enterprise Discount Programs (EDPs) offer 15-35% discount off list price for multi-year commitments. Co-sell programs where hyperscaler and partner jointly sell to customers.
+      </div>
+      <div class="concept-text">
+        <strong>Economics:</strong> Typical EDP: 1-year $1M spend commitment gets 20% discount, 3-year commitment gets 35% discount. Savings are substantial ($150-350K annually on $1M spend).
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">📊 Key Frameworks</div>
+
+    <div class="diagram">
+SOURCING DECISION FRAMEWORK
+
+Strategic Importance?
+├─ HIGH → Insource
+│         (Build in-house, control capability)
+│
+└─ LOW → Outsource or Hybrid
+          (Use vendor, focus on cost/efficiency)
+
+Scale Requirements?
+├─ Growing → GCC or Outsource
+│           (Scalable, flexible)
+│
+└─ Stable → Insource or Hybrid
+           (Build once, operate)
+
+Time to Market?
+├─ Critical → Insource or Hybrid
+│            (Full control)
+│
+└─ Flexible → Outsource
+             (Use vendor capacity)
+
+Cost Sensitivity?
+├─ High → GCC (30-35% of onshore)
+│
+└─ Medium → Nearshore (45-55%)
+           or Outsource (Fixed price)
+
+Sourcing Decision Grid:
+┌─────────────────────────────────────┐
+│ INSOURCE  │ HYBRID       │ OUTSOURCE │
+├─────────────────────────────────────┤
+│ Strategic │ Core + Ops   │ Non-Core  │
+│ Competitive│ Outsourced   │ Commodity │
+│ Innovation │              │ Repetitive│
+└─────────────────────────────────────┘
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🌍 Real-World Application</div>
+    <div class="concept-box">
+      <div class="concept-title">Example: Tech Company Sourcing Strategy</div>
+      <div class="concept-text">
+        A $500M SaaS company wants to scale infrastructure and support costs without proportional headcount growth. Current state: $50M annual IT spend (mostly on-premises staff and vendors). Problem: scaling R&D requires growing teams, but cost is rising faster than revenue.
+      </div>
+      <div class="concept-text">
+        <strong>Sourcing Strategy:</strong> (1) Insource: Core product development (keep in-house for competitive advantage), (2) Hybrid: Infrastructure operations (build a small team in-house for strategic control, outsource routine ops to vendor), (3) Outsource: Customer support (outsource to lower-cost vendor), (4) GCC: Testing and QA (establish a 200-person GCC in India for quality assurance).
+      </div>
+      <div class="concept-text">
+        <strong>Economics:</strong> New model: $35M annual IT spend (30% reduction). Cost breakdown: Insource R&D ($15M for core team), Hybrid ops ($8M vendor + small in-house team), Outsourced support ($4M), GCC testing ($8M). Savings: $15M annually. Break-even on GCC setup: 18 months.
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">⚠ Common Mistakes</div>
+    <div class="mistakes-list">
+      <div class="mistake-item">
+        <div class="mistake-title">1. Outsourcing Strategic Capabilities</div>
+        <div class="mistake-text">
+          Outsourcing what should be core (R&D, architecture, product development) creates dependency and reduces strategic control. Outsource commodities, insource strategy.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">2. GCC Setup Without Long-Term Commitment</div>
+        <div class="mistake-text">
+          GCC setup is expensive ($2-5M). If you're not committed to 3-5 year term, it doesn't make financial sense. Use on-demand outsourcing for short-term needs.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">3. Fixed-Price Contracts With Vague Scope</div>
+        <div class="mistake-text">
+          Fixed-price only works if scope is crystal clear. Vague scope leads to disputes and vendor corner-cutting. Invest in requirements clarity before signing fixed-price contracts.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">4. Vendor Lock-In Without Exit Strategy</div>
+        <div class="mistake-text">
+          Long vendor relationships create switching costs. Always negotiate exit clauses, transition assistance, knowledge transfer. Don't be stuck with bad vendor.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔖 Quick Reference Card</div>
+
+    <div class="quick-ref">
+      <h4>Sourcing Decision Matrix</h4>
+      <ul>
+        <li><strong>Strategic + High Growth:</strong> Insource</li>
+        <li><strong>Strategic + Stable:</strong> Hybrid (keep core in-house, outsource ops)</li>
+        <li><strong>Non-Strategic + High Cost:</strong> Outsource or GCC</li>
+        <li><strong>Non-Strategic + Low Cost:</strong> Outsource or Managed Services</li>
+      </ul>
+    </div>
+
+    <div class="quick-ref">
+      <h4>GCC Economics Summary</h4>
+      <ul>
+        <li>Setup cost (500-person): $2-5M</li>
+        <li>Ramp timeline: 12-24 months</li>
+        <li>Fully-loaded cost per person: $30-50K/year</li>
+        <li>Attrition: 20-25% annually</li>
+        <li>Minimum commitment: 3-5 years</li>
+      </ul>
+    </div>
+
+    <div class="quick-ref">
+      <h4>Contract Model Comparison</h4>
+      <ul>
+        <li><strong>T&M:</strong> Flexibility, cost risk</li>
+        <li><strong>Fixed Price:</strong> Cost certainty, scope lock</li>
+        <li><strong>Outcome-Based:</strong> Aligned incentives, complex measurement</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🚀 Next Steps</div>
+    <p style="color: #8b949e; margin-bottom: 24px;">
+      You now understand sourcing fundamentals. In Phase 2, you'll design comprehensive sourcing strategies, negotiate vendor agreements, and build business cases for sourcing decisions.
+    </p>
+  </div>
+
+  <div class="nav-footer">
+    <a href="p1-m6-data-foundations.html" class="nav-link">
+      <span class="nav-label">← PREV MODULE</span>
+      <span class="nav-title">Data & AI</span>
+    </a>
+    <a href="learning-plan.html" class="nav-link">
+      <span class="nav-label">BACK TO</span>
+      <span class="nav-title">Learning Plan</span>
+    </a>
+    <a href="p1-m8-delivery-foundations.html" class="nav-link">
+      <span class="nav-label">NEXT MODULE →</span>
+      <span class="nav-title">Program Delivery</span>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

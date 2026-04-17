@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IT Sourcing & Vendors | Tech Strategy Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #21262d;
+            --border: rgba(255,255,255,0.08);
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #e3b341;
+            --accent-light: rgba(227, 179, 65, 0.1);
+            --accent-border: rgba(227, 179, 65, 0.3);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* STICKY NAV */
+        nav.sticky-top {
+            position: sticky;
+            top: 0;
+            background: linear-gradient(180deg, var(--surface) 0%, rgba(22,27,34,0.95) 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        nav.sticky-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav.sticky-top .nav-left {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        nav.sticky-top a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        nav.sticky-top a:hover {
+            color: var(--accent);
+        }
+
+        nav.sticky-top .nav-right {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        nav.sticky-top .nav-right a {
+            padding: 0.5rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        nav.sticky-top .nav-right a:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, var(--accent-light) 0%, transparent 100%),
+                        linear-gradient(to bottom, var(--surface) 0%, var(--bg) 100%);
+            border-bottom: 1px solid var(--accent-border);
+            padding: 4rem 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #f5c563 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-chip {
+            background: var(--accent-light);
+            border: 1px solid var(--accent-border);
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.95rem;
+            flex: 1;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        /* SECTION */
+        section {
+            max-width: 1200px;
+            margin: 0 auto 4rem;
+            padding: 0 2rem;
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--text);
+        }
+
+        /* BIG PICTURE */
+        .spectrum-container {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .spectrum-bar {
+            background: linear-gradient(to right, #ff6b6b, #ffa94d, #ffd93d, #6bcf7f, #4ecdc4);
+            height: 12px;
+            border-radius: 100px;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .spectrum-labels {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .spectrum-label {
+            font-size: 0.9rem;
+            line-height: 1.4;
+            padding: 1rem;
+            background: var(--surface2);
+            border-left: 3px solid var(--accent);
+            border-radius: 4px;
+        }
+
+        .spectrum-label strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .spectrum-best-for {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1rem;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .spectrum-insight {
+            background: linear-gradient(135deg, var(--accent-light) 0%, transparent 100%);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 4px;
+            font-style: italic;
+            color: var(--text);
+            font-size: 1rem;
+        }
+
+        /* CARDS */
+        .grid-3x2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(227, 179, 65, 0.1);
+        }
+
+        .card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.75rem;
+            color: var(--text);
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            color: var(--muted);
+            flex-grow: 1;
+            margin-bottom: 1.5rem;
+        }
+
+        .key-insight {
+            background: var(--accent-light);
+            border-left: 3px solid var(--accent);
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            color: var(--text);
+            font-weight: 500;
+            font-style: italic;
+        }
+
+        /* FRAMEWORKS */
+        .frameworks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .framework-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .scoring-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .scoring-table th,
+        .scoring-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .scoring-table th {
+            background: var(--surface2);
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        .scoring-table tr:hover {
+            background: var(--surface2);
+        }
+
+        .cost-curve {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            height: 200px;
+            margin-top: 1rem;
+            gap: 1rem;
+            padding: 1rem;
+            background: var(--surface2);
+            border-radius: 4px;
+        }
+
+        .curve-bar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            flex: 1;
+        }
+
+        .bar {
+            width: 100%;
+            background: linear-gradient(180deg, var(--accent) 0%, rgba(227, 179, 65, 0.5) 100%);
+            border-radius: 4px 4px 0 0;
+            min-height: 30px;
+        }
+
+        .bar.onshore { height: 200px; background: linear-gradient(180deg, #ff6b6b 0%, rgba(255,107,107,0.5) 100%); }
+        .bar.outsource { height: 150px; background: linear-gradient(180deg, #4ecdc4 0%, rgba(78,205,196,0.5) 100%); }
+        .bar.gcc { height: 80px; background: linear-gradient(180deg, #ffd93d 0%, rgba(255,217,61,0.5) 100%); }
+
+        .curve-label {
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .governance-pyramid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .pyramid-level {
+            padding: 1.5rem;
+            background: var(--surface2);
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .pyramid-level h5 {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        /* CONNECTION CARDS */
+        .connections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .connection-card {
+            background: var(--surface);
+            border: 2px solid;
+            border-radius: 8px;
+            padding: 1.5rem;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .connection-card h4 {
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .connection-card.ma { border-color: #f78166; }
+        .connection-card.ma h4 { color: #f78166; }
+
+        .connection-card.cost { border-color: #79c0ff; }
+        .connection-card.cost h4 { color: #79c0ff; }
+
+        .connection-card.model { border-color: #56d364; }
+        .connection-card.model h4 { color: #56d364; }
+
+        .connection-card.delivery { border-color: #58a6ff; }
+        .connection-card.delivery h4 { color: #58a6ff; }
+
+        /* CUTTING EDGE */
+        .cutting-edge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .cutting-edge-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cutting-edge-card::before {
+            content: '✨';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 1.5rem;
+            opacity: 0.3;
+        }
+
+        .cutting-edge-card h4 {
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+            font-size: 1.1rem;
+        }
+
+        .cutting-edge-card p {
+            color: var(--muted);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* QUICK REFERENCE */
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .reference-section {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+        }
+
+        .reference-section h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .reference-section ul {
+            list-style: none;
+            columns: 1;
+            gap: 1rem;
+        }
+
+        .reference-section li {
+            color: var(--muted);
+            font-size: 0.9rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .reference-section li:last-child {
+            border-bottom: none;
+        }
+
+        /* BOTTOM NAV */
+        .bottom-nav {
+            background: var(--surface);
+            border-top: 1px solid var(--border);
+            padding: 2rem;
+            margin-top: 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bottom-nav a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .bottom-nav a:hover {
+            color: #f5c563;
+        }
+
+        .bottom-nav .nav-center {
+            text-align: center;
+        }
+
+        .bottom-nav .nav-center a {
+            font-size: 1.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2rem; }
+            .hero-stats { flex-direction: column; }
+            .stat-chip { min-width: auto; }
+            .spectrum-labels, .spectrum-best-for { grid-template-columns: 1fr; }
+            .grid-3x2 { grid-template-columns: 1fr; }
+            nav.sticky-top { flex-direction: column; gap: 1rem; }
+            .bottom-nav { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+<style>
+#globalNav{
+  position:sticky;top:0;z-index:999;
+  background:rgba(13,17,23,0.97);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  backdrop-filter:blur(12px);
+}
+#globalNav .gnav-top{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 20px;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+#globalNav .gnav-brand{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}
+#globalNav .gnav-brand span{color:#58a6ff}
+#globalNav .gnav-spacer{flex:1}
+#globalNav .gnav-link{
+  color:#8b949e;text-decoration:none;font-size:12px;
+  padding:4px 10px;border-radius:5px;
+  border:1px solid transparent;transition:all .15s;
+}
+#globalNav .gnav-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+#globalNav .gnav-domains{
+  display:flex;align-items:center;gap:4px;
+  padding:6px 20px;overflow-x:auto;
+  scrollbar-width:none;
+}
+#globalNav .gnav-domains::-webkit-scrollbar{display:none}
+.dn-link{
+  display:flex;align-items:center;gap:5px;
+  color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:6px;
+  border:1px solid transparent;
+  white-space:nowrap;transition:all .15s;
+  flex-shrink:0;
+}
+.dn-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+.dn-icon{font-size:12px}
+</style>
+<nav id="globalNav">
+  <div class="gnav-top">
+    <a href="index.html" class="gnav-brand">Tech Strategy <span>Learning OS</span></a>
+    <div class="gnav-spacer"></div>
+    <a href="index.html" class="gnav-link">🏠 Hub</a>
+    <a href="mindmap.html" class="gnav-link">🗺 Mind Map</a>
+    <a href="learning-plan.html" class="gnav-link">📋 Plan</a>
+  </div>
+  <div class="gnav-domains">
+    <a href="01-ma-technology.html" class="dn-link"><span class="dn-icon">🤝</span><span class="dn-label">M&A</span></a><a href="02-it-cost-optimization.html" class="dn-link"><span class="dn-icon">💰</span><span class="dn-label">IT Cost</span></a><a href="03-operating-model.html" class="dn-link"><span class="dn-icon">🏗</span><span class="dn-label">Op Model</span></a><a href="04-enterprise-architecture.html" class="dn-link"><span class="dn-icon">🔷</span><span class="dn-label">Architecture</span></a><a href="05-digital-cx.html" class="dn-link"><span class="dn-icon">✨</span><span class="dn-label">Digital & CX</span></a><a href="06-data-ai-strategy.html" class="dn-link"><span class="dn-icon">🧠</span><span class="dn-label">Data & AI</span></a><a href="07-it-sourcing.html" class="dn-link" style="border-color:#e3b341;background:#e3b34122;color:#e3b341"><span class="dn-icon">🔗</span><span class="dn-label">Sourcing</span></a><a href="08-program-delivery.html" class="dn-link"><span class="dn-icon">🚀</span><span class="dn-label">Delivery</span></a>
+  </div>
+</nav>
+    <!-- STICKY NAV -->
+    
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">💼 IT Sourcing & Vendors</h1>
+            <p class="hero-subtitle">Building the right outsourcing strategy: when to make vs. buy, vendor selection, and global delivery models</p>
+            <div class="hero-stats">
+                <div class="stat-chip">$1.3T+ annual IT outsourcing market</div>
+                <div class="stat-chip">30–50% cost reduction via GCC vs. onshore</div>
+                <div class="stat-chip">Top 10 vendors = 60–70% of IT spend</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BIG PICTURE -->
+    <section>
+        <h2>🎯 The Big Picture: The IT Sourcing Spectrum</h2>
+        <div class="spectrum-container">
+            <p style="color: var(--muted); margin-bottom: 1.5rem;">Where should each IT function sit on the spectrum from fully internal to fully outsourced?</p>
+
+            <div class="spectrum-bar"></div>
+
+            <div class="spectrum-labels">
+                <div class="spectrum-label">
+                    <strong>1️⃣ Full Insource</strong>
+                    All IT done internally
+                    <br><small style="color: var(--muted);">Maximum control, maximum cost</small>
+                </div>
+                <div class="spectrum-label">
+                    <strong>2️⃣ Staff Augmentation</strong>
+                    External contractors fill gaps
+                    <br><small style="color: var(--muted);">Flexible capacity</small>
+                </div>
+                <div class="spectrum-label">
+                    <strong>3️⃣ Managed Services</strong>
+                    Vendor operates a service/tower
+                    <br><small style="color: var(--muted);">Cost certainty + expertise</small>
+                </div>
+                <div class="spectrum-label">
+                    <strong>4️⃣ GCC / Captive</strong>
+                    Owned offshore center
+                    <br><small style="color: var(--muted);">Cost + control + IP safety</small>
+                </div>
+                <div class="spectrum-label">
+                    <strong>5️⃣ Full Outsource</strong>
+                    Vendor runs entire function
+                    <br><small style="color: var(--muted);">Cost reduction, governance risk</small>
+                </div>
+            </div>
+
+            <div class="spectrum-best-for">
+                <div><strong>Best for:</strong> Differentiated/core IP work</div>
+                <div><strong>Best for:</strong> Skill gaps/surge capacity</div>
+                <div><strong>Best for:</strong> Commodity IT towers</div>
+                <div><strong>Best for:</strong> Sustained offshore delivery</div>
+                <div><strong>Best for:</strong> Non-core functions only</div>
+            </div>
+
+            <div class="spectrum-insight">
+                💡 The optimal model is almost never at the extremes — it's a hybrid that matches each IT function to the right sourcing model. The mistake is outsourcing for cost alone without considering strategic control and knowledge retention.
+            </div>
+        </div>
+    </section>
+
+    <!-- CORE CONCEPTS -->
+    <section>
+        <h2>📚 Core Concepts</h2>
+        <div class="grid-3x2">
+            <div class="card">
+                <h4>Outsourcing Strategy</h4>
+                <p>Deciding which IT functions to outsource vs. retain. Framework: (1) Strategic importance — keep what differentiates you, (2) Capability maturity — outsource where vendors excel, (3) Cost economics — model total cost, (4) Control requirements — keep IP-sensitive work.</p>
+                <div class="key-insight">The mistake is outsourcing for cost alone — strategic control and knowledge retention are equally important.</div>
+            </div>
+
+            <div class="card">
+                <h4>Vendor Landscape & Selection</h4>
+                <p>Market tiers: Tier 1 Integrators (Accenture, IBM, Infosys, TCS, Wipro), Tier 2 (Cognizant, Capgemini, HCL), and Hyperscalers (AWS, Azure, GCP). RFP/RFI process requires requirements definition, structured scoring, demos, reference checks, and commercial negotiation.</p>
+                <div class="key-insight">The best outcomes come from structured, relationship-informed evaluation, not the lowest bid.</div>
+            </div>
+
+            <div class="card">
+                <h4>GCC / Global Capability Center</h4>
+                <p>A captive offshore delivery center owned by the enterprise. India hosts 75%+ of global GCCs. Setup: location selection → entity setup → talent acquisition → governance model → maturity evolution. Long-run cost is 40–60% of onshore.</p>
+                <div class="key-insight">GCCs take 12–24 months to reach full productivity — the business case must account for ramp-up costs, but long-run economics are compelling.</div>
+            </div>
+
+            <div class="card">
+                <h4>Contract Commercial Models</h4>
+                <p>T&M (flexible, cost risk with client), Fixed Price (cost risk with vendor, needs well-scoped work), Outcome-Based (pay for results, e.g., per transaction). Growing trend: outcome-based contracting requires mature measurement capabilities from both parties.</p>
+                <div class="key-insight">Most IT contracts are T&M in practice even when written as fixed price — scope changes erode the fixed price construct within months.</div>
+            </div>
+
+            <div class="card">
+                <h4>Vendor Governance & Performance</h4>
+                <p>SLA framework with service levels, measurements, and penalties. Governance rhythm: operational reviews (weekly/monthly), steering committee (quarterly), executive QBRs (annual). Decision rights, escalation paths, and relationship models (single vs. multi-threaded) are critical.</p>
+                <div class="key-insight">Poorly governed vendor relationships cost as much as the savings they were meant to deliver — governance investment pays for itself.</div>
+            </div>
+
+            <div class="card">
+                <h4>Hyperscaler Partnership Strategy</h4>
+                <p>Managing AWS, Azure, GCP relationships at enterprise level. Enterprise Discount Programs (EDPs): commit to $X spend over 3 years for 15–35% discounts. Co-sell programs, marketplace credits, and co-innovation agreements.</p>
+                <div class="key-insight">The hyperscaler relationship is now one of the most strategically important vendor relationships a CIO manages — treat it as partnership, not procurement.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KEY FRAMEWORKS -->
+    <section>
+        <h2>🛠️ Key Frameworks</h2>
+        <div class="frameworks-grid">
+            <div class="framework-box">
+                <h3>Sourcing Decision Matrix</h3>
+                <p style="color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem;">For each IT function, score across 4 dimensions and plot to determine sourcing recommendation:</p>
+                <table class="scoring-table">
+                    <thead>
+                        <tr>
+                            <th>Function</th>
+                            <th>Strategic</th>
+                            <th>Vendor Cap</th>
+                            <th>Cost Gap</th>
+                            <th>Control</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>App Dev</td>
+                            <td>5</td>
+                            <td>4</td>
+                            <td>3</td>
+                            <td>4</td>
+                        </tr>
+                        <tr>
+                            <td>IT Helpdesk</td>
+                            <td>2</td>
+                            <td>5</td>
+                            <td>4</td>
+                            <td>2</td>
+                        </tr>
+                        <tr>
+                            <td>Data Center Ops</td>
+                            <td>3</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>3</td>
+                        </tr>
+                        <tr>
+                            <td>Cybersecurity</td>
+                            <td>5</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>5</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="framework-box">
+                <h3>GCC Business Case Model</h3>
+                <p style="color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem;">Cost comparison: Onshore vs. Outsourced vs. GCC over 5 years</p>
+                <div class="cost-curve">
+                    <div class="curve-bar">
+                        <div class="bar onshore" style="height: 180px;"></div>
+                        <div class="curve-label">Onshore<br>Year 3</div>
+                    </div>
+                    <div class="curve-bar">
+                        <div class="bar outsource" style="height: 140px;"></div>
+                        <div class="curve-label">Outsource<br>Year 3</div>
+                    </div>
+                    <div class="curve-bar">
+                        <div class="bar gcc" style="height: 100px;"></div>
+                        <div class="curve-label">GCC<br>Year 3</div>
+                    </div>
+                </div>
+                <p style="color: var(--muted); font-size: 0.85rem; margin-top: 1rem; text-align: center;">GCC breaks even at ~Year 2, delivering 40-60% cost reduction by Year 3</p>
+            </div>
+
+            <div class="framework-box">
+                <h3>Vendor Governance Operating Model</h3>
+                <div class="governance-pyramid">
+                    <div class="pyramid-level">
+                        <h5>🎯 Strategic (Annual)</h5>
+                        <p style="margin: 0; color: var(--muted); font-size: 0.85rem;">Executive reviews, partnership direction, pricing refresh, innovation agenda</p>
+                    </div>
+                    <div class="pyramid-level">
+                        <h5>📊 Management (Quarterly)</h5>
+                        <p style="margin: 0; color: var(--muted); font-size: 0.85rem;">Performance reviews, roadmap alignment, relationship health, escalations</p>
+                    </div>
+                    <div class="pyramid-level">
+                        <h5>⚙️ Operational (Weekly/Monthly)</h5>
+                        <p style="margin: 0; color: var(--muted); font-size: 0.85rem;">SLA tracking, issue resolution, status updates, team coordination</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOW IT CONNECTS -->
+    <section>
+        <h2>🔗 How It Connects</h2>
+        <div class="connections-grid">
+            <div class="connection-card ma">
+                <h4>M&A Technology</h4>
+                <p>Sourcing strategy is the 'who does the work' dimension of the operating model — they must be designed together, not in sequence.</p>
+            </div>
+            <div class="connection-card cost">
+                <h4>IT Cost Optimization</h4>
+                <p>Vendor rationalization and outsourcing model redesign represent 20–40% of IT spend in most enterprises — core cost levers.</p>
+            </div>
+            <div class="connection-card ma">
+                <h4>M&A & Carve-Out</h4>
+                <p>In a carve-out, inherited vendor contracts must be re-evaluated — TSA exits often require new sourcing arrangements for the NewCo.</p>
+            </div>
+            <div class="connection-card delivery">
+                <h4>Program Delivery</h4>
+                <p>Large outsourcing transitions are complex programs requiring dedicated governance, change management, and risk management.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUTTING EDGE -->
+    <section>
+        <h2>🚀 Cutting Edge 2025–26</h2>
+        <div class="cutting-edge-grid">
+            <div class="cutting-edge-card">
+                <h4>AI in Vendor Selection & Management</h4>
+                <p>AI tools automating vendor scoring (Ironclad, Icertis), real-time SLA monitoring dashboards, and predictive vendor risk scoring using financial + delivery data.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Outcome-Based Contracting at Scale</h4>
+                <p>Major shift from effort-based to outcome-based contracts: paying per resolved ticket, per claim, per feature. Accenture, TCS reporting 30–40% of new deals as outcome-based.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>GCC + AI = Capability Jump</h4>
+                <p>GCCs leveraging AI to leapfrog capability gaps — Indian GCCs deploying AI agents for code review, test automation, and incident response, matching onshore quality.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Cloud-Native Managed Services</h4>
+                <p>Traditional IT outsourcing declining. Rising: cloud-native managed services where hyperscaler partners (AWS MSPs, Azure Expert MSPs) manage cloud environments and operations.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Talent-as-a-Service Platforms</h4>
+                <p>Platforms like Toptal, Andela, Turing, Scale AI offer on-demand specialized tech talent (AI/ML, cloud architects) on flexible terms — disrupting staff augmentation.</p>
+            </div>
+            <div class="cutting-edge-card">
+                <h4>Sovereign Sourcing & Geopolitical Risk</h4>
+                <p>Geopolitical risk driving enterprises to diversify GCC locations to Poland, Romania, Colombia, Philippines, Egypt — reducing concentration risk and building resilience.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUICK REFERENCE -->
+    <section>
+        <h2>📋 Quick Reference</h2>
+        <div class="reference-grid">
+            <div class="reference-section">
+                <h4>Key Terms</h4>
+                <ul>
+                    <li>ITO, BPO, GCC, Captive Center</li>
+                    <li>Managed Services, T&M, Fixed Price</li>
+                    <li>Outcome-Based, SLA, OLA</li>
+                    <li>EDP (Enterprise Discount Program)</li>
+                    <li>RFP, RFI, MSP</li>
+                    <li>Staff Augmentation</li>
+                    <li>Vendor Governance</li>
+                </ul>
+            </div>
+            <div class="reference-section">
+                <h4>Key Deliverables</h4>
+                <ul>
+                    <li>Sourcing strategy & roadmap</li>
+                    <li>RFP/RFI documentation</li>
+                    <li>Vendor scoring matrix</li>
+                    <li>GCC feasibility study & business case</li>
+                    <li>Contract commercial model analysis</li>
+                    <li>Vendor governance framework</li>
+                    <li>Transition risk assessment</li>
+                </ul>
+            </div>
+            <div class="reference-section">
+                <h4>Client Questions This Answers</h4>
+                <ul>
+                    <li>Should we outsource our IT?</li>
+                    <li>Should we set up a GCC?</li>
+                    <li>How do we reduce vendor complexity?</li>
+                    <li>Are we getting value from outsourcing?</li>
+                    <li>How do we renegotiate IT contracts?</li>
+                    <li>What's the right hyperscaler strategy?</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTTOM NAV -->
+    <div class="bottom-nav">
+        <a href="06-data-ai-strategy.html">← Data & AI Strategy</a>
+        <div class="nav-center">
+            <a href="index.html">🏠</a>
+        </div>
+        <a href="08-program-delivery.html">Program Delivery →</a>
+    </div>
+</body>
+</html>

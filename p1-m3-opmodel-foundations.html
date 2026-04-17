@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Operating Model Fundamentals - Tech Strategy Learning</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #0d1117;
+      color: #e6edf3;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: #58a6ff; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+    #gnav .gsp{flex:1}
+    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+    #gnav .gd::-webkit-scrollbar{display:none}
+    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+
+    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+    .hero {
+      margin-bottom: 40px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(86,211,100,.1), rgba(86,211,100,.05));
+      border: 1px solid rgba(86,211,100,.15);
+      border-radius: 12px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(86,211,100,.2);
+      color: #56d364;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 42px;
+      margin-bottom: 16px;
+      color: #e6edf3;
+    }
+
+    .objectives {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    @media (max-width: 768px) {
+      .objectives { grid-template-columns: 1fr; }
+    }
+
+    .objective-item {
+      background: rgba(255,255,255,.03);
+      padding: 12px;
+      border-radius: 8px;
+      border-left: 3px solid #56d364;
+      font-size: 14px;
+    }
+
+    .time-estimate {
+      color: #8b949e;
+      font-size: 14px;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+
+    .section {
+      margin-bottom: 48px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #e6edf3;
+      padding-bottom: 12px;
+      border-bottom: 2px solid rgba(86,211,100,.3);
+    }
+
+    .concept-box {
+      background: #161b22;
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 24px;
+      margin-bottom: 24px;
+      border-radius: 8px;
+      border-left: 4px solid #56d364;
+    }
+
+    .concept-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #e6edf3;
+      margin-bottom: 12px;
+    }
+
+    .concept-text {
+      color: #8b949e;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .concept-text:last-child {
+      margin-bottom: 0;
+    }
+
+    .diagram {
+      background: #21262d;
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 24px;
+      border-radius: 8px;
+      margin: 24px 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #56d364;
+      overflow-x: auto;
+    }
+
+    .mistakes-list {
+      background: rgba(86,211,100,.1);
+      border: 1px solid rgba(86,211,100,.2);
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .mistake-item {
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid rgba(255,255,255,.05);
+    }
+
+    .mistake-item:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .mistake-title {
+      color: #56d364;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .mistake-text {
+      color: #8b949e;
+      font-size: 14px;
+    }
+
+    .quick-ref {
+      background: #161b22;
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 24px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .quick-ref h4 {
+      color: #e6edf3;
+      font-size: 16px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    .quick-ref ul {
+      list-style: none;
+      margin-left: 0;
+    }
+
+    .quick-ref li {
+      color: #8b949e;
+      font-size: 14px;
+      margin-bottom: 8px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .quick-ref li:before {
+      content: "•";
+      color: #56d364;
+      position: absolute;
+      left: 0;
+    }
+
+    .nav-footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 16px;
+      margin-top: 48px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,.07);
+    }
+
+    .nav-link {
+      background: #161b22;
+      border: 1px solid rgba(255,255,255,.07);
+      padding: 16px;
+      border-radius: 8px;
+      text-align: center;
+      transition: all .3s;
+    }
+
+    .nav-link:hover {
+      background: #21262d;
+      border-color: rgba(255,255,255,.12);
+    }
+
+    .nav-label {
+      color: #8b949e;
+      font-size: 12px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .nav-title {
+      color: #e6edf3;
+      font-weight: 600;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+  <!-- HERO -->
+  <div class="hero">
+    <span class="badge">PHASE 1 • WEEK 2 • 45 MIN</span>
+    <h1>🏗 Tech Operating Model Fundamentals</h1>
+    <div class="objectives">
+      <div class="objective-item">Understand the four organizational archetypes: centralized, federated, hybrid, product-led</div>
+      <div class="objective-item">Apply benchmarked spans and layers to design org structures</div>
+      <div class="objective-item">Calculate location strategy economics for offshore/onshore decisions</div>
+      <div class="objective-item">Explain how the product operating model shifts funding, governance, and metrics</div>
+    </div>
+    <div class="time-estimate">💡 Estimated time: 45 minutes | Self-paced</div>
+  </div>
+
+  <!-- WHY IT MATTERS -->
+  <div class="section">
+    <div class="section-title">🎯 Why This Matters</div>
+    <p style="color: #8b949e; line-height: 1.8; margin-bottom: 16px;">
+      How IT is organized determines how fast it can execute, how efficiently it operates, and how well it partners with the business. A perfectly centralized IT organization will execute faster but be less responsive to business needs. A fully federated structure will be responsive but chaotic and expensive. The right operating model is context-dependent.
+    </p>
+    <p style="color: #8b949e; line-height: 1.8;">
+      Operating model design is where organizational change meets technology strategy. Get this wrong and no amount of great technology will succeed. Get it right and a mediocre tech strategy becomes excellent.
+    </p>
+  </div>
+
+  <!-- CORE CONCEPTS -->
+  <div class="section">
+    <div class="section-title">🧠 Core Concepts</div>
+
+    <div class="concept-box">
+      <div class="concept-title">1. The Four Organizational Archetypes</div>
+      <div class="concept-text">
+        <strong>Centralized Model:</strong> All IT decisions, staffing, and operations consolidated under one CIO. One data center, one enterprise ERP, one cloud account, one set of standards. Advantages: economies of scale, consistent standards, easier cost control. Disadvantages: slow to respond to business unit needs, perceived as distant from business, difficult to support diverse businesses. Common in: manufacturing, government, highly regulated industries. Span of control: CIO manages 7-10 direct reports (VPs). Layers: CIO → VP → Director → Manager → IC. 4-5 layers typical.
+      </div>
+      <div class="concept-text">
+        <strong>Federated Model:</strong> Each business unit has its own CIO and IT budget. Headquarters has a small corporate IT team that sets standards and manages enterprise services. Advantages: responsive to business needs, can move fast. Disadvantages: duplicate spending, inconsistent standards, harder to consolidate vendor contracts. Common in: conglomerates, acquisitive companies, financial services. Span of control: BU CIOs manage their own teams (usually 5-30 people per BU). Can become expensive with duplication.
+      </div>
+      <div class="concept-text">
+        <strong>Hybrid/Hub-and-Spoke Model:</strong> Centralized infrastructure and applications team at HQ, federated business unit teams for supporting local needs. Central team owns ERP, data warehouse, cloud platforms, major infrastructure. BU teams own local systems, user support, custom development. Sweet spot for many large enterprises. Requires clear governance boundaries (what's central vs. what's distributed).
+      </div>
+      <div class="concept-text">
+        <strong>Product-Oriented Model:</strong> Emerging architecture where IT is organized around products/customer segments rather than functions. Each product team has full-stack IT (infrastructure, applications, data). Promotes ownership, faster time-to-market. Requires very mature engineering culture. Common in: tech companies, digital natives, scaled startups. Usually implies a platform team (shared infrastructure) + product teams (use platform).
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">2. Optimal Spans and Layers: The Benchmarks</div>
+      <div class="concept-text">
+        Organizational structure science has identified optimal spans of control. Too narrow and you have too many layers and slow decision-making. Too wide and managers are overwhelmed.
+      </div>
+      <div class="concept-text">
+        <strong>Hackett Group Benchmarks:</strong> Operational roles (helpdesk, infrastructure operations): optimal span = 7-9 people per manager. Knowledge work (architects, developers, engineers): optimal span = 5-7 people per manager. Executive roles (VPs, directors): optimal span = 6-8 people.
+      </div>
+      <div class="concept-text">
+        <strong>Layers:</strong> For a 500-person IT organization: centralized model typically has 5-6 layers. Federated can have more (each BU has its own layer structure). Hybrid typically 4-5 layers. Each additional layer slows decision-making and adds cost (more managers, fewer individual contributors).
+      </div>
+      <div class="concept-text">
+        <strong>The Cost Impact:</strong> Wider spans = fewer managers = lower overhead. A 500-person IT function with span of 8 has 62 managers. With span of 5 has 100 managers. That's 38 additional manager positions × $150K average cost = $5.7M additional overhead annually.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">3. Location Strategy Economics</div>
+      <div class="concept-text">
+        Where IT staff are located (onshore, nearshore, offshore) has massive economic implications. The decision requires modeling full-loaded costs and execution risks.
+      </div>
+      <div class="concept-text">
+        <strong>Cost Index Benchmarks:</strong> US onshore base = 100. Poland/Eastern Europe = 45-55 (45-55% of US cost). India = 25-35. Philippines = 20-30. LatAm (Mexico, Colombia, Brazil) = 40-50. China = 30-40.
+      </div>
+      <div class="concept-text">
+        <strong>Global Capability Center (GCC) Economics:</strong> Setup cost for a 500-person GCC in India = $2-5M (real estate, IT infrastructure, security). Ramp timeline = 12-24 months to full productivity. Long-run fully-loaded cost for India GCC = 25-35% of equivalent onshore cost (including overhead allocation, management, quality assurance, attrition, ramp losses).
+      </div>
+      <div class="concept-text">
+        <strong>India GCC Market Context:</strong> 1,700+ GCCs in India, employing 1.9M people (as of 2024). Major hubs: Bangalore, Hyderabad, Pune, Chennai. Talent supply is strong for infrastructure/operations roles, tighter for advanced roles (architects, engineers, data scientists). Attrition typical: 20-25% annually.
+      </div>
+      <div class="concept-text">
+        <strong>Decision Framework:</strong> Offshore best for: routine operations, infrastructure management, application maintenance, support. Nearshore good for: development, testing, QA, project management (better timezone overlap with HQ). Onshore essential for: architecture, strategic projects, client-facing roles, complex problem-solving.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">4. The Product Operating Model Shift</div>
+      <div class="concept-text">
+        The product operating model is replacing traditional IT org structures in many companies. Instead of organizing IT by function (infrastructure, applications, support), you organize by product or customer segment. The shift requires fundamental changes to four dimensions:
+      </div>
+      <div class="concept-text">
+        <strong>Funding Model Shift:</strong> Traditional: Each project goes through an approval cycle, competes with other projects, gets one-time funding if approved. Product: Product teams get sustained annual funding. They're accountable for outcomes, not just on-time delivery. This shifts behavior from "deliver the project then move on" to "own the product and improve it constantly."
+      </div>
+      <div class="concept-text">
+        <strong>Governance Shift:</strong> Traditional: PMO (Project Management Office) manages projects. Governance is about compliance, on-time/on-budget delivery. Product: Product Management office governs. Governance is about strategic alignment, business outcomes, user adoption. Decision-making is faster and more business-aligned.
+      </div>
+      <div class="concept-text">
+        <strong>Roles Shift:</strong> Traditional: Business Analyst → PM defines requirements. Developer builds. Tester verifies. Product: Product Owner (cross-functional), Engineering Manager, cross-functional squads. Everyone has shared accountability for outcomes, not just their piece of the puzzle.
+      </div>
+      <div class="concept-text">
+        <strong>Metrics Shift:</strong> Traditional: On-time delivery, on-budget delivery, defect rates. Product: Adoption rates, NPS (Net Promoter Score), business outcomes (revenue impact, cost savings, customer satisfaction). This aligns incentives with business value rather than project delivery.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">5. IT Governance Models</div>
+      <div class="concept-text">
+        How IT decisions are made and approved varies by model. Governance determines speed and accountability:
+      </div>
+      <div class="concept-text">
+        <strong>Centralized Governance:</strong> CIO owns all major technology decisions. Fast decisions for strategic initiatives, slow for local business needs. Risk: CIO becomes bottleneck.
+      </div>
+      <div class="concept-text">
+        <strong>Federated Governance:</strong> BU CIOs make local decisions, corporate IT sets enterprise standards. Slow for enterprise initiatives, fast for local changes. Risk: inconsistency and duplication.
+      </div>
+      <div class="concept-text">
+        <strong>Shared Governance (Hybrid):</strong> Executive steering committee (CFO, COO, BU heads, CIO) makes major decisions. CIO runs day-to-day. Requires clear escalation paths and authority boundaries. Most large companies use this model.
+      </div>
+    </div>
+
+    <div class="concept-box">
+      <div class="concept-title">6. Transition Planning: Moving Operating Models</div>
+      <div class="concept-text">
+        Changing operating models is organizationally traumatic. People fear reorganization (job security, career paths). Accounts-based customers worry about relationship continuity. You need a plan to manage the transition:
+      </div>
+      <div class="concept-text">
+        <strong>Transition Approach:</strong> Communicate the why early (why change is necessary, what's wrong with current model). Design the new structure with input from key stakeholders. Use transition teams to manage the shift. Create 90-day and 180-day milestones. Plan for attrition (typically 10-15% in first 6 months post-restructuring). Provide career path clarity for key talent.
+      </div>
+    </div>
+  </div>
+
+  <!-- KEY FRAMEWORKS -->
+  <div class="section">
+    <div class="section-title">📊 Key Frameworks</div>
+
+    <div class="diagram">
+ORGANIZATIONAL ARCHETYPE COMPARISON
+
+                Centralized    Federated    Hybrid       Product-Led
+Control        CIO controls   BU CIOs     Shared       Product Owners
+              all decisions   control     governance    own decisions
+
+Speed          Fast for       Fast for    Balanced     Fast for all
+              strategic      local
+
+Cost           Low            High        Medium       Medium-High
+              (economies)    (duplication) (balanced)   (team autonomy)
+
+Responsiveness Low            High        High         Very High
+
+Complexity     Simple         Complex     Complex      Very Complex
+
+Best for       Stable ops,    Acquisition Product      Digital-first,
+              regulated      portfolios  companies    tech firms
+
+Span of        8-10          5-7         7-9          5-7
+Control                                  (varies by
+                                         layer)
+    </div>
+
+    <div style="background: #161b22; border: 1px solid rgba(255,255,255,.07); padding: 24px; border-radius: 8px; margin: 24px 0;">
+      <h4 style="color: #e6edf3; margin-bottom: 16px; font-weight: 700;">Location Strategy: Full Cost Modeling</h4>
+      <p style="color: #8b949e; font-size: 14px; margin-bottom: 16px;">Total landed cost for 100-person IT team:</p>
+      <table style="width: 100%; color: #8b949e; font-size: 13px; border-collapse: collapse;">
+        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
+          <td style="padding: 8px 0; font-weight: 700; color: #e6edf3;">US Onshore</td>
+          <td style="padding: 8px 0;">$25-30M/yr</td>
+          <td style="padding: 8px 0; text-align: right; color: #56d364;">100 (baseline)</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
+          <td style="padding: 8px 0; font-weight: 700; color: #e6edf3;">Eastern Europe</td>
+          <td style="padding: 8px 0;">$13-16M/yr</td>
+          <td style="padding: 8px 0; text-align: right; color: #56d364;">45-55</td>
+        </tr>
+        <tr style="border-bottom: 1px solid rgba(255,255,255,.07);">
+          <td style="padding: 8px 0; font-weight: 700; color: #e6edf3;">India GCC</td>
+          <td style="padding: 8px 0;">$6-8M/yr (excl. setup)</td>
+          <td style="padding: 8px 0; text-align: right; color: #56d364;">25-35</td>
+        </tr>
+        <tr>
+          <td style="padding: 8px 0; font-weight: 700; color: #e6edf3;">Mixed Model</td>
+          <td style="padding: 8px 0;">$15-18M/yr</td>
+          <td style="padding: 8px 0; text-align: right; color: #56d364;">60-70</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- REAL-WORLD APPLICATION -->
+  <div class="section">
+    <div class="section-title">🌍 Real-World Application</div>
+    <div class="concept-box">
+      <div class="concept-title">Example: Hybrid Operating Model Redesign</div>
+      <div class="concept-text">
+        A $10B financial services company has a fully centralized IT organization (400 people, $60M budget). Business units report slow time-to-market, can't move fast on digital initiatives. The CIO wants to restructure to hybrid: central infrastructure/applications team + federated business unit teams.
+      </div>
+      <div class="concept-text">
+        <strong>Current State Analysis:</strong> Centralized CIO → 8 VPs (Infrastructure, Applications, Security, PMO, etc.). Each VP has 40-50 people. Span of control is tight. Decision-making is slow (everything escalates to CIO). BU business leaders frustrated with 12-18 month lead times for new systems.
+      </div>
+      <div class="concept-text">
+        <strong>Desired State Design:</strong> Central Infrastructure & Applications team (150 people) owned by Chief Architect. 4 BU CIOs, each managing 50-80 people. Hybrid governance: central team owns ERP, data warehouse, cloud platform, security standards. BU CIOs own local systems, user support, local development. Span of control: Central team → Architects/Managers (span of 8). BU teams → Managers (span of 6-7).
+      </div>
+      <div class="concept-text">
+        <strong>Economics:</strong> Restructure cost: $3-5M (severance, retained search, transition work). New structure: 4 additional VP salaries (+$2M annually), some duplicate middle management (slight increase in cost). Trade-off: Higher cost for faster time-to-market and business responsiveness. Pays for itself through faster product delivery and better customer experience.
+      </div>
+      <div class="concept-text">
+        <strong>Transition Plan:</strong> Month 1 — Design new structure, identify leaders, communication. Month 2-3 — Select BU CIOs, begin new team formation. Month 4-6 — Operate in hybrid mode (both old and new structures). Month 7+ — Full transition, measure outcomes.
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMON MISTAKES -->
+  <div class="section">
+    <div class="section-title">⚠ Common Mistakes</div>
+    <div class="mistakes-list">
+      <div class="mistake-item">
+        <div class="mistake-title">1. Designing Operating Model Without Considering Governance</div>
+        <div class="mistake-text">
+          You can't have a federated structure with centralized governance. They don't work together. If you give BUs autonomy (federated) but make them wait for central approval (centralized governance), you get the worst of both worlds. Align structure with governance.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">2. Ignoring Location Economics in Global Footprints</div>
+        <div class="mistake-text">
+          Setting up a GCC in India without accounting for ramp time and attrition is a trap. A 500-person GCC won't be fully productive for 18-24 months. Plan for this cost drag in your business case. Also plan for talent poaching by other companies (and your own competitors).
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">3. Restructuring Without Change Management</div>
+        <div class="mistake-text">
+          People fear reorganizations. If you don't communicate the why, manage the transition carefully, and provide career clarity, you'll lose key talent. The cost of losing knowledge workers exceeds the restructuring savings.
+        </div>
+      </div>
+      <div class="mistake-item">
+        <div class="mistake-title">4. Span of Control Cargo Cult</div>
+        <div class="mistake-text">
+          Everyone copies "Amazon's 2-pizza teams" or "Spotify's pod structure" without understanding their context. These structures work because Amazon and Spotify have mature engineering cultures. Copy the structure without the culture and you get chaos.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK REFERENCE -->
+  <div class="section">
+    <div class="section-title">🔖 Quick Reference Card</div>
+
+    <div class="quick-ref">
+      <h4>Optimal Spans of Control (Hackett Benchmarks)</h4>
+      <ul>
+        <li>Operational roles (helpdesk, ops): 7-9 people per manager</li>
+        <li>Knowledge work (architects, developers): 5-7 people per manager</li>
+        <li>Manager roles (directors, VPs): 6-8 people per manager</li>
+        <li>Wider spans = fewer managers = lower overhead</li>
+      </ul>
+    </div>
+
+    <div class="quick-ref">
+      <h4>Org Structure Implications</h4>
+      <ul>
+        <li>Centralized: Fast, consistent, but slow to respond to business</li>
+        <li>Federated: Responsive, but expensive and inconsistent</li>
+        <li>Hybrid: Balanced, most common for large enterprises</li>
+        <li>Product-Led: Fastest for product-centric companies, requires mature engineering culture</li>
+      </ul>
+    </div>
+
+    <div class="quick-ref">
+      <h4>Key Operating Model Questions</h4>
+      <ul>
+        <li>Is the business organized by function or product? Structure should follow business.</li>
+        <li>How much autonomy do business units need? This determines centralization level.</li>
+        <li>What's the cost of delay in IT decisions? If high, more federation needed.</li>
+        <li>What's the geographic footprint? This affects location strategy.</li>
+        <li>What's the governance model that matches the structure?</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- NEXT STEPS -->
+  <div class="section">
+    <div class="section-title">🚀 Next Steps</div>
+    <p style="color: #8b949e; margin-bottom: 24px;">
+      Operating model design determines how technology strategy gets executed. You now understand the archetypes and how they work. In Phase 2, you'll design a future-state operating model for a real scenario, complete with org chart, span/layers, and transition plan.
+    </p>
+    <p style="color: #8b949e;">
+      <strong>Recommended connections:</strong> Operating models directly impact cost optimization (spans affect overhead) and delivery capability (structure determines speed). M&A deals almost always require operating model redesign.
+    </p>
+  </div>
+
+  <!-- NAVIGATION FOOTER -->
+  <div class="nav-footer">
+    <a href="p1-m2-cost-foundations.html" class="nav-link">
+      <span class="nav-label">← PREV MODULE</span>
+      <span class="nav-title">IT Cost Optimization</span>
+    </a>
+    <a href="learning-plan.html" class="nav-link">
+      <span class="nav-label">BACK TO</span>
+      <span class="nav-title">Learning Plan</span>
+    </a>
+    <a href="p1-m4-arch-foundations.html" class="nav-link">
+      <span class="nav-label">NEXT MODULE →</span>
+      <span class="nav-title">Enterprise Architecture</span>
+    </a>
+  </div>
+</div>
+
+</body>
+</html>

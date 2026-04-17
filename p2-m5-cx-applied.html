@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>From Digital Strategy to Technology Roadmap</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
+        a { color: #58a6ff; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .hero { background: linear-gradient(135deg, #ffa657 20%, rgba(255, 166, 87, 0.1) 100%); border: 1px solid rgba(255, 166, 87, 0.3); border-radius: 8px; padding: 40px; margin-bottom: 40px; }
+        .hero-badge { display: inline-block; background: rgba(255, 166, 87, 0.2); border: 1px solid #ffa657; color: #ffa657; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
+        .hero h1 { font-size: 2.5em; margin-bottom: 8px; color: #ffa657; }
+        .hero-meta { display: flex; gap: 20px; margin-bottom: 20px; font-size: 14px; color: #8b949e; }
+        .hero-objectives { margin-top: 20px; }
+        .hero-objectives h3 { color: #e6edf3; margin-bottom: 10px; font-size: 14px; }
+        .hero-objectives ul { margin-left: 20px; }
+        .hero-objectives li { margin-bottom: 8px; }
+        .section { margin-bottom: 40px; }
+        .section h2 { color: #ffa657; font-size: 1.8em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .section h3 { color: #58a6ff; font-size: 1.2em; margin-top: 20px; margin-bottom: 12px; }
+        .section p { margin-bottom: 14px; color: #e6edf3; }
+        .section strong { color: #79c0ff; }
+        .framework { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
+        .framework-title { color: #ffa657; font-size: 1.1em; font-weight: 600; margin-bottom: 16px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .grid-item { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; border-radius: 6px; }
+        .grid-item h4 { color: #ffa657; margin-bottom: 10px; }
+        .grid-item p { font-size: 14px; color: #8b949e; }
+        .callout { background: rgba(255, 166, 87, 0.05); border-left: 3px solid #ffa657; padding: 16px; margin: 20px 0; border-radius: 4px; }
+        .callout-title { color: #ffa657; font-weight: 600; margin-bottom: 8px; }
+        .code-block { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; margin: 20px 0; border-radius: 6px; overflow-x: auto; font-size: 13px; font-family: monospace; color: #79c0ff; }
+        .timeline { position: relative; padding-left: 30px; }
+        .timeline-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+        .timeline-item:last-child { border-bottom: none; }
+        .timeline-marker { position: absolute; left: -10px; top: 0; width: 20px; height: 20px; background: #ffa657; border: 2px solid #0d1117; border-radius: 50%; }
+        .timeline-item h4 { color: #ffa657; margin-bottom: 8px; }
+        .table-wrapper { overflow-x: auto; margin: 20px 0; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th { background: #161b22; color: #ffa657; padding: 12px; text-align: left; border: 1px solid rgba(255, 255, 255, 0.07); }
+        td { padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.07); }
+        tr:nth-child(even) { background: rgba(255, 166, 87, 0.02); }
+        .footer-nav { display: flex; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
+        .nav-btn { flex: 1; padding: 12px 16px; background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; color: #58a6ff; text-align: center; font-size: 14px; }
+        .nav-btn:hover { background: #21262d; }
+        #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+        #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+        #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+        #gnav .gsp{flex:1}
+        #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+        #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+        #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+        .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+        .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    </style>
+</head>
+<body>
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="hero">
+        <div class="hero-badge">PHASE 2 — APPLIED FRAMEWORKS</div>
+        <h1>From Digital Strategy to Technology Roadmap</h1>
+        <div class="hero-meta">
+            <span>📅 Week 11-12</span>
+            <span>⏱ 90 minutes</span>
+            <span>🎯 Advanced</span>
+        </div>
+        <div class="hero-objectives">
+            <h3>Learning Objectives</h3>
+            <ul>
+                <li>Map customer journeys from experience to technology requirements</li>
+                <li>Assess technology capability gaps that inhibit digital strategy</li>
+                <li>Rationalize martech and CX stacks across 50-100 tools</li>
+                <li>Prioritize digital initiatives on value, feasibility, and risk</li>
+                <li>Design technology-enabled CX programs with realistic delivery roadmaps</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Why This Matters in Client Engagements</h2>
+        <p>Most digital transformation initiatives fail because they confuse "digital strategy" with "technology strategy." A company articulates a digital strategy—"become customer-centric, deliver seamless omnichannel experience, leverage data for personalization"—and hands it to IT to "implement." IT hears "build more tools" and "integrate more systems." Six months later, you have a $2M spend on MarTech tools, a confusing customer journey, and no measurable improvement in NPS or conversion rates. Your job is to translate the digital strategy into a specific, sequenced technology roadmap that actually delivers the desired customer experience. This requires understanding customer journey in detail, being ruthlessly honest about technology capability gaps, and building a prioritization framework that balances quick wins with strategic transformation.</p>
+        <p>This is where consultants add the most value. A CMO can articulate a vision. IT can implement systems. But translating the vision into executable technology roadmap—understanding which CX capabilities to build first, which MarTech tools to consolidate, how to deliver digital initiatives without breaking the business—requires consulting skills and disciplined methodology.</p>
+    </div>
+
+    <div class="section">
+        <h2>Customer Journey Analysis</h2>
+        <p>Before you can assess technology requirements, you need to understand the customer journey in detail. Not the marketing version (awareness, consideration, decision, advocacy) but the actual journey: what does the customer experience right now, what do they want to experience, and what technology gaps prevent them from getting there.</p>
+
+        <h3>Current State Journey Mapping</h3>
+        <p>Walk through the customer journey step-by-step, from initial awareness to post-purchase advocacy. For each step, assess: (1) how does the customer experience it today (online, offline, phone, email?), (2) what technology systems are involved (website, CRM, email marketing, customer service platform), (3) what data is collected, (4) what's the customer satisfaction with this step? Interview customers (mystery shopping for B2C, interviews with key accounts for B2B), interview frontline teams (customer service, sales, account management). You'll typically discover that different touchpoints are disconnected. The customer fills out a form on the website; that data doesn't automatically populate in the CRM. The sales rep has no visibility into the customer's support history. The customer service team can't see what marketing promised the customer. These disconnects are where customer experience suffers.</p>
+
+        <h3>Identifying Technology-Driven Pain Points</h3>
+        <p>Not all customer experience problems are technology problems. Some are process, some are people. But many are technology-driven. Examples: (1) slow website checkout (requires web performance optimization, mobile optimization), (2) can't find information (requires better information architecture and search), (3) inconsistent data across channels (requires data integration), (4) can't personalize (requires customer data platform and marketing automation), (5) slow response to support requests (requires better support routing and automation). For each identified pain point, determine: is this a technology problem or a non-technology problem? If it's technology, what would solving it require?</p>
+
+        <h3>Quantifying Business Impact</h3>
+        <p>For each pain point, quantify the business impact. If your e-commerce site has a 15% cart abandonment rate vs. industry average of 8%, what's the cost? If your website takes 5 seconds to load vs. competitor's 2 seconds, how does that affect conversion? (Industry research: every 1 second of page load time loss = 7% conversion rate reduction.) If your support team takes 48 hours to respond to email vs. competitor's 2 hours, how does that affect NPS? Quantifying impact justifies investment in technology solutions.</p>
+
+        <div class="callout">
+            <div class="callout-title">Example: B2B SaaS Customer Journey</div>
+            <p>Current state: prospect visits website, gets introduced by sales, signs contract, implementation takes 6 weeks (manual setup, training), customer is slow to adopt (limited personalization or onboarding), customer success team can't predict churn. Technology gaps: no self-service onboarding, no in-app guidance, no customer data platform to predict health/churn. Business impact: 40% of customers are "dormant" (paying but not using), NPS is 35 (industry average: 50), net retention is 95% (industry average: 110%). Investment in customer data platform, in-app engagement platform, and predictive analytics could improve NPS to 55 and net retention to 125%—high value initiatives.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>MarTech Stack Rationalization</h2>
+        <p>Most companies have a bloated marketing technology stack. You might find: email marketing platform, social media management tool, content management system, web analytics, marketing automation, CDP, DMP, programmatic advertising platform, marketing attribution tool, content personalization tool, landing page builder, survey tool, etc. Average is 50-100 marketing tools. They don't integrate well. Data is siloed. ROI is unclear. Your job is to rationalize the stack into a coherent architecture.</p>
+
+        <h3>The Stack Audit</h3>
+        <p>Start with inventory. What martech tools do you have? Which departments use which tools? What's the cost of each? What data does each own? What are the integration points? You'll typically find: (1) tools doing similar things (two email platforms, three analytics tools), (2) tools nobody uses (legacy platform still paying the license), (3) tools with poor integration (data is manually moved between systems), (4) tools with high implementation burden (expensive plugins, consulting services). The audit typically takes 4-6 weeks and involves interviews with marketing, sales, customer success, and IT.</p>
+
+        <h3>Target Architecture Design</h3>
+        <p>With the audit complete, design the target architecture. Typical structure: (1) foundational data layer (customer data platform or CDP that's the single source of truth for customer data), (2) engagement layer (email marketing, SMS, push notification, web/in-app personalization), (3) analytics layer (web analytics, marketing attribution, revenue analytics), (4) campaign orchestration (marketing automation that coordinates campaigns across channels). For each layer, select best-of-breed tools or an integrated suite. Considerations: data flow (can data flow from source to consumer?), integration effort (API-first tools are easier to integrate), cost per use (some tools are high-cost, used by few; consolidate to lower cost alternatives), and ease of use (if a tool is too complicated, marketing won't use it).</p>
+
+        <h3>Migration and Consolidation Plan</h3>
+        <p>With the target architecture designed, plan the migration. You can't cut over all tools at once; you'd disrupt campaigns and lose historical data. Typical approach: (1) stand up the CDP and begin migrating customer data from existing platforms, (2) while that's happening, stand up new email and engagement tools, (3) migrate campaigns from old tools to new tools (batch migrates are easier than person-by-person), (4) retire old tools (but keep them for historical reporting for 6-12 months). Timeline: 6-9 months for a full martech transformation. Cost: typically 40-60% of annual martech spend (if you're spending $2M/year on tools, budget $800K-1.2M for migration). Benefit: consolidated tooling cost is typically 20-30% lower than legacy spend; better data integration leads to better campaign results; less time spent on tool administration means more time on strategy.</p>
+
+        <div class="framework">
+            <div class="framework-title">Example: MarTech Stack Consolidation</div>
+            <table>
+                <tr>
+                    <th>Category</th>
+                    <th>Current State (Fragmented)</th>
+                    <th>Target State (Consolidated)</th>
+                    <th>Annual Cost Current</th>
+                    <th>Annual Cost Target</th>
+                    <th>Savings</th>
+                </tr>
+                <tr>
+                    <td>Email Marketing</td>
+                    <td>Marketo + ExactTarget</td>
+                    <td>Marketo (consolidate 2 platforms)</td>
+                    <td>$400K</td>
+                    <td>$250K</td>
+                    <td>$150K</td>
+                </tr>
+                <tr>
+                    <td>Analytics</td>
+                    <td>Google Analytics + Adobe Analytics + Mixpanel</td>
+                    <td>Google Analytics 4 + Adobe Analytics</td>
+                    <td>$250K</td>
+                    <td>$180K</td>
+                    <td>$70K</td>
+                </tr>
+                <tr>
+                    <td>CDP</td>
+                    <td>None (data scattered across platforms)</td>
+                    <td>mParticle or Segment</td>
+                    <td>$0</td>
+                    <td>$200K</td>
+                    <td>-$200K (net increase)</td>
+                </tr>
+                <tr>
+                    <td>Web/In-App Personalization</td>
+                    <td>Evergage + Optimizely + Adobe Target</td>
+                    <td>Adobe Target (consolidate)</td>
+                    <td>$300K</td>
+                    <td>$150K</td>
+                    <td>$150K</td>
+                </tr>
+                <tr>
+                    <td>Content Management</td>
+                    <td>WordPress + AEM + Contentful</td>
+                    <td>AEM (consolidate)</td>
+                    <td>$200K</td>
+                    <td>$180K</td>
+                    <td>$20K</td>
+                </tr>
+                <tr>
+                    <td><strong>Total</strong></td>
+                    <td></td>
+                    <td></td>
+                    <td><strong>$1.15M</strong></td>
+                    <td><strong>$960K</strong></td>
+                    <td><strong>$190K (16%)</strong></td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Digital Initiative Prioritization</h2>
+        <p>Once you have the technology capability assessment, you typically have 30-50 potential initiatives (improve website performance, implement personalization, improve mobile experience, implement live chat, etc.). You can't do them all simultaneously. You need a prioritization framework.</p>
+
+        <h3>The Prioritization Matrix</h3>
+        <p>Typical framework: 2x2 matrix with Value (x-axis) vs. Feasibility (y-axis). Plot each initiative. High value, high feasibility initiatives are quick wins (do first). High value, low feasibility initiatives are strategic (plan for later). Low value, high feasibility initiatives are nice-to-haves (lower priority). Low value, low feasibility initiatives are to abandon. Value is typically measured on 3 dimensions: (1) impact on top-line revenue (revenue increase), (2) impact on cost/efficiency (cost reduction), (3) impact on strategic capability (enables future initiatives). Feasibility is measured on 3 dimensions: (1) data readiness (do you have the data needed for this?), (2) technical complexity (how much engineering is needed?), (3) organizational readiness (are people ready to change?).</p>
+
+        <h3>Value Scoring Example</h3>
+        <p>Initiative: "Implement product recommendation engine." Value assessment: (1) revenue impact—if 10% of e-commerce revenue comes from recommendations and we improve conversion by 5%, that's $5M incremental revenue/year, (2) cost impact—negligible, (3) strategic capability—yes, this enables personalization strategy. Total value: $5M/year high impact. Feasibility assessment: (1) data readiness—we have product catalog, customer purchase history, browsing data—8/10 readiness, (2) technical complexity—we need to integrate a recommendation engine (could be packaged like Segment or custom like custom ML model)—6/10 complexity, (3) organizational readiness—marketing and product teams are aligned—8/10 readiness. Total feasibility: 7/10. Result: high value, high feasibility = quick win. Plan for implementation in Q1.</p>
+    </div>
+
+    <div class="section">
+        <h2>Digital Delivery Model and Organizational Change</h2>
+        <p>Most digital transformation initiatives fail not because of technology but because organizations don't change how they operate. The digital delivery model is critical: project-based (waterfall) vs. product-based (agile). This is where architecture and operating model intersect.</p>
+
+        <h3>Why Waterfall Kills Digital Initiatives</h3>
+        <p>Waterfall delivery: requirements → design → build → test → deploy. Takes 6-12 months. By the time you deploy, customer needs have changed, competitors have moved, technology has evolved. You're optimizing for phase delivery, not business outcomes. Agile delivery: two-week sprints, continuous user research, continuous deployment, rapid iteration based on feedback. Takes weeks for MVP, continuous improvement from there. You're optimizing for business outcomes and customer learning.</p>
+
+        <p>Digital initiatives require agile because: (1) you don't fully know what customers want—you need to learn through experimentation, (2) technology is changing fast—you need to adapt to new tools and capabilities, (3) competitive landscape is dynamic—you need to respond quickly. The shift from waterfall to agile is an operating model change, not just a delivery methodology change.</p>
+
+        <div class="callout">
+            <div class="callout-title">Sponsoring the Move to Agile for Digital</div>
+            <p>The biggest blocker to agile digital delivery: business sponsors used to waterfall. They want a fixed scope, fixed timeline, fixed budget at project start. Agile says: we're fixing budget and timeline, but scope adapts based on learning. This requires a different kind of sponsor engagement: governance based on outcomes (are we hitting the business targets?) rather than scope (are we building what we said we'd build?). Educating sponsors is often the most important part of the change.</p>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Case Study: Retail Bank Digital Transformation</h2>
+        <p>A $50B retail bank wants to transform from traditional to digital. Current state: branches are still primary channel, digital is 20% of transactions, NPS is 42 (industry: 50), annual churn is 8% (industry: 5%). Digital strategy: become the easiest bank to bank with, shift transactions online, improve service through data and personalization. Technology roadmap:</p>
+
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <h4>Wave 1 (Months 1-6): Digital Basics</h4>
+                <p>Modernize the website and mobile app (better UX, faster, more personalized). Implement personalization engine to show relevant products to customers based on profile and behavior. Implement live chat on website. Cost: $1.2M. Benefit: reduce website bounce rate by 20%, increase digital transactions by 10%. Achieves quick win and builds momentum.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <h4>Wave 2 (Months 6-12): Digital Capabilities</h4>
+                <p>Implement customer data platform (consolidate data from core banking system, mobile app, website, branches into unified customer view). Implement marketing automation (personalized email campaigns, next-best-action recommendations). Implement omnichannel customer service (customer can start issue on web, continue on app or in branch). Cost: $2M. Benefit: improve NPS by 8 points (to 50), reduce churn by 1 point (to 7%).</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <h4>Wave 3 (Months 12-18): Digital-First Services</h4>
+                <p>Launch digital-only product lines (faster approval for loans through data and decisioning). Implement predictive analytics for churn (identify at-risk customers before they leave, proactive engagement). Redesign branch experience around digital (branches become service centers, not transaction centers). Cost: $1.5M. Benefit: increase digital transactions to 50%, reduce churn to 5% (industry competitive), NPS to 55.</p>
+            </div>
+        </div>
+
+        <p><strong>Operating Model Change:</strong> To deliver this roadmap, the bank needs to shift from a traditional IT operating model (project-based, infrastructure-focused) to a digital-first operating model (product-based, customer-focused). The bank creates: (1) Digital Products team (owns customer experience, mobile app, web, personalization), (2) Data & Analytics team (owns CDP, analytics, predictive models), (3) Core Banking Services team (owns core systems, data integration, security), (4) Platform Services team (owns infrastructure, security, operations). Each team is cross-functional (product managers, engineers, data scientists, designers) and works in agile sprints. This is a major organizational change that requires new roles, new skills, new governance.</p>
+    </div>
+
+    <div class="section">
+        <h2>Quick Reference Card: Digital CX Transformation</h2>
+        <div class="framework">
+            <div class="framework-title">Key Steps in Digital CX Strategy-to-Roadmap Translation</div>
+            <p><strong>1. Customer Journey Mapping:</strong> Document current-state journey, identify pain points, quantify business impact. (2-3 weeks)</p>
+            <p><strong>2. Technology Capability Assessment:</strong> Inventory current martech/CX stack, identify gaps, design target architecture. (3-4 weeks)</p>
+            <p><strong>3. Initiative Identification:</strong> Generate 30-50 potential initiatives addressing gaps. (1 week)</p>
+            <p><strong>4. Prioritization:</strong> Score each initiative on value and feasibility, select first 5-7 for roadmap. (1 week)</p>
+            <p><strong>5. Roadmap Development:</strong> Sequence initiatives into waves (3-4 waves over 18-24 months), identify dependencies, build business case. (2 weeks)</p>
+            <p><strong>6. Delivery Model Definition:</strong> Shift from waterfall to agile, establish product teams, new governance. (2 weeks)</p>
+        </div>
+
+        <div class="framework" style="margin-top: 20px;">
+            <div class="framework-title">Common Digital CX Technology Domains</div>
+            <p><strong>Customer Data Foundation:</strong> Customer data platform (Segment, mParticle, Treasure Data) that unifies customer data from all sources.</p>
+            <p><strong>Personalization & Engagement:</strong> Web/app personalization (Adobe Target, Evergage), email marketing (Marketo, Klaviyo), push/SMS (Twilio), in-app messaging.</p>
+            <p><strong>Omnichannel Customer Service:</strong> Help desk/ticketing (Zendesk, Salesforce Service Cloud), live chat, knowledge management, AI-powered bot.</p>
+            <p><strong>Digital Experiences:</strong> Website/CMS, mobile app, progressive web app (PWA), chatbot interface.</p>
+            <p><strong>Analytics & Insights:</strong> Web analytics (GA4), product analytics (Amplitude, Mixpanel), marketing attribution, business intelligence.</p>
+            <p><strong>Commerce & Conversion:</strong> E-commerce platform (Shopify, Salesforce Commerce Cloud), payment processing, fraud detection, recommendation engine.</p>
+        </div>
+    </div>
+
+    <div class="footer-nav">
+        <a href="p2-m4-arch-applied.html" class="nav-btn">← Previous: Architecture</a>
+        <a href="p2-m6-data-applied.html" class="nav-btn">Next: AI Use Cases →</a>
+    </div>
+</div>
+
+</body>
+</html>

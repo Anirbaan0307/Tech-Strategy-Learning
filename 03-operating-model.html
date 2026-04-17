@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Operating Model | Strategy Learning</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #0d1117;
+            --surface: #161b22;
+            --surface2: #21262d;
+            --border: rgba(255,255,255,0.08);
+            --text: #e6edf3;
+            --muted: #8b949e;
+            --accent: #58a6ff;
+            --c-ma: #f78166;
+            --c-cost: #79c0ff;
+            --c-op: #56d364;
+            --c-arch: #d2a8ff;
+            --c-cx: #ffa657;
+            --c-data: #ff7b72;
+            --c-src: #e3b341;
+            --c-del: #58a6ff;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* TOP NAVIGATION */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: linear-gradient(to bottom, var(--surface), transparent);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            backdrop-filter: blur(10px);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        nav a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.95rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--c-op);
+            border-color: var(--c-op);
+            background: rgba(86, 211, 100, 0.1);
+        }
+
+        /* LAYOUT */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 4rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        section:last-of-type {
+            border-bottom: none;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--c-op), #a4e857);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        h3 {
+            font-size: 1.4rem;
+            margin: 1.5rem 0 0.5rem;
+            color: var(--text);
+        }
+
+        p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+        }
+
+        /* HERO */
+        .hero {
+            padding: 5rem 0 3rem;
+            border-bottom: 2px solid var(--c-op);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text);
+            background: linear-gradient(135deg, var(--c-op), #a4e857);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: var(--muted);
+            margin-bottom: 3rem;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .stat-chip {
+            background: var(--surface2);
+            border: 2px solid var(--c-op);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .stat-chip:hover {
+            background: rgba(86, 211, 100, 0.1);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(86, 211, 100, 0.2);
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--c-op);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: var(--muted);
+        }
+
+        /* BIG PICTURE */
+        .big-picture {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 3rem;
+            margin: 2rem 0;
+        }
+
+        .wheel-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .wheel-item {
+            background: var(--surface2);
+            border: 2px solid var(--c-op);
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .wheel-item:hover {
+            background: rgba(86, 211, 100, 0.1);
+            transform: scale(1.05);
+            box-shadow: 0 8px 24px rgba(86, 211, 100, 0.15);
+        }
+
+        .wheel-item h4 {
+            font-size: 1.1rem;
+            color: var(--c-op);
+            margin-bottom: 0.5rem;
+        }
+
+        .wheel-item p {
+            font-size: 0.9rem;
+        }
+
+        .wheel-center {
+            grid-column: 3;
+            grid-row: 3;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--c-op), #a4e857);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #000;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+
+        .wheel-note {
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-style: italic;
+            margin-top: 1rem;
+            padding: 1rem;
+            border-left: 3px solid var(--c-op);
+            background: rgba(86, 211, 100, 0.05);
+            border-radius: 4px;
+        }
+
+        /* CORE CONCEPTS */
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .concept-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--c-op);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .concept-card:hover {
+            background: var(--surface2);
+            border-color: var(--c-op);
+            box-shadow: 0 12px 32px rgba(86, 211, 100, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .concept-card h3 {
+            color: var(--c-op);
+            margin-top: 0;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .concept-card p {
+            margin-bottom: 1rem;
+        }
+
+        .key-insight {
+            background: rgba(86, 211, 100, 0.1);
+            border: 1px solid rgba(86, 211, 100, 0.3);
+            border-radius: 6px;
+            padding: 1rem;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+            color: #a4e857;
+            font-weight: 500;
+        }
+
+        /* KEY FRAMEWORKS */
+        .frameworks-container {
+            margin: 2rem 0;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .framework {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+        }
+
+        .framework h3 {
+            color: var(--c-op);
+            margin-top: 0;
+        }
+
+        /* 5-Dimension Canvas */
+        .canvas-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .canvas-table th,
+        .canvas-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        .canvas-table th {
+            background: rgba(86, 211, 100, 0.1);
+            color: var(--c-op);
+            font-weight: 600;
+        }
+
+        .canvas-table tr:nth-child(even) {
+            background: rgba(86, 211, 100, 0.02);
+        }
+
+        .canvas-table td:first-child {
+            font-weight: 600;
+            color: var(--c-op);
+            width: 20%;
+        }
+
+        .current, .future, .gap {
+            font-size: 0.9rem;
+        }
+
+        /* Spans & Layers Flow */
+        .flow-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .flow-step {
+            background: rgba(86, 211, 100, 0.1);
+            border: 2px solid var(--c-op);
+            border-radius: 6px;
+            padding: 1.5rem;
+            text-align: center;
+            font-size: 0.95rem;
+        }
+
+        .flow-step strong {
+            color: var(--c-op);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Location Economics */
+        .location-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .location-table th,
+        .location-table td {
+            padding: 1rem;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        .location-table th {
+            background: rgba(86, 211, 100, 0.1);
+            color: var(--c-op);
+            font-weight: 600;
+        }
+
+        .location-bar {
+            display: inline-block;
+            height: 20px;
+            background: linear-gradient(90deg, var(--c-op), #a4e857);
+            border-radius: 3px;
+            margin-right: 0.5rem;
+        }
+
+        /* HOW IT CONNECTS */
+        .connections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .connection-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .connection-card h4 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .connection-card p {
+            font-size: 0.95rem;
+        }
+
+        .c-ma { color: var(--c-ma); border-left: 4px solid var(--c-ma); }
+        .c-cost { color: var(--c-cost); border-left: 4px solid var(--c-cost); }
+        .c-src { color: var(--c-src); border-left: 4px solid var(--c-src); }
+        .c-del { color: var(--c-del); border-left: 4px solid var(--c-del); }
+
+        /* CUTTING EDGE */
+        .cutting-edge-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .edge-card {
+            background: var(--surface);
+            border: 1px solid var(--c-op);
+            border-radius: 8px;
+            padding: 2rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .edge-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--c-op), #a4e857);
+        }
+
+        .edge-card:hover {
+            background: var(--surface2);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(86, 211, 100, 0.15);
+        }
+
+        .edge-card h3 {
+            color: var(--c-op);
+            margin-top: 0;
+            font-size: 1.2rem;
+        }
+
+        .edge-card p {
+            font-size: 0.95rem;
+        }
+
+        /* QUICK REFERENCE */
+        .quick-ref-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1.5rem;
+        }
+
+        .quick-ref-table th,
+        .quick-ref-table td {
+            padding: 1.25rem;
+            text-align: left;
+            border: 1px solid var(--border);
+        }
+
+        .quick-ref-table th {
+            background: linear-gradient(135deg, var(--c-op), #a4e857);
+            color: #000;
+            font-weight: 600;
+        }
+
+        .quick-ref-table tr:nth-child(even) {
+            background: rgba(86, 211, 100, 0.03);
+        }
+
+        .quick-ref-table td:first-child {
+            color: var(--c-op);
+            font-weight: 600;
+            width: 30%;
+        }
+
+        /* FOOTER NAV */
+        .footer-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 3rem 0;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-button {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .nav-button:hover {
+            color: var(--c-op);
+            border-color: var(--c-op);
+            background: rgba(86, 211, 100, 0.1);
+        }
+
+        .nav-center {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            h2 {
+                font-size: 1.6rem;
+            }
+
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .wheel-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .wheel-center {
+                grid-column: 1 / -1;
+                grid-row: auto;
+            }
+
+            .concepts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 1rem;
+            }
+
+            .footer-nav {
+                flex-direction: column;
+            }
+
+            .nav-center {
+                order: -1;
+            }
+        }
+    </style>
+</head>
+<body>
+<style>
+#globalNav{
+  position:sticky;top:0;z-index:999;
+  background:rgba(13,17,23,0.97);
+  border-bottom:1px solid rgba(255,255,255,0.07);
+  backdrop-filter:blur(12px);
+}
+#globalNav .gnav-top{
+  display:flex;align-items:center;gap:8px;
+  padding:8px 20px;border-bottom:1px solid rgba(255,255,255,0.05);
+}
+#globalNav .gnav-brand{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}
+#globalNav .gnav-brand span{color:#58a6ff}
+#globalNav .gnav-spacer{flex:1}
+#globalNav .gnav-link{
+  color:#8b949e;text-decoration:none;font-size:12px;
+  padding:4px 10px;border-radius:5px;
+  border:1px solid transparent;transition:all .15s;
+}
+#globalNav .gnav-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+#globalNav .gnav-domains{
+  display:flex;align-items:center;gap:4px;
+  padding:6px 20px;overflow-x:auto;
+  scrollbar-width:none;
+}
+#globalNav .gnav-domains::-webkit-scrollbar{display:none}
+.dn-link{
+  display:flex;align-items:center;gap:5px;
+  color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;
+  padding:4px 10px;border-radius:6px;
+  border:1px solid transparent;
+  white-space:nowrap;transition:all .15s;
+  flex-shrink:0;
+}
+.dn-link:hover{background:rgba(255,255,255,0.07);color:#e6edf3}
+.dn-icon{font-size:12px}
+</style>
+<nav id="globalNav">
+  <div class="gnav-top">
+    <a href="index.html" class="gnav-brand">Tech Strategy <span>Learning OS</span></a>
+    <div class="gnav-spacer"></div>
+    <a href="index.html" class="gnav-link">🏠 Hub</a>
+    <a href="mindmap.html" class="gnav-link">🗺 Mind Map</a>
+    <a href="learning-plan.html" class="gnav-link">📋 Plan</a>
+  </div>
+  <div class="gnav-domains">
+    <a href="01-ma-technology.html" class="dn-link"><span class="dn-icon">🤝</span><span class="dn-label">M&A</span></a><a href="02-it-cost-optimization.html" class="dn-link"><span class="dn-icon">💰</span><span class="dn-label">IT Cost</span></a><a href="03-operating-model.html" class="dn-link" style="border-color:#56d364;background:#56d36422;color:#56d364"><span class="dn-icon">🏗</span><span class="dn-label">Op Model</span></a><a href="04-enterprise-architecture.html" class="dn-link"><span class="dn-icon">🔷</span><span class="dn-label">Architecture</span></a><a href="05-digital-cx.html" class="dn-link"><span class="dn-icon">✨</span><span class="dn-label">Digital & CX</span></a><a href="06-data-ai-strategy.html" class="dn-link"><span class="dn-icon">🧠</span><span class="dn-label">Data & AI</span></a><a href="07-it-sourcing.html" class="dn-link"><span class="dn-icon">🔗</span><span class="dn-label">Sourcing</span></a><a href="08-program-delivery.html" class="dn-link"><span class="dn-icon">🚀</span><span class="dn-label">Delivery</span></a>
+  </div>
+</nav>
+    
+
+    <div class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <h1>🏗️ Tech Operating Model</h1>
+            <p class="hero-subtitle">Designing the 5 dimensions of how technology work gets done</p>
+            <div class="stats">
+                <div class="stat-chip">
+                    <div class="stat-value">50–60%</div>
+                    <div class="stat-label">of IT cost is labor</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-value">40–60%</div>
+                    <div class="stat-label">cost reduction via GCC</div>
+                </div>
+                <div class="stat-chip">
+                    <div class="stat-value">5</div>
+                    <div class="stat-label">dimensions must align</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BIG PICTURE -->
+        <section>
+            <h2>🔷 The Big Picture: The Operating Model Wheel</h2>
+            <p>Five dimensions that must be designed as a coherent system. Changing one without the others creates friction.</p>
+            <div class="big-picture">
+                <div class="wheel-container">
+                    <div class="wheel-item">
+                        <h4>STRUCTURE</h4>
+                        <p>How the org is organized (Centralized / Federated / Hybrid / Product-Led)</p>
+                    </div>
+                    <div class="wheel-item">
+                        <h4>GOVERNANCE</h4>
+                        <p>How decisions are made (Demand mgmt, architecture review, investment prioritization)</p>
+                    </div>
+                    <div class="wheel-item">
+                        <h4>DELIVERY</h4>
+                        <p>How work gets done (Waterfall / Agile / DevOps / Product-led)</p>
+                    </div>
+                    <div class="wheel-item">
+                        <h4>SOURCING</h4>
+                        <p>Who does the work (Insource / Outsource / GCC / Hybrid)</p>
+                    </div>
+                    <div class="wheel-item">
+                        <h4>LOCATION</h4>
+                        <p>Where work is done (Onshore / Nearshore / Offshore / Hub-spoke)</p>
+                    </div>
+                    <div class="wheel-center">Operating<br>Model</div>
+                </div>
+                <div class="wheel-note">⚠️ Changing one dimension without the others creates friction and cost. All 5 must be in balance.</div>
+            </div>
+        </section>
+
+        <!-- CORE CONCEPTS -->
+        <section>
+            <h2>✅ Core Concepts</h2>
+            <div class="concepts-grid">
+                <div class="concept-card">
+                    <h3>IT Organization Archetypes</h3>
+                    <p>Four organizational models: <strong>Centralized IT</strong> (efficient, slow), <strong>Federated IT</strong> (responsive, expensive), <strong>Hybrid</strong> (shared infra + federated apps), <strong>Product-Led</strong> (persistent capability teams).</p>
+                    <div class="key-insight">🎯 Most enterprises are stuck in Federated and trying to move to Hybrid or Product-Led.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Spans & Layers Analysis</h3>
+                    <p>Management structure diagnostic. <strong>Span</strong> = direct reports per manager (benchmark: 6–10). <strong>Layers</strong> = levels from CIO to IC (benchmark: 6–8). Narrow spans = bureaucratic cost.</p>
+                    <div class="key-insight">🎯 A typical large IT org can reduce 15–25% of management cost through spans optimization.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Location Strategy</h3>
+                    <p><strong>Onshore</strong> (high cost, high capability), <strong>Nearshore</strong> (mid-cost, growing, 1–2hr TZ overlap), <strong>Offshore</strong> (low cost, India/Philippines), <strong>GCC Captive</strong> (best of offshore with IP control).</p>
+                    <div class="key-insight">🎯 GCC delivery runs 40–60% cheaper than onshore like-for-like, with quality parity in 12–18 months.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Product Operating Model</h3>
+                    <p>Shift from project-based (temporary, output-focused) to product-based (persistent teams, outcome-focused). Requires changes to funding, governance, roles, and metrics.</p>
+                    <div class="key-insight">🎯 The hardest part isn't the org chart — it's the funding model and governance culture change.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>IT Governance</h3>
+                    <p>The decision system: demand management (what gets funded), architecture governance (what tech standards), investment prioritization (ranking initiatives), risk management.</p>
+                    <div class="key-insight">🎯 Bad governance is the #1 complaint in digital transformations — decisions take too long or happen at the wrong level.</div>
+                </div>
+
+                <div class="concept-card">
+                    <h3>Talent & Skills Strategy</h3>
+                    <p><strong>Build</strong> (reskill), <strong>Buy</strong> (hire), <strong>Borrow</strong> (contract), <strong>Bot</strong> (automate). Most IT orgs have excess legacy skills and insufficient cloud/AI skills.</p>
+                    <div class="key-insight">🎯 The average enterprise has a 3–5 year skills gap on AI/cloud vs their transformation ambition.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KEY FRAMEWORKS -->
+        <section>
+            <h2>⚡ Key Frameworks</h2>
+
+            <div class="frameworks-container">
+                <!-- Framework 1: 5-Dimension Canvas -->
+                <div class="framework">
+                    <h3>1. The 5-Dimension Design Canvas</h3>
+                    <p>Map your Current State vs Future State vs Gap for each operating model dimension.</p>
+                    <table class="canvas-table">
+                        <thead>
+                            <tr>
+                                <th>Dimension</th>
+                                <th class="current">Current State</th>
+                                <th class="future">Future State</th>
+                                <th class="gap">Gap & Change Required</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Structure</td>
+                                <td>Federated silos</td>
+                                <td>Hybrid + Product pods</td>
+                                <td>New org design, span reduction</td>
+                            </tr>
+                            <tr>
+                                <td>Governance</td>
+                                <td>Demand-driven, slow</td>
+                                <td>Outcome-focused, agile</td>
+                                <td>New decision cadence, metrics</td>
+                            </tr>
+                            <tr>
+                                <td>Delivery</td>
+                                <td>Waterfall projects</td>
+                                <td>Agile, DevOps, product-led</td>
+                                <td>New tooling, team skills, coaching</td>
+                            </tr>
+                            <tr>
+                                <td>Sourcing</td>
+                                <td>90% insource, siloed</td>
+                                <td>70% insource, 30% GCC</td>
+                                <td>GCC setup, offshore partner selection</td>
+                            </tr>
+                            <tr>
+                                <td>Location</td>
+                                <td>100% onshore</td>
+                                <td>Mix of onshore, nearshore, GCC</td>
+                                <td>Infrastructure, policies, comms</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Framework 2: Spans & Layers -->
+                <div class="framework">
+                    <h3>2. Spans & Layers Diagnostic Process</h3>
+                    <div class="flow-steps">
+                        <div class="flow-step">
+                            <strong>Step 1:</strong> Map org structure
+                        </div>
+                        <div class="flow-step">
+                            <strong>Step 2:</strong> Calculate avg span per level
+                        </div>
+                        <div class="flow-step">
+                            <strong>Step 3:</strong> Benchmark vs peers
+                        </div>
+                        <div class="flow-step">
+                            <strong>Step 4:</strong> Model to-be with target spans
+                        </div>
+                        <div class="flow-step">
+                            <strong>Step 5:</strong> Calculate savings
+                        </div>
+                    </div>
+                    <p style="margin-top: 1.5rem;"><strong>Output:</strong> FTE reduction roadmap & cost savings business case (typically $5–15M for enterprise IT orgs).</p>
+                </div>
+
+                <!-- Framework 3: Location Economics -->
+                <div class="framework">
+                    <h3>3. Location Economics Model</h3>
+                    <p><strong>Formula:</strong> Effective Cost = (FTE Cost × Location Factor) ÷ (Productivity Index − Coordination Overhead)</p>
+                    <table class="location-table">
+                        <thead>
+                            <tr>
+                                <th>Location</th>
+                                <th>FTE Cost</th>
+                                <th>Productivity</th>
+                                <th>Coordination Overhead</th>
+                                <th>Effective Rate</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="location-bar" style="width: 100%;"></span> Onshore</td>
+                                <td>100%</td>
+                                <td>100%</td>
+                                <td>0%</td>
+                                <td><strong>100%</strong></td>
+                            </tr>
+                            <tr>
+                                <td><span class="location-bar" style="width: 55%;"></span> Nearshore</td>
+                                <td>55%</td>
+                                <td>90%</td>
+                                <td>5%</td>
+                                <td><strong>58%</strong></td>
+                            </tr>
+                            <tr>
+                                <td><span class="location-bar" style="width: 35%;"></span> Offshore</td>
+                                <td>35%</td>
+                                <td>80%</td>
+                                <td>10%</td>
+                                <td><strong>38%</strong></td>
+                            </tr>
+                            <tr>
+                                <td><span class="location-bar" style="width: 30%;"></span> GCC (post-ramp)</td>
+                                <td>30%</td>
+                                <td>85%</td>
+                                <td>3%</td>
+                                <td><strong>32%</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- HOW IT CONNECTS -->
+        <section>
+            <h2>🌐 How It Connects</h2>
+            <p>Operating Model intersects with these other domains in ways that create cost and capability impact.</p>
+            <div class="connections">
+                <div class="connection-card c-cost">
+                    <h4>IT Cost Optimization</h4>
+                    <p>Labor is 50–60% of IT spend. Org design and location strategy ARE the biggest cost levers.</p>
+                </div>
+                <div class="connection-card c-ma">
+                    <h4>M&A Technology</h4>
+                    <p>Carve-outs require designing the NewCo IT operating model from scratch — the first real design opportunity.</p>
+                </div>
+                <div class="connection-card c-src">
+                    <h4>IT Sourcing</h4>
+                    <p>Sourcing strategy (outsourcing, GCC, vendor mix) is the Sourcing dimension of the operating model — they must be designed together.</p>
+                </div>
+                <div class="connection-card c-del">
+                    <h4>Program Delivery</h4>
+                    <p>A product model transformation is itself a 12–24 month program requiring change management and delivery discipline.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CUTTING EDGE -->
+        <section>
+            <h2>⭐ Cutting Edge 2025–26</h2>
+            <div class="cutting-edge-grid">
+                <div class="edge-card">
+                    <h3>1. Platform Engineering Teams</h3>
+                    <p>New org archetype: dedicated teams building Internal Developer Platforms (IDPs) that abstract cloud complexity. Backstage (Spotify's open-source IDP) is the leading platform. <strong>Gartner:</strong> 80% of software orgs will have platform engineering by 2026.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>2. GCC 2.0 — Value Creator Model</h3>
+                    <p>GCCs evolved from cost arbitrage to innovation hubs. India GCCs now employ more AI/ML talent than Silicon Valley. JPMorgan, Walmart, Goldman Sachs are putting strategic product work — not just maintenance — in their GCCs.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>3. AI-Augmented IT Roles</h3>
+                    <p>L1/L2 helpdesk shrinking as AI handles tickets. Developer productivity doubling with GitHub Copilot. New roles emerging: AI Governance Lead, Prompt Architect, MLOps Engineer.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>4. Talent Marketplace Platforms</h3>
+                    <p>Gloat, Fuel50, and Microsoft Viva enable dynamic internal talent allocation across projects — replacing static org charts with fluid team composition. Reduces attrition 15–20% by enabling internal mobility.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>5. FinOps + TBM Integration</h3>
+                    <p>Technology Business Management (TBM) is becoming the operating model for IT financial governance — connecting org structure, product teams, and cost consumption in real time via Apptio, ServiceNow ITFM.</p>
+                </div>
+
+                <div class="edge-card">
+                    <h3>6. Agentic IT Operations</h3>
+                    <p>Early adopters are deploying AI agents for IT operations (AIOps): automated incident response, self-healing infrastructure, AI-driven capacity planning. Reduces L1/L2 ops headcount by 30–50% while improving MTTR.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK REFERENCE -->
+        <section>
+            <h2>📋 Quick Reference</h2>
+            <table class="quick-ref-table">
+                <thead>
+                    <tr>
+                        <th>Key Terms</th>
+                        <th>Key Deliverables</th>
+                        <th>Client Questions This Answers</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Spans & Layers</td>
+                        <td>Current-state org assessment</td>
+                        <td>Are we organized to deliver technology efficiently?</td>
+                    </tr>
+                    <tr>
+                        <td>Product Operating Model</td>
+                        <td>Spans & layers diagnostic</td>
+                        <td>Should we set up a GCC?</td>
+                    </tr>
+                    <tr>
+                        <td>Federated IT / Centralized IT</td>
+                        <td>Location strategy business case</td>
+                        <td>How do we shift to a product operating model?</td>
+                    </tr>
+                    <tr>
+                        <td>GCC / Captive Centers</td>
+                        <td>Future-state org design</td>
+                        <td>Why do IT decisions take so long?</td>
+                    </tr>
+                    <tr>
+                        <td>Platform Engineering / TBM</td>
+                        <td>Governance design</td>
+                        <td>How do we close our AI skills gap?</td>
+                    </tr>
+                    <tr>
+                        <td>Demand Management / RACI</td>
+                        <td>Operating model transition roadmap</td>
+                        <td>What's our organizational path to DevOps / Agile?</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- FOOTER NAV -->
+        <section style="border-bottom: none; padding: 3rem 0 2rem;">
+            <div class="footer-nav">
+                <a href="02-it-cost-optimization.html" class="nav-button">← IT Cost Optimization</a>
+                <div class="nav-center">
+                    <a href="index.html" style="color: var(--c-op); text-decoration: none; font-weight: 600;">Back to Hub</a>
+                </div>
+                <a href="04-enterprise-architecture.html" class="nav-button">Enterprise Architecture →</a>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
