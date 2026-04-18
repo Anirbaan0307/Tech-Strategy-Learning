@@ -1,251 +1,491 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Running a Complex Technology Program End-to-End</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
-        a { color: #58a6ff; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-        .hero { background: linear-gradient(135deg, #58a6ff 20%, rgba(88, 166, 255, 0.1) 100%); border: 1px solid rgba(88, 166, 255, 0.3); border-radius: 8px; padding: 40px; margin-bottom: 40px; }
-        .hero-badge { display: inline-block; background: rgba(88, 166, 255, 0.2); border: 1px solid #58a6ff; color: #58a6ff; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
-        .hero h1 { font-size: 2.5em; margin-bottom: 8px; color: #58a6ff; }
-        .hero-meta { display: flex; gap: 20px; margin-bottom: 20px; font-size: 14px; color: #8b949e; }
-        .hero-objectives { margin-top: 20px; }
-        .hero-objectives h3 { color: #e6edf3; margin-bottom: 10px; font-size: 14px; }
-        .hero-objectives ul { margin-left: 20px; }
-        .hero-objectives li { margin-bottom: 8px; }
-        .section { margin-bottom: 40px; }
-        .section h2 { color: #58a6ff; font-size: 1.8em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-        .section h3 { color: #58a6ff; font-size: 1.2em; margin-top: 20px; margin-bottom: 12px; }
-        .section p { margin-bottom: 14px; color: #e6edf3; }
-        .section strong { color: #79c0ff; }
-        .framework { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
-        .framework-title { color: #58a6ff; font-size: 1.1em; font-weight: 600; margin-bottom: 16px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-        .grid-item { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; border-radius: 6px; }
-        .grid-item h4 { color: #58a6ff; margin-bottom: 10px; }
-        .grid-item p { font-size: 14px; color: #8b949e; }
-        .callout { background: rgba(88, 166, 255, 0.05); border-left: 3px solid #58a6ff; padding: 16px; margin: 20px 0; border-radius: 4px; }
-        .callout-title { color: #58a6ff; font-weight: 600; margin-bottom: 8px; }
-        .code-block { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; margin: 20px 0; border-radius: 6px; overflow-x: auto; font-size: 13px; font-family: monospace; color: #79c0ff; }
-        .timeline { position: relative; padding-left: 30px; }
-        .timeline-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-        .timeline-item:last-child { border-bottom: none; }
-        .timeline-marker { position: absolute; left: -10px; top: 0; width: 20px; height: 20px; background: #58a6ff; border: 2px solid #0d1117; border-radius: 50%; }
-        .timeline-item h4 { color: #58a6ff; margin-bottom: 8px; }
-        .table-wrapper { overflow-x: auto; margin: 20px 0; }
-        table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        th { background: #161b22; color: #58a6ff; padding: 12px; text-align: left; border: 1px solid rgba(255, 255, 255, 0.07); }
-        td { padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.07); }
-        tr:nth-child(even) { background: rgba(88, 166, 255, 0.02); }
-        .footer-nav { display: flex; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-        .nav-btn { flex: 1; padding: 12px 16px; background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; color: #58a6ff; text-align: center; font-size: 14px; }
-        .nav-btn:hover { background: #21262d; }
-        #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
-        #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
-        #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
-        #gnav .gsp{flex:1}
-        #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
-        #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-        #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
-        .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
-        .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-    </style>
-</head>
-<body>
-<nav id="gnav">
-  <div class="gt">
-    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
-    <div class="gsp"></div>
-    <a href="index.html" class="gl">🏠 Hub</a>
-    <a href="mindmap.html" class="gl">🗺 Map</a>
-    <a href="learning-plan.html" class="gl">📋 Plan</a>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Applied Programme Delivery — Tech Strategy Learning OS</title>
+<style>
+:root{--bg:#0d1117;--s1:#161b22;--s2:#21262d;--bd:rgba(255,255,255,0.07);--txt:#e6edf3;--mut:#8b949e;--acc:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+nav{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:44px}
+.brand{font-size:13px;font-weight:700;color:var(--txt);text-decoration:none}.brand span{color:var(--acc)}
+.nav-links{display:flex;gap:4px}
+.nl{color:var(--mut);text-decoration:none;font-size:11px;padding:4px 10px;border-radius:5px;transition:all .15s}
+.nl:hover{background:var(--s2);color:var(--txt)}
+.nav-domains{display:flex;gap:2px;padding:0 32px;height:36px;align-items:center;border-top:1px solid var(--bd);overflow-x:auto}
+.nd{color:var(--mut);text-decoration:none;font-size:10px;font-weight:600;padding:3px 9px;border-radius:4px;white-space:nowrap;transition:all .15s}
+.nd:hover,.nd.active{background:var(--s2);color:var(--txt)}
+.nd.active{color:var(--ac);background:rgba(88,166,255,.1)}
+.hero{padding:56px 32px 44px;text-align:center;max-width:760px;margin:0 auto;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(88,166,255,.07) 0%,transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ac);background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.25);border-radius:20px;padding:4px 14px;margin-bottom:18px}
+.hero h1{font-size:clamp(24px,4vw,38px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero-sub{font-size:15px;color:var(--mut);line-height:1.75;max-width:540px;margin:0 auto 28px}
+.stat-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stat-pill{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:12px 20px;text-align:center;min-width:120px}
+.stat-pill .num{font-size:22px;font-weight:800;color:var(--ac);display:block}
+.stat-pill .lbl{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+.obj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px;text-align:left}
+.obj-item{background:rgba(255,255,255,.04);border-left:3px solid var(--ac);padding:10px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.5}
+.sec{max-width:880px;margin:0 auto;padding:0 32px 56px}
+.sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--bd)}
+.bridge{background:var(--s1);border-left:3px solid var(--ac);border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:14px;font-size:13px;line-height:1.75}
+.bridge strong{color:var(--ac)}
+/* TIMELINE */
+.timeline{display:flex;overflow-x:auto;padding-bottom:4px}
+.tl-step{flex:1;min-width:140px;position:relative;cursor:pointer}
+.tl-step::after{content:"";position:absolute;top:22px;right:-1px;width:20px;height:2px;background:rgba(255,255,255,.1);z-index:1}
+.tl-step:last-child::after{display:none}
+.tl-head{background:var(--s1);border:1px solid var(--bd);border-right:none;padding:14px 16px;transition:all .2s}
+.tl-step:last-child .tl-head{border-right:1px solid var(--bd)}
+.tl-step.active .tl-head,.tl-step:hover .tl-head{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.2)}
+.tl-num{font-size:10px;font-weight:700;color:var(--ac);letter-spacing:.06em}
+.tl-title{font-size:12px;font-weight:600;margin-top:4px}
+.tl-dur{font-size:10px;color:var(--mut);margin-top:2px}
+.tl-body{display:none;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.1);border-top:none;padding:16px}
+.tl-step.active .tl-body{display:block}
+.tl-body p{font-size:13px;margin-bottom:8px;line-height:1.65}
+.tl-body p:last-child{margin-bottom:0}
+.tl-body strong{color:var(--ac)}
+.tl-body ul{list-style:none;margin-top:8px;display:flex;flex-direction:column;gap:5px}
+.tl-body li{font-size:12px;padding:6px 10px;background:var(--bg);border-radius:5px;border-left:2px solid var(--ac)}
+/* ACCORDION */
+.accordion{display:flex;flex-direction:column;gap:8px}
+.acc-item{background:var(--s1);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.acc-header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;transition:background .15s}
+.acc-header:hover{background:var(--s2)}
+.acc-icon{font-size:18px;flex-shrink:0}
+.acc-tw{flex:1}
+.acc-title{font-size:14px;font-weight:600}
+.acc-prev{font-size:11px;color:var(--mut);margin-top:2px}
+.acc-ch{color:var(--mut);transition:transform .25s;font-size:12px;flex-shrink:0}
+.acc-item.open .acc-ch{transform:rotate(90deg);color:var(--ac)}
+.acc-body{display:none;padding:16px 20px 20px;border-top:1px solid var(--bd)}
+.acc-item.open .acc-body{display:block}
+.acc-body p{font-size:13px;line-height:1.75;margin-bottom:12px}
+.acc-body ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.acc-body li{font-size:12px;padding:7px 12px;background:var(--bg);border-radius:6px;border-left:2px solid var(--ac);line-height:1.5}
+/* COMPARE */
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cmp{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:20px}
+.cmp-head{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ac);margin-bottom:10px}
+.cmp h4{font-size:14px;font-weight:700;margin-bottom:10px}
+.cmp ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.cmp li{font-size:12px;padding:6px 10px;background:var(--bg);border-radius:5px;border-left:2px solid rgba(255,255,255,.1);line-height:1.5}
+.cmp li.good{border-left-color:var(--ac)}
+.cmp li.bad{border-left-color:#ff7b72}
+/* FLOW */
+.flow{display:flex;flex-wrap:wrap}
+.flow-step{flex:1;min-width:140px;background:var(--s1);border:1px solid var(--bd);padding:16px;position:relative}
+.flow-step:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:50%;transform:translateY(-50%);color:var(--ac);font-size:15px;z-index:1}
+.flow-step:first-child{border-radius:10px 0 0 10px}
+.flow-step:last-child{border-radius:0 10px 10px 0}
+.flow-num{font-size:10px;font-weight:700;color:var(--ac);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px}
+.flow-title{font-size:13px;font-weight:700;margin-bottom:5px}
+.flow-desc{font-size:11px;color:var(--mut);line-height:1.5}
+/* CASES */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px}
+.case-co{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);margin-bottom:6px}
+.case-title{font-size:14px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.case-body{font-size:12px;color:var(--mut);line-height:1.65;margin-bottom:12px}
+.case-outcome{font-size:12px;padding:8px 12px;background:var(--bg);border-radius:6px;border-left:3px solid var(--ac);line-height:1.6}
+.case-outcome strong{color:var(--ac)}
+/* WARN */
+.warn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.warn-card{background:var(--s1);border:1px solid rgba(255,123,114,.2);border-radius:10px;padding:16px}
+.warn-title{font-size:12px;font-weight:700;color:#ff7b72;margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.warn-body{font-size:12px;color:var(--mut);line-height:1.6}
+/* GLOSSARY */
+.glossary{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gl-item{background:var(--s1);border-radius:8px;padding:12px 14px}
+.gl-term{font-size:12px;font-weight:700;color:var(--ac);margin-bottom:4px}
+.gl-def{font-size:11px;color:var(--mut);line-height:1.5}
+/* NEXT */
+.next-mod{background:linear-gradient(135deg,rgba(88,166,255,.05),rgba(86,211,100,.05));border:1px solid var(--bd);border-radius:14px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;text-decoration:none;color:var(--txt);transition:all .2s}
+.next-mod:hover{border-color:rgba(88,166,255,.3);transform:translateY(-2px)}
+.next-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:6px}
+.next-name{font-size:18px;font-weight:800;margin-bottom:6px}
+.next-reason{font-size:12px;color:var(--mut);line-height:1.6;max-width:480px}
+.next-arr{font-size:28px;color:var(--acc);flex-shrink:0}
+footer{border-top:1px solid var(--bd);padding:24px 32px;text-align:center;font-size:11px;color:#484f58}
+footer span{color:var(--acc)}
+@media(max-width:750px){.compare,.cases,.warn-grid,.glossary,.obj-grid{grid-template-columns:1fr}.flow{flex-direction:column}.flow-step{border-radius:8px!important}.flow-step::after{display:none}}
+</style></head>
+<body style="--ac:#58a6ff;--ac-rgb:88,166,255">
+
+<nav>
+  <div class="nav-top">
+    <a href="index.html" class="brand">Tech Strategy <span>Learning OS</span></a>
+    <div class="nav-links">
+      <a href="mindmap.html" class="nl">🗺 Map</a>
+      <a href="learning-plan.html" class="nl">📋 Plan</a>
+    </div>
   </div>
-  <div class="gd">
-    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
-    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
-    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
-    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
-    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
-    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
-    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
-    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  <div class="nav-domains">
+    <a href="p1-m8-delivery-foundations.html" class="nd">08 Delivery P1</a>
+    <a href="p2-m8-delivery-applied.html" class="nd active">08 Delivery P2</a>
+    <a href="p1-m1-ma-foundations.html" class="nd">01 M&amp;A P1</a>
+    <a href="p2-m1-ma-applied.html" class="nd">01 M&amp;A P2</a>
+    <a href="p1-m7-sourcing-foundations.html" class="nd">07 Sourcing P1</a>
+    <a href="p2-m7-sourcing-applied.html" class="nd">07 Sourcing P2</a>
+    <a href="p3-m5-full-simulation.html" class="nd">P3 Capstone</a>
   </div>
 </nav>
 
-<div class="container">
-    <div class="hero">
-        <div class="hero-badge">PHASE 2 — APPLIED FRAMEWORKS</div>
-        <h1>Running a Complex Technology Program End-to-End</h1>
-        <div class="hero-meta">
-            <span>📅 Week 17-18</span>
-            <span>⏱ 90 minutes</span>
-            <span>🎯 Advanced</span>
-        </div>
-        <div class="hero-objectives">
-            <h3>Learning Objectives</h3>
-            <ul>
-                <li>Set up a program from Day 1 with governance, staffing, and risk management</li>
-                <li>Design an Integrated Management Office (IMO) that actually works</li>
-                <li>Manage dependencies across workstreams before they become critical path failures</li>
-                <li>Navigate complex stakeholder relationships and manage resistance</li>
-                <li>Report program status with clarity and confidence</li>
-                <li>Execute program recovery when things go wrong (because they will)</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Why This Matters in Client Engagements</h2>
-        <p>You've designed a brilliant technology strategy. You've identified the initiatives. You've built the business cases. Now comes the hard part: execution. A $50M technology program across 12-18 months, involving 10+ workstreams, 50+ stakeholders, multiple vendors, and organizational change. This is where most consulting engagements separate the good consultants from the great ones. Any consultant can design strategy; senior consultants can execute complex programs without losing the business in the process. This module teaches you the practical skills: how to set up governance, how to manage risk, how to report status, how to recover when programs go sideways, how to keep stakeholders aligned under pressure.</p>
-        <p>The paradox: program execution is underrated in consulting training. Consultants learn strategy frameworks, financial models, and architecture. Nobody teaches: "Here's how you run a 12-month program with 15 workstreams." Yet this is where client impact is made (or lost). This module rectifies that gap.</p>
-    </div>
-
-    <div class="section">
-        <h2>Program Setup: The First 30 Days</h2>
-        <p>The first month of a program is critical. If you set up governance, staffing, and planning correctly, the next 11 months flow smoothly. If you muddle through, you'll be firefighting for a year.</p>
-
-        <h3>Day 1-5: Governance Establishment</h3>
-        <p>Establish the governance structure. Create a steering committee (executive sponsor, CIO, CFO, business unit leaders, external partner leads). This committee meets monthly and makes strategic decisions: are we still aligned on direction? Should we accelerate or slow any workstreams? What's the escalation for major issues? Create a Program Management Office (PMO) or Integrated Management Office (IMO) that meets weekly and ensures execution. The IMO has: program director (owns overall delivery), workstream leads (own each domain), support functions (finance, risk, change management). Clear roles and decision authorities prevent gridlock. Document this in a governance charter. Sign off on it with the steering committee. This takes 1 week.</p>
-
-        <h3>Day 6-15: Staffing and Planning</h3>
-        <p>Who's going to execute? You need: (1) a program director (usually a senior consultant or client leader with support), (2) workstream leads (technical and business leads for each domain), (3) delivery teams (engineers, architects, analysts), (4) support functions (PMO coordinator, finance, change management, risk). Most programs under-staff the leadership layer. A $50M program with 15 workstreams needs at least 3-4 program office people plus strong workstream leads. Under-staffing here is a leading indicator of program failure. Create an integrated program plan: what are the major workstreams, what's the sequence, what are the dependencies, what's the critical path? This should be a living Gantt chart, updated weekly. The initial plan takes 1-2 weeks.</p>
-
-        <h3>Day 16-30: Risk, Communications, and Baselines</h3>
-        <p>Identify risks. What could go wrong? Vendor delays? Technical complexity? Organizational change resistance? Data quality issues? Build a risk register and assign each risk an owner. Establish baselines: baseline schedule (what's our original plan?), baseline budget (what did we estimate?), baseline scope (what are we committing to?). These become your reference point for measuring progress and managing change.</p>
-    </div>
-
-    <div class="section">
-        <h2>The Integrated Management Office Operating Model</h2>
-        <p>A strong IMO is the backbone of program execution. It coordinates across workstreams, manages risk, reports status, and escalates issues.</p>
-
-        <h3>IMO Structure and Staffing</h3>
-        <p><strong>Program Director:</strong> Owns overall delivery, reports to steering committee, makes day-to-day decisions. This person is the "CEO" of the program. They're not an architect or engineer; they're a general manager with strong judgment and credibility with stakeholders.</p>
-
-        <p><strong>Deputy Program Director (for large programs):</strong> Typically owns operations/delivery excellence—planning, risk, status reporting. Frees the PD to focus on stakeholders and strategy.</p>
-
-        <p><strong>Workstream Leads:</strong> One for each major domain (infrastructure, applications, organizational change, etc.). They're responsible for delivery in their domain, managing their team, escalating risks. They report to the PD and coordinate with other workstream leads.</p>
-
-        <p><strong>PMO Coordinator:</strong> Owns planning, scheduling, status collection, reporting. They're the "nerve center" of the program—they know where every workstream is.</p>
-
-        <p><strong>Finance Manager:</strong> Tracks budget, manages vendor invoices, forecasts spend. Programs overrun budget when they lack financial discipline. This person ensures you stay on budget or escalate early if you won't.</p>
-
-        <p><strong>Risk and Change Manager:</strong> Owns risk register, change management, organizational alignment. This often gets skipped; it shouldn't. Risk management is what prevents crises.</p>
-
-        <h3>Weekly Operations Rhythm</h3>
-        <p><strong>Monday Workstream Lead Sync (1 hour):</strong> Each workstream lead reports: on track? risks? blockers? The PD hears about issues in real time, not in an end-of-week report.</p>
-        <p><strong>Wednesday IMO Deep Dive (2 hours):</strong> Detailed review of critical path, risks, dependencies. This is where you catch problems early.</p>
-        <p><strong>Thursday Steering Committee Update Prep (1 hour):</strong> Prepare for monthly steering committee meeting. Align on what to escalate, what to decide, what narrative to tell.</p>
-        <p><strong>Monthly Steering Committee Meeting (2 hours):</strong> Update executives, make decisions, adjust direction if needed.</p>
-
-        <div class="callout">
-            <div class="callout-title">The "All Green" Reporting Trap</div>
-            <p>Many IMOs report "all green" (everything is on track) until suddenly the program is in crisis. This happens because teams don't want to escalate problems early, and leaders don't want to hear bad news. Counter this: create a culture where early escalation is rewarded, not punished. When a workstream lead flags a risk 6 weeks early, that's good news (you can manage it). When they hide a problem until 2 weeks before cutover, that's catastrophic. The IMO should be asking: "What could go wrong?" and "What are we doing about it?" not "Is everything green?"</p>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Dependency Management</h2>
-        <p>The highest-value activity in program management: dependency management. Most programs fail not because individual workstreams fail, but because workstreams that depend on each other are not coordinated. Workstream A is delayed by 2 weeks, which delays Workstream B by 4 weeks, which delays Workstream C by 8 weeks, and suddenly your 12-month program is 15 months.</p>
-
-        <h3>Dependency Mapping</h3>
-        <p>Create a dependency matrix: which workstreams depend on outputs from other workstreams? Example: the "Operating Model" workstream designs the new organization structure. The "Staffing" workstream hires people into that new structure. These are dependent: you can't staff until the organization design is locked. Timeline: OrgModel done by Month 3, Staffing Month 3-6. If OrgModel is delayed, Staffing gets delayed. This is a critical dependency.</p>
-
-        <p>For each dependency: (1) identify it explicitly, (2) define the deliverable (what exactly does Workstream A need to deliver for Workstream B to proceed?), (3) define the handoff date, (4) assign an owner (who tracks this dependency?). Most programs have 20-40 critical dependencies. Track them in a register updated weekly.</p>
-
-        <h3>Dependency Escalation</h3>
-        <p>When a dependent workstream is at risk of missing its handoff date, escalate immediately. Don't wait until the date is missed. "Workstream A is at risk of being 3 weeks late. Workstream B depends on this. Here's the impact: Workstream B gets delayed 3 weeks, which pushes Workstream C into conflict with the holiday shutdown." With 3 weeks' notice, you can mitigate (maybe accelerate Workstream A, or restructure Workstream B to not depend on Workstream A). With no notice, you're stuck.</p>
-    </div>
-
-    <div class="section">
-        <h2>Stakeholder Management at Scale</h2>
-        <p>Large programs have dozens of stakeholders: the sponsor, the CIO, business unit leaders, IT leaders, vendors, consultants, employees. They have different interests and different risk tolerances. Managing them is half the job.</p>
-
-        <h3>Stakeholder Power/Interest Matrix</h3>
-        <p>Map stakeholders: (1) who has power (can they influence the program or block it?), (2) what's their interest (how much do they care?). Quadrant 1 (high power, high interest): manage closely. These are your critical stakeholders. The sponsor, the CIO, the CFO. Meet with them frequently. Manage Quadrant 2 (high power, lower interest) by keeping them informed and satisfied (they could block the program if unsatisfied). Keep Quadrant 3 (lower power, high interest) and 4 in the loop but don't overload them with detail.</p>
-
-        <h3>Resistant Stakeholders</h3>
-        <p>You'll have stakeholders resisting the program. An IT manager whose role is being eliminated. A business leader whose tool is being deprecated. Their resistance is rational from their perspective. How to handle: (1) acknowledge the legitimate concern ("I understand you built this system; it's being sunset because it's expensive and limited"), (2) provide support (career transition, new opportunities, involvement in the new system), (3) find allies (get their boss to support the change), (4) create urgency (explain why we can't keep the status quo). Resistance is normal; anticipate it rather than being blindsided.</p>
-    </div>
-
-    <div class="section">
-        <h2>Status Reporting That Actually Works</h2>
-        <p>Program status reporting is often boring, full of jargon, disconnected from reality. Good status reporting tells a clear story: are we on track? What's the risk? What do you need from me?</p>
-
-        <h3>The Status Report Structure</h3>
-        <p><strong>Executive Summary (1 page):</strong> Overall program health (on track, at risk, in trouble), key metrics (schedule variance, cost variance, quality metrics), top 3 risks, top 1-2 decisions needed from sponsors.</p>
-
-        <p><strong>Workstream Status (by workstream):</strong> Status (green/yellow/red), progress vs. plan, schedule variance (are we on schedule?), cost variance (are we on budget?), key accomplishments this period, key risks/issues, forward-looking activity (what's happening next period?).</p>
-
-        <p><strong>Dependency Status:</strong> Are dependent workstreams coordinating? Any handoff delays?</p>
-
-        <p><strong>Risk Dashboard:</strong> Top risks, current mitigation, escalations. Keep it brief: a risk shouldn't take more than 2-3 lines to describe.</p>
-
-        <p><strong>Decisions Needed:</strong> What decisions do sponsors need to make? Budget reallocation? Scope change? Acceleration/deceleration?</p>
-
-        <div class="callout">
-            <div class="callout-title">The RAG Status Fallacy</div>
-            <p>Red-Amber-Green status is often meaningless. A workstream can be "green" on schedule and cost but "red" on quality and stakeholder satisfaction. Use RAG for overall health, but back it up with narrative. "Green—on track for schedule, slight cost overrun ($200K), but high-quality delivery, sponsor satisfied" is useful. "Green" with no context is not.</p>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Benefits Realization Tracking</h2>
-        <p>Programs are chartered to deliver benefits: cost savings, revenue increase, risk reduction. Yet many programs deliver outputs (the system is built, the process is changed) but not benefits (the system isn't used, the new process isn't adopted, the financial benefit doesn't materialize). Setting up benefits tracking from day one prevents this.</p>
-
-        <h3>Benefits Definition and Ownership</h3>
-        <p>Define each benefit: what's the expected outcome, how will it be measured, who owns it? "Reduce IT infrastructure cost by $2M/year by migrating to cloud." Owner: CIO. Baseline: current cost is $12M/year. Target: $10M/year by end of year 2. How to measure: track actual IT infrastructure spend monthly against baseline. This is concrete and measurable.</p>
-
-        <p>Many benefits require business action to realize. "Improve customer experience and reduce churn by 2 percentage points through digital transformation." The program delivers the technology, but the business must use it (change processes, train staff, drive adoption). Without business ownership, benefits don't realize. Engage business leaders as benefit owners, not just stakeholders.</p>
-
-        <h3>Tracking and Adjustment</h3>
-        <p>Monthly benefits tracking: are we on track to realize the forecast benefits? If a benefit is tracking below forecast (churn is only improving 1 percentage point vs. forecast 2 points), diagnose early and adjust. Maybe adoption is slower than expected, or the feature set needs adjustment. Early diagnosis allows adjustment; late diagnosis means you miss the benefit and the program is labeled "failure" despite delivering the technical outputs.</p>
-    </div>
-
-    <div class="section">
-        <h2>Program Recovery: What to Do When It Goes Sideways</h2>
-        <p>Despite best planning, programs sometimes get into trouble. A critical vendor underperforms. A major dependency is delayed. Technical challenges emerge that weren't anticipated. When this happens, senior consultants have a recovery methodology.</p>
-
-        <h3>The Program Diagnostic</h3>
-        <p>When you sense trouble, do a rapid diagnostic: What's actually wrong? (Not what people say is wrong, but what's really wrong.) Interview key workstream leads. Look at schedule vs. actual. Talk to vendors. Assess: (1) is this a schedule problem, a cost problem, a quality problem, or a leadership problem? (2) how much time do we have to fix it? (3) what's the root cause? Root cause diagnosis is critical; treating symptoms wastes time.</p>
-
-        <h3>Recovery Plan Structure</h3>
-        <p>A recovery plan addresses: (1) what went wrong (root cause), (2) what we're going to do about it (recovery actions), (3) timeline to recovery, (4) cost and timeline impact (will this recovery change our planned end date or budget?), (5) governance and decision rights during recovery. Key principle: a recovery plan is transparent. You're telling stakeholders: "We got behind. Here's why. Here's what we're doing. Here's the impact to schedule/cost/scope." This builds trust even in failure.</p>
-
-        <h3>Common Recovery Scenarios</h3>
-        <p><strong>Schedule Recovery:</strong> You're behind schedule. Options: (1) add resources (rarely works, onboarding takes time), (2) reduce scope (eliminate lower-priority items), (3) parallelize dependencies (do things in parallel that were planned in sequence), (4) replan with realistic estimates (acknowledge you're slower than initially forecasted and adjust timeline accordingly). The best option depends on what caused the delay.</p>
-
-        <p><strong>Cost Overrun Recovery:</strong> You're over budget. Options: (1) increase budget (if sponsor agrees), (2) reduce scope, (3) find efficiencies (renegotiate vendor costs, reduce meetings/overhead), (4) accelerate benefits realization (recover cost through benefits faster). Like schedule recovery, it depends on the root cause.</p>
-
-        <p><strong>Quality Recovery:</strong> Delivery is poor quality. Options: (1) invest in QA (slow delivery short-term, improve quality), (2) rework (fix defects), (3) reduce scope (ship less, but ship it correctly). Quality issues are often a sign of overambitious scope or underestimation of effort.</p>
-    </div>
-
-    <div class="section">
-        <h2>Quick Reference: Program Delivery Essentials</h2>
-        <div class="framework">
-            <div class="framework-title">IMO Checklist: Program Setup (First 30 Days)</div>
-            <p>✓ Steering committee established and charter signed? ✓ Program director hired/assigned? ✓ IMO team staffed (at least 3-4 people for $50M+ program)? ✓ Integrated program plan created (Gantt chart with all workstreams, dependencies, critical path)? ✓ Governance documented (decision authorities, escalation paths, meeting cadence)? ✓ Risk register established and updated? ✓ Stakeholder map created and engagement plan developed? ✓ Budget baseline established and financial tracking set up? ✓ Communications plan created (who gets what info, when, how often)? ✓ Benefits tracking framework established?</p>
-        </div>
-
-        <div class="framework" style="margin-top: 20px;">
-            <div class="framework-title">Program Health Metrics</div>
-            <p><strong>Schedule Variance:</strong> Actual progress vs. planned progress. Target: 0-2% variance. >10% variance indicates you're off track and need to take action.</p>
-            <p><strong>Cost Variance:</strong> Actual cost vs. budgeted cost. Target: 0-5% variance. >10% indicates cost discipline issues.</p>
-            <p><strong>Quality Metrics:</strong> Depends on program (defect density for IT programs, adoption rate for organizational change programs, accuracy for data programs). Establish baselines early; track weekly.</p>
-            <p><strong>Risk Score:</strong> Aggregate risk severity (probability * impact). As the program progresses, risk score should decline as risks are mitigated or resolved. Rising risk score indicates escalating trouble.</p>
-            <p><strong>Stakeholder Satisfaction:</strong> Pulse surveys (monthly or quarterly) asking: are stakeholders still aligned? Do they feel informed? Do they have confidence in the team? Satisfaction declining indicates communication/alignment issues.</p>
-        </div>
-    </div>
-
-    <div class="footer-nav">
-        <a href="p2-m7-sourcing-applied.html" class="nav-btn">← Previous: Sourcing</a>
-        <a href="learning-plan.html" class="nav-btn">Back to Learning Plan →</a>
-    </div>
+<div class="hero">
+  <div class="eyebrow">🚀 Phase 2 · Applied Methods · Programme Delivery</div>
+  <h1>Delivering Technology Programmes<br>That Actually <em>Land</em></h1>
+  <p class="hero-sub">Strategy is easy. Execution is hard. A $50M, 18-month programme across 12 workstreams, 50 stakeholders, and three vendors — this is where consulting careers are made or broken.</p>
+  <div class="stat-row">
+    <div class="stat-pill"><span class="num">70%</span><div class="lbl">of programmes over budget or late</div></div>
+    <div class="stat-pill"><span class="num">56%</span><div class="lbl">fail to realise stated benefits</div></div>
+    <div class="stat-pill"><span class="num">$9.9T</span><div class="lbl">global IT programme waste annually</div></div>
+    <div class="stat-pill"><span class="num">Day 30</span><div class="lbl">when governance failures become fatal</div></div>
+  </div>
+  <div class="obj-grid">
+    <div class="obj-item">Set up governance and IMO structure that survives week 10</div>
+    <div class="obj-item">Manage cross-workstream dependencies before they hit the critical path</div>
+    <div class="obj-item">Build benefits realisation frameworks that hold up to board scrutiny</div>
+    <div class="obj-item">Navigate programme recovery when things go off-track</div>
+  </div>
 </div>
 
-</body>
-</html>
+<div class="sec">
+  <div class="sec-label">The Practitioner's Reality</div>
+  <div class="bridge">
+    Any consultant can design strategy. The work that separates senior consultants is execution — running a complex programme under political pressure, with incomplete information, in a client organisation that's simultaneously trying to run its business. <strong>This module is the one nobody teaches in training.</strong> Here's how it actually works.
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">Programme Lifecycle — Click Each Phase</div>
+  <div class="timeline">
+    <div class="tl-step active" onclick="toggleTL(this)">
+      <div class="tl-head">
+        <div class="tl-num">Phase 1</div>
+        <div class="tl-title">Mobilise</div>
+        <div class="tl-dur">Days 1–30</div>
+      </div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Establish governance, staff the programme, and baseline the plan before you spend a penny on delivery.</p>
+        <p>The first 30 days set the programme up for the next 18 months. Get this wrong and you'll be firefighting forever.</p>
+        <ul>
+          <li>Stand up the Integrated Management Office (IMO) — Programme Director, workstream leads, PMO coordinator</li>
+          <li>Establish the steering committee and sign a governance charter with decision authorities</li>
+          <li>Build the integrated programme plan — all workstreams, dependencies, critical path</li>
+          <li>Set baselines: scope, schedule, budget, and benefits. These are your reference points for everything that follows</li>
+          <li>Launch a risk register with owners — identify the top 10 programme risks before execution begins</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-step" onclick="toggleTL(this)">
+      <div class="tl-head">
+        <div class="tl-num">Phase 2</div>
+        <div class="tl-title">Execute & Track</div>
+        <div class="tl-dur">Months 2–12</div>
+      </div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Deliver workstream by workstream while maintaining cross-programme alignment.</p>
+        <p>Execution is rhythm. Weekly IMO meetings, monthly steering updates, continuous dependency tracking.</p>
+        <ul>
+          <li>Weekly IMO: RAG status per workstream, issues and risks, dependency conflicts, resource gaps</li>
+          <li>Monthly steering: programme health summary, decisions required, milestone achievements, budget vs. actuals</li>
+          <li>Dependency management: identify cross-workstream handoffs 4 weeks in advance — don't let them surprise you</li>
+          <li>Benefits tracking: is the business doing what it promised to do to enable the benefits?</li>
+          <li>Change management: are impacted stakeholders being prepared? Resistance is a delivery risk</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-step" onclick="toggleTL(this)">
+      <div class="tl-head">
+        <div class="tl-num">Phase 3</div>
+        <div class="tl-title">Hypercare</div>
+        <div class="tl-dur">Go-live ± 4 weeks</div>
+      </div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Stabilise after go-live. Every major deployment has a hypercare period — the 2–4 weeks when issues flood in and need fast resolution.</p>
+        <ul>
+          <li>War room: dedicated support team available 24/7 during first 72 hours post go-live</li>
+          <li>Issue triage process: P1 (business-stopping) gets 1-hour SLA; P2 (workaround exists) gets 4-hour SLA</li>
+          <li>Hypercare dashboard: daily issue count, resolution rate, user adoption metrics</li>
+          <li>Stabilisation criteria: pre-agreed conditions for exiting hypercare (issue rate below threshold, adoption above target)</li>
+          <li>Don't exit hypercare early — a second wave of issues typically hits weeks 2–3 as more users onboard</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-step" onclick="toggleTL(this)">
+      <div class="tl-head">
+        <div class="tl-num">Phase 4</div>
+        <div class="tl-title">Benefits Realisation</div>
+        <div class="tl-dur">Months 6–24</div>
+      </div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> Prove the programme actually delivered the value it promised. This phase is where most engagements fail — the technology lands but the benefits never show up in the P&L.</p>
+        <ul>
+          <li>Benefits owner: each benefit must have a named business owner who is accountable for realising it</li>
+          <li>Baseline measurement: capture the "before" metric before go-live — without this, you can't prove improvement</li>
+          <li>Monthly tracking: report benefit achievement vs. plan to the steering committee</li>
+          <li>Root cause analysis: if a benefit isn't materialising, diagnose why — is it a technology gap, an adoption gap, or a process gap?</li>
+          <li>Close-out report: at programme end, publish an honest benefits achieved vs. committed scorecard</li>
+        </ul>
+      </div>
+    </div>
+    <div class="tl-step" onclick="toggleTL(this)">
+      <div class="tl-head">
+        <div class="tl-num">Phase 5</div>
+        <div class="tl-title">Programme Recovery</div>
+        <div class="tl-dur">When things go wrong</div>
+      </div>
+      <div class="tl-body">
+        <p><strong>Goal:</strong> When a programme is in trouble, diagnose fast and act faster. Recovery engagements are some of the most intense — and most career-defining — work in consulting.</p>
+        <ul>
+          <li>Rapid assessment (week 1): what is the actual status? Often the programme team has been painting RAG amber when it's really red</li>
+          <li>Root cause (week 2): is this a governance problem, a technical problem, a people problem, or a scope problem? Usually all four</li>
+          <li>Recovery plan (week 3): reset the scope, schedule, and budget — with explicit sponsor agreement on what's being traded off</li>
+          <li>Stabilise confidence: be honest with the steering committee. Sponsors can handle bad news; they can't handle surprises</li>
+          <li>Rebuilding momentum: recognise quick wins, change leadership if needed, simplify governance</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">The Practitioner's Toolkit — 5 Artefacts That Matter</div>
+  <div class="accordion">
+    <div class="acc-item open" id="acc1">
+      <div class="acc-header" onclick="toggleAcc('acc1')">
+        <div class="acc-icon">📋</div>
+        <div class="acc-tw">
+          <div class="acc-title">Governance Charter</div>
+          <div class="acc-prev">Defines who decides what — the most underrated programme document</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>A governance charter documents: who is on the steering committee, what decisions they make, how often they meet, and what escalation path issues follow. Without it, every decision becomes a negotiation and every escalation becomes a conflict.</p>
+        <ul>
+          <li>Decision authority matrix: what can the IMO decide vs. what requires steering committee approval (scope changes >10%, budget >5%, timeline >4 weeks)</li>
+          <li>Escalation ladder: workstream lead → Programme Director → Steering Committee → Executive Sponsor</li>
+          <li>Meeting cadence: weekly IMO (30 min), monthly steering (90 min), quarterly board update</li>
+          <li>RACI for key decisions — Responsible, Accountable, Consulted, Informed for each decision type</li>
+          <li>Sign this on day 1. Getting signatures is the hard part — it forces alignment on authority before conflicts arise</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc-item" id="acc2">
+      <div class="acc-header" onclick="toggleAcc('acc2')">
+        <div class="acc-icon">📊</div>
+        <div class="acc-tw">
+          <div class="acc-title">Programme Health Dashboard</div>
+          <div class="acc-prev">The one-page view that keeps the steering committee informed</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>The monthly steering pack should fit on one page. Executives won't read 40-slide decks. The dashboard shows: overall RAG, workstream RAG grid, top 3 risks, top 3 issues, milestone achievements this month, upcoming milestones, budget vs. actuals.</p>
+        <ul>
+          <li>RAG definition matters: Red = programme objective at risk without intervention; Amber = risk exists with mitigation in progress; Green = on track</li>
+          <li>Trend arrows: is each workstream improving (↑) or deteriorating (↓)? Trend matters more than point-in-time status</li>
+          <li>One-line narrative per workstream: "ERP migration on track for Q2 go-live; data cleanse 2 weeks behind, recovery plan in place"</li>
+          <li>Never hide bad news — the dashboard's job is to surface issues early, not to make the programme look good</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc-item" id="acc3">
+      <div class="acc-header" onclick="toggleAcc('acc3')">
+        <div class="acc-icon">🔗</div>
+        <div class="acc-tw">
+          <div class="acc-title">Dependency Register</div>
+          <div class="acc-prev">The tool that prevents critical path failures from blindsiding you</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>A dependency register tracks every cross-workstream handoff: Workstream A must deliver X by date Y so that Workstream B can start Z. Most programme failures happen because dependencies aren't tracked until they've already failed.</p>
+        <ul>
+          <li>Log all dependencies at programme start — then update weekly as plans evolve</li>
+          <li>Dependency owner: the workstream that is PROVIDING the output owns the dependency</li>
+          <li>4-week look-ahead: every IMO meeting reviews dependencies due in the next 4 weeks</li>
+          <li>At-risk flag: if a dependency is likely to slip, flag it 4 weeks early — not the week it's due</li>
+          <li>Common dependencies: data migration before system go-live, network connectivity before user testing, vendor SLA before TSA exit</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc-item" id="acc4">
+      <div class="acc-header" onclick="toggleAcc('acc4')">
+        <div class="acc-icon">💰</div>
+        <div class="acc-tw">
+          <div class="acc-title">Benefits Realisation Tracker</div>
+          <div class="acc-prev">Proves the programme was worth the investment</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>Every programme has a benefits case. The tracker makes that case real: it measures actual benefits achieved vs. the original promise. This is what the CFO actually cares about.</p>
+        <ul>
+          <li>Format: benefit name, owner, baseline metric, target metric, current metric, % achieved, commentary</li>
+          <li>Baseline is critical: measure the "before" state before go-live — you can't prove improvement without it</li>
+          <li>Lag vs. lead indicators: revenue uplift takes 12+ months; cost savings may appear in month 3. Track both</li>
+          <li>Attribution challenge: did the programme cause the benefit, or did the market? Document assumptions honestly</li>
+          <li>Quarterly reporting to steering: makes business owners accountable for doing what they committed to do</li>
+        </ul>
+      </div>
+    </div>
+    <div class="acc-item" id="acc5">
+      <div class="acc-header" onclick="toggleAcc('acc5')">
+        <div class="acc-icon">🔄</div>
+        <div class="acc-tw">
+          <div class="acc-title">Change Management Plan</div>
+          <div class="acc-prev">Technology lands; people resist — unless you manage change</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>Most programme failures are people failures, not technology failures. The system works; nobody uses it. The change management plan addresses this: who is impacted, how, when, and what support will they receive?</p>
+        <ul>
+          <li>Impact assessment: for each group of impacted users, what changes? How significant is the change? What is their current sentiment?</li>
+          <li>Stakeholder segmentation: champions (leverage), neutrals (inform and involve), resistors (engage directly)</li>
+          <li>Readiness checklist: are users trained? Is the training content aligned to actual system changes? Are managers ready to reinforce?</li>
+          <li>Adoption metrics: post go-live, track login rates, feature usage, process compliance — not just "training completion"</li>
+          <li>Sustainment: who owns ongoing adoption after the programme closes? Don't let the gains slip after the team leaves</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">Governance Approach — Waterfall vs. Agile at Scale</div>
+  <div class="compare">
+    <div class="cmp">
+      <div class="cmp-head">Waterfall / Stage-Gate</div>
+      <h4>When to use</h4>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:12px;line-height:1.6">Large, complex programmes with fixed regulatory deadlines, significant infrastructure work, or interdependencies that require sequential completion. M&A integrations, ERP implementations, data centre migrations.</p>
+      <ul>
+        <li class="good">Clear milestones and sign-off gates — easy to report to boards</li>
+        <li class="good">Works well when requirements are truly stable upfront</li>
+        <li class="good">Vendor contracts align to milestone-based payment</li>
+        <li class="bad">Slow to adapt when requirements change (and they always change)</li>
+        <li class="bad">Issues surface late — often at user acceptance testing</li>
+        <li class="bad">Teams disband post-delivery — no learning loop</li>
+      </ul>
+    </div>
+    <div class="cmp">
+      <div class="cmp-head">Agile at Scale (SAFe / Scrum of Scrums)</div>
+      <h4>When to use</h4>
+      <p style="font-size:12px;color:var(--mut);margin-bottom:12px;line-height:1.6">Product development, digital transformation, CX programmes where requirements evolve based on user feedback. Multiple development squads working in parallel who need coordination.</p>
+      <ul>
+        <li class="good">Delivers value incrementally — business sees results in weeks, not months</li>
+        <li class="good">Adapts to changing requirements without a change control crisis</li>
+        <li class="good">Issues surface in sprints, not at UAT — cheaper to fix</li>
+        <li class="bad">Governance is harder — harder to tell a board "we'll know in the next sprint"</li>
+        <li class="bad">Requires a product mindset the client org may not have yet</li>
+        <li class="bad">Scope creep risk — without a defined backlog, "one more story" never ends</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">Steering Committee Engagement — 4-Step Flow</div>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-num">Step 1</div>
+      <div class="flow-title">Pre-read 48h before</div>
+      <div class="flow-desc">Send the one-page dashboard 48 hours in advance. Executives should arrive already having formed views — not reading for the first time in the meeting.</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">Step 2</div>
+      <div class="flow-title">Walk the reds first</div>
+      <div class="flow-desc">Open with Red and Amber items. Don't bury bad news at the end. Executives respect consultants who lead with problems and solutions.</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">Step 3</div>
+      <div class="flow-title">Decision-ready items</div>
+      <div class="flow-desc">Every steering meeting should have 2–3 decisions ready. Frame each: here's the issue, here are options, here's what we recommend. Don't show up without a recommendation.</div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-num">Step 4</div>
+      <div class="flow-title">Actions logged live</div>
+      <div class="flow-desc">Capture action items in real-time with owner and due date. Email minutes within 2 hours of the meeting. Ambiguity about who owns what kills momentum.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">From the Field — Two Programme Stories</div>
+  <div class="cases">
+    <div class="case-card">
+      <div class="case-co">Global Bank — ERP Migration</div>
+      <div class="case-title">The Programme That Was Red for 6 Months — Then Delivered</div>
+      <div class="case-body">A global bank's core banking migration was flagged Red in month 4 of 18. Data migration was 8 weeks behind; the vendor had under-resourced the data cleanse team. The consultant team triggered a formal programme reset: scope was narrowed (two markets deferred to Phase 2), the vendor contract was renegotiated for additional resources, and the governance was restructured from a 12-person steering committee to a 5-person decision board.</div>
+      <div class="case-outcome"><strong>Outcome:</strong> Programme delivered on revised timeline. Phase 1 covered 80% of transaction volume. Scope deferral was presented as a phased approach — not a failure. Lesson: honest early escalation beats optimistic reporting.</div>
+    </div>
+    <div class="case-card">
+      <div class="case-co">Retailer — Digital Platform</div>
+      <div class="case-title">The Programme That Won on Paper, Lost in Practice</div>
+      <div class="case-body">A major retailer delivered a new e-commerce platform on time and on budget. Technology: flawless. Adoption: 34% of target after 6 months. The issue: the change management plan was a 30-page document that nobody executed. Store managers hadn't been briefed. The customer service team hadn't been trained on the new returns process. The fulfilment team's workflows hadn't changed.</div>
+      <div class="case-outcome"><strong>Outcome:</strong> The platform was technically live but commercially dormant for 8 months. £4.2M in additional remediation. Lesson: a programme doesn't land when the technology goes live — it lands when users change their behaviour.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">Programme Failure Modes — What to Watch For</div>
+  <div class="warn-grid">
+    <div class="warn-card">
+      <div class="warn-title">⚠️ Governance Theatre</div>
+      <div class="warn-body">Steering committees that meet monthly but make no decisions. The Programme Director runs everything and escalates nothing. Real governance means real authority — someone in the room can say yes or no to a $2M scope change.</div>
+    </div>
+    <div class="warn-card">
+      <div class="warn-title">⚠️ Optimistic RAG Reporting</div>
+      <div class="warn-body">The most dangerous single failure mode. Workstream leads report Amber when they should report Red, to avoid uncomfortable conversations. By the time the steering committee sees Red, recovery is much harder. Build a culture where Red is a flag for help, not a career risk.</div>
+    </div>
+    <div class="warn-card">
+      <div class="warn-title">⚠️ Scope Creep Without Governance</div>
+      <div class="warn-body">"While we're at it" additions that accumulate without formal change control. Each one seems small. Cumulatively they add 30% to programme cost and 6 months to timeline. Every scope addition needs a formal change request with cost and schedule impact.</div>
+    </div>
+    <div class="warn-card">
+      <div class="warn-title">⚠️ Benefits Without Owners</div>
+      <div class="warn-body">The business case says "save £10M per year." But nobody in the business owns that £10M. The CFO didn't take it out of the budget. The head of operations didn't commit to headcount reduction. Benefits without named owners and budget accountability are aspirations, not commitments.</div>
+    </div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">Key Terminology</div>
+  <div class="glossary">
+    <div class="gl-item"><div class="gl-term">IMO (Integrated Management Office)</div><div class="gl-def">The central coordination function for a multi-workstream programme. Owns dependency management, risk, reporting, and cross-workstream issue resolution.</div></div>
+    <div class="gl-item"><div class="gl-term">Critical Path</div><div class="gl-def">The sequence of tasks where any delay directly delays the programme end date. Always 2–3 workstreams longer than the IMO hopes.</div></div>
+    <div class="gl-item"><div class="gl-term">Benefits Realisation</div><div class="gl-def">The post-go-live process of measuring whether the programme actually delivered the business value promised in the business case.</div></div>
+    <div class="gl-item"><div class="gl-term">Hypercare</div><div class="gl-def">Intensive post-go-live support period (typically 2–4 weeks) with elevated resource levels to resolve issues quickly and stabilise adoption.</div></div>
+    <div class="gl-item"><div class="gl-term">RAG Status</div><div class="gl-def">Red / Amber / Green programme health indicator. Red: needs intervention. Amber: risk with mitigation in progress. Green: on track.</div></div>
+    <div class="gl-item"><div class="gl-term">Change Control</div><div class="gl-def">Formal process for approving scope, schedule, or budget changes. Every programme needs one — informally agreed changes destroy baseline integrity.</div></div>
+    <div class="gl-item"><div class="gl-term">RAID Log</div><div class="gl-def">Risks, Assumptions, Issues, Dependencies — the four categories of programme uncertainty tracked throughout delivery.</div></div>
+    <div class="gl-item"><div class="gl-term">Steering Committee</div><div class="gl-def">Executive governance body that makes programme-level decisions, reviews health monthly, and escalates to the board. Must have real decision authority.</div></div>
+  </div>
+</div>
+
+<div class="sec">
+  <div class="sec-label">Up Next</div>
+  <a href="p3-m5-full-simulation.html" class="next-mod">
+    <div>
+      <div class="next-label">Phase 3 · Capstone →</div>
+      <div class="next-name">Enterprise Transformation Simulation</div>
+      <div class="next-reason">Phase 3 puts everything together. You've built the domain expertise — now apply it as a lead consultant on a full enterprise transformation where all 8 domains are in play simultaneously.</div>
+    </div>
+    <div class="next-arr">→</div>
+  </a>
+</div>
+
+<footer><p>Built for <span>Anirbaan Das</span> · Tech Strategy Learning OS · Phase 2 · M8 Programme Delivery</p></footer>
+
+<script>
+function toggleTL(el){const s=el.closest('.tl-step'),a=s.classList.contains('active');document.querySelectorAll('.tl-step').forEach(x=>x.classList.remove('active'));if(!a)s.classList.add('active')}
+function toggleAcc(id){const i=document.getElementById(id),o=i.classList.contains('open');document.querySelectorAll('.acc-item').forEach(x=>x.classList.remove('open'));if(!o)i.classList.add('open')}
+</script>
+</body></html>

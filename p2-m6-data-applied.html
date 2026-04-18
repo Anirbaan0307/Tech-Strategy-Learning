@@ -1,256 +1,247 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI Use Case Selection and Business Cases</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
-        a { color: #58a6ff; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-        .hero { background: linear-gradient(135deg, #ff7b72 20%, rgba(255, 123, 114, 0.1) 100%); border: 1px solid rgba(255, 123, 114, 0.3); border-radius: 8px; padding: 40px; margin-bottom: 40px; }
-        .hero-badge { display: inline-block; background: rgba(255, 123, 114, 0.2); border: 1px solid #ff7b72; color: #ff7b72; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
-        .hero h1 { font-size: 2.5em; margin-bottom: 8px; color: #ff7b72; }
-        .hero-meta { display: flex; gap: 20px; margin-bottom: 20px; font-size: 14px; color: #8b949e; }
-        .hero-objectives { margin-top: 20px; }
-        .hero-objectives h3 { color: #e6edf3; margin-bottom: 10px; font-size: 14px; }
-        .hero-objectives ul { margin-left: 20px; }
-        .hero-objectives li { margin-bottom: 8px; }
-        .section { margin-bottom: 40px; }
-        .section h2 { color: #ff7b72; font-size: 1.8em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-        .section h3 { color: #58a6ff; font-size: 1.2em; margin-top: 20px; margin-bottom: 12px; }
-        .section p { margin-bottom: 14px; color: #e6edf3; }
-        .section strong { color: #79c0ff; }
-        .framework { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
-        .framework-title { color: #ff7b72; font-size: 1.1em; font-weight: 600; margin-bottom: 16px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-        .grid-item { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; border-radius: 6px; }
-        .grid-item h4 { color: #ff7b72; margin-bottom: 10px; }
-        .grid-item p { font-size: 14px; color: #8b949e; }
-        .callout { background: rgba(255, 123, 114, 0.05); border-left: 3px solid #ff7b72; padding: 16px; margin: 20px 0; border-radius: 4px; }
-        .callout-title { color: #ff7b72; font-weight: 600; margin-bottom: 8px; }
-        .code-block { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; margin: 20px 0; border-radius: 6px; overflow-x: auto; font-size: 13px; font-family: monospace; color: #79c0ff; }
-        .timeline { position: relative; padding-left: 30px; }
-        .timeline-item { margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-        .timeline-item:last-child { border-bottom: none; }
-        .timeline-marker { position: absolute; left: -10px; top: 0; width: 20px; height: 20px; background: #ff7b72; border: 2px solid #0d1117; border-radius: 50%; }
-        .timeline-item h4 { color: #ff7b72; margin-bottom: 8px; }
-        .table-wrapper { overflow-x: auto; margin: 20px 0; }
-        table { width: 100%; border-collapse: collapse; font-size: 14px; }
-        th { background: #161b22; color: #ff7b72; padding: 12px; text-align: left; border: 1px solid rgba(255, 255, 255, 0.07); }
-        td { padding: 10px 12px; border: 1px solid rgba(255, 255, 255, 0.07); }
-        tr:nth-child(even) { background: rgba(255, 123, 114, 0.02); }
-        .footer-nav { display: flex; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-        .nav-btn { flex: 1; padding: 12px 16px; background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; color: #58a6ff; text-align: center; font-size: 14px; }
-        .nav-btn:hover { background: #21262d; }
-        #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
-        #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
-        #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
-        #gnav .gsp{flex:1}
-        #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
-        #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-        #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
-        .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
-        .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-    </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Data & AI Strategy: Applied — Tech Strategy Learning OS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.6;--ac:#ff7b72;--ac-rgb:255,123,114}
+a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+.container{max-width:900px;margin:0 auto;padding:40px 20px}
+#gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
+#gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+#gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
+#gnav .gsp{flex:1}
+#gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent}
+#gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+#gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+.dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;flex-shrink:0}
+.dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+.hero{background:linear-gradient(135deg,rgba(var(--ac-rgb),.18),rgba(var(--ac-rgb),.04));border:1px solid rgba(var(--ac-rgb),.3);border-radius:8px;padding:40px;margin-bottom:40px}
+.hero-badge{display:inline-block;background:rgba(var(--ac-rgb),.15);border:1px solid var(--ac);color:var(--ac);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:16px}
+.hero h1{font-size:2.2em;margin-bottom:8px;color:var(--ac)}
+.hero-sub{color:#8b949e;margin-bottom:16px}
+.hero-meta{display:flex;gap:20px;margin-bottom:20px;font-size:14px;color:#8b949e;flex-wrap:wrap}
+.hero-obj h3{color:#e6edf3;font-size:14px;margin-bottom:8px}
+.hero-obj ul{margin-left:20px}.hero-obj li{margin-bottom:6px;font-size:14px}
+.stat-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+.stat-pill{background:#161b22;border:1px solid rgba(var(--ac-rgb),.3);border-radius:8px;padding:14px 18px;flex:1;min-width:130px}
+.stat-pill .num{font-size:1.8em;font-weight:700;color:var(--ac);line-height:1}
+.stat-pill .lbl{font-size:11px;color:#8b949e;margin-top:4px}
+.section{margin-bottom:40px}
+.section h2{color:var(--ac);font-size:1.6em;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.07)}
+.section p{margin-bottom:14px;color:#e6edf3}
+.section strong{color:#79c0ff}
+.accordion{margin:20px 0}
+.acc-item{border:1px solid rgba(255,255,255,.07);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.acc-hd{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;cursor:pointer;background:#161b22}
+.acc-hd:hover{background:#21262d}
+.acc-hd-left{display:flex;align-items:center;gap:10px}
+.acc-icon{font-size:16px}
+.acc-title{font-weight:600;color:#e6edf3;font-size:14px}
+.acc-arrow{color:#8b949e;font-size:12px;transition:transform .2s}
+.acc-body{display:none;padding:16px 18px;background:#0d1117;border-top:1px solid rgba(255,255,255,.07)}
+.acc-body.open{display:block}
+.acc-arrow.open{transform:rotate(180deg)}
+.acc-body p{font-size:14px;color:#8b949e;margin-bottom:10px}
+.acc-body ul{margin-left:18px}
+.acc-body li{font-size:14px;color:#8b949e;margin-bottom:6px}
+.acc-body strong{color:#e6edf3}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.cmp{background:#161b22;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:20px}
+.cmp h4{font-size:13px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.07)}
+.cmp ul{margin-left:16px}
+.cmp li{font-size:13px;color:#8b949e;margin-bottom:6px}
+.cmp li strong{color:#e6edf3}
+.flow{display:flex;gap:0;margin:20px 0;overflow-x:auto}
+.flow-step{flex:1;min-width:140px;background:#161b22;border:1px solid rgba(255,255,255,.07);padding:16px 14px;position:relative}
+.flow-step:not(:last-child)::after{content:'&#8594;';position:absolute;right:-10px;top:50%;transform:translateY(-50%);color:var(--ac);font-weight:700;z-index:1;background:#0d1117;padding:0 2px}
+.flow-step h4{font-size:12px;font-weight:700;color:var(--ac);margin-bottom:6px}
+.flow-step p{font-size:12px;color:#8b949e}
+.case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+.case-card{background:#161b22;border:1px solid rgba(var(--ac-rgb),.2);border-radius:8px;padding:20px}
+.case-tag{font-size:10px;font-weight:700;color:var(--ac);letter-spacing:.05em;margin-bottom:8px}
+.case-card h4{color:#e6edf3;font-size:14px;font-weight:700;margin-bottom:8px}
+.case-card p{font-size:13px;color:#8b949e;margin-bottom:8px}
+.case-result{font-size:13px;color:var(--ac);font-weight:600}
+.warn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.warn-card{background:rgba(255,123,114,.06);border:1px solid rgba(255,123,114,.25);border-radius:8px;padding:16px}
+.warn-card h4{color:#ff7b72;font-size:13px;font-weight:700;margin-bottom:6px}
+.warn-card p{font-size:13px;color:#8b949e}
+.footer-nav{display:flex;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)}
+.nav-btn{flex:1;padding:12px 16px;background:#161b22;border:1px solid rgba(255,255,255,.07);border-radius:6px;color:#58a6ff;text-align:center;font-size:14px}
+.nav-btn:hover{background:#21262d}
+@media(max-width:600px){.compare,.case-grid,.warn-grid{grid-template-columns:1fr}.flow{flex-direction:column}}
+</style>
 </head>
 <body>
 <nav id="gnav">
-  <div class="gt">
-    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
-    <div class="gsp"></div>
-    <a href="index.html" class="gl">🏠 Hub</a>
-    <a href="mindmap.html" class="gl">🗺 Map</a>
-    <a href="learning-plan.html" class="gl">📋 Plan</a>
-  </div>
-  <div class="gd">
-    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
-    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
-    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
-    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
-    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
-    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
-    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
-    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
-  </div>
+<div class="gt"><a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a><div class="gsp"></div><a href="index.html" class="gl">&#127968; Hub</a><a href="learning-plan.html" class="gl">&#128203; Plan</a></div>
+<div class="gd">
+<a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">&#129309; M&amp;A</a>
+<a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">&#128176; Cost</a>
+<a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">&#127959; Op Model</a>
+<a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">&#128311; Arch</a>
+<a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">&#10024; CX</a>
+<a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">&#129504; Data &amp; AI</a>
+<a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">&#128279; Sourcing</a>
+<a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">&#128640; Delivery</a>
+</div>
 </nav>
-
 <div class="container">
-    <div class="hero">
-        <div class="hero-badge">PHASE 2 — APPLIED FRAMEWORKS</div>
-        <h1>AI Use Case Selection and Business Cases</h1>
-        <div class="hero-meta">
-            <span>📅 Week 13-14</span>
-            <span>⏱ 90 minutes</span>
-            <span>🎯 Advanced</span>
-        </div>
-        <div class="hero-objectives">
-            <h3>Learning Objectives</h3>
-            <ul>
-                <li>Facilitate AI use case identification workshops without getting lost in technology buzz</li>
-                <li>Build AI business cases that quantify value despite uncertainty</li>
-                <li>Design AI pilots that validate feasibility and create a path to scale</li>
-                <li>Understand the data prerequisites and infrastructure requirements for AI at scale</li>
-                <li>Navigate the AI hype cycle: distinguish genuine opportunities from vendor marketing</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Why This Matters in Client Engagements</h2>
-        <p>Every company wants to "do AI." The problem: they don't have specific use cases. They have aspirations: "we want to use machine learning to improve customer experience" or "we want to implement predictive analytics." These are nice to say but not fundable. Your job is to help them translate AI aspiration into specific, measurable, fundable use cases. This requires: (1) business acumen (understanding what the company needs to solve), (2) technical understanding (what's AI actually capable of, not capable of), (3) data literacy (can you access the data needed to train models?), (4) financial rigor (what's the actual ROI, accounting for model development, deployment, and ongoing MLOps cost?). Most consultant teams get 1-2 of these; great teams get all 4. This module teaches you to do all 4 simultaneously.</p>
-        <p>The paradox: AI is both overhyped and underutilized. It's overhyped because vendors claim AI will solve every problem. It's underutilized because most companies don't know where to start. Your role is to be the translator: separate signal from noise, identify where AI actually creates value, and build a roadmap that's both ambitious and achievable.</p>
-    </div>
-
-    <div class="section">
-        <h2>The AI Use Case Identification Workshop</h2>
-        <p>Rather than consultants dictating AI use cases to clients, you facilitate a workshop where business leaders identify their own use cases. This builds buy-in and ensures the use cases are actually valuable to the business.</p>
-
-        <h3>Pre-Workshop Preparation</h3>
-        <p>Before the workshop, you do research: (1) what are the company's top business challenges? (Ask the CEO and CFO: what keeps them up at night?), (2) what are the hottest vendors and solutions in the industry? (Research Gartner Magic Quadrant for machine learning), (3) what AI have competitors implemented? (Research industry publications), (4) what data does the company have access to? (Inventory data sources: CRM, ERP, logs, sensors, external data). Prepare three templates: (1) a use case template (problem statement, current process, desired outcome, data requirements), (2) a prioritization matrix (value vs. feasibility), (3) a feasibility assessment checklist (data availability, technical complexity, organizational readiness).</p>
-
-        <h3>Workshop Structure (1 Full Day)</h3>
-        <p>Morning (9 AM - 12 PM): You lead brainstorming on AI opportunities. You show 5-10 example AI use cases in the company's industry (if they're a bank, show examples of churn prediction, fraud detection, next-best-action, intelligent routing; if they're a manufacturer, show examples of predictive maintenance, quality control, demand forecasting). For each example, you briefly explain: what's the business problem, what does AI do, what data is needed, what's the typical ROI. You explicitly avoid: (1) showing only successful use cases (show a mix of successes and failures), (2) overstating AI capability (be clear on what's hard and what's easy), (3) leaving decision-making to vendors (you're not in the room, and they're biased toward selling). Afternoon (1 PM - 5 PM): Working in small groups (CFO + team, CMO + team, COO + team), each group identifies 3-5 potential use cases in their domain. You cycle through groups, asking probing questions: "Is this a real problem that impacts our business? How would we measure success? Do we have the data? How long would it take to get results?" By end of day, you have 15-30 potential use cases.</p>
-
-        <h3>Post-Workshop Analysis and Prioritization</h3>
-        <p>You take the 15-30 use cases and score each one: (1) value (revenue uplift, cost reduction, risk reduction), (2) data readiness (0-10 scale: do we have the data?), (3) technical complexity (0-10 scale: how hard is it to build?), (4) organizational readiness (0-10 scale: are people ready to adopt?). Combine these into a prioritization. Typical result: you identify 3-5 "quick win" use cases (high value, high feasibility—pursue immediately) and 3-5 "strategic" use cases (high value, lower feasibility—pursue after quick wins). Quick wins might be: churn prediction (if you have historical churn data, building a model takes 2-3 months), demand forecasting (if you have historical sales data), fraud detection (if you have transaction data). These are "quick" in relative terms; a fraud detection model still takes 3-4 months and $300-500K. But they're achievable with current data and skills.</p>
-
-        <div class="framework">
-            <div class="framework-title">Example AI Use Case Library (by Industry)</div>
-            <table>
-                <tr>
-                    <th>Industry</th>
-                    <th>Common AI Use Cases</th>
-                    <th>Typical ROI</th>
-                    <th>Timeline (Months)</th>
-                    <th>Data Requirement</th>
-                </tr>
-                <tr>
-                    <td>Financial Services</td>
-                    <td>Fraud detection, churn prediction, loan decisioning, AML, algorithmic trading</td>
-                    <td>15-25%</td>
-                    <td>3-6</td>
-                    <td>High (transaction data, customer behavior)</td>
-                </tr>
-                <tr>
-                    <td>Manufacturing</td>
-                    <td>Predictive maintenance, quality control, demand forecasting, supply chain optimization</td>
-                    <td>10-20%</td>
-                    <td>4-8</td>
-                    <td>Medium (sensor data, production logs, historical quality)</td>
-                </tr>
-                <tr>
-                    <td>Retail/E-commerce</td>
-                    <td>Product recommendation, churn prediction, demand forecasting, dynamic pricing, customer segmentation</td>
-                    <td>5-15%</td>
-                    <td>2-6</td>
-                    <td>Medium-High (transaction data, customer behavior, product catalog)</td>
-                </tr>
-                <tr>
-                    <td>Healthcare</td>
-                    <td>Patient readmission prediction, diagnostic support, treatment optimization, cost prediction</td>
-                    <td>10-20%</td>
-                    <td>6-12</td>
-                    <td>High (EHR data, claims, labs—often siloed)</td>
-                </tr>
-            </table>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>Building AI Business Cases</h2>
-        <p>The hardest part of AI business cases: quantifying value when you don't yet have proof. You're not claiming: "our fraud detection model will stop $10M in fraud annually" (you don't know yet). You're claiming: "our industry peers' fraud detection models typically prevent 8-12% of fraud; for us, that's $5-8M annually. A 70% success rate means $3.5-5.6M annual value."</p>
-
-        <h3>Value Quantification Framework</h3>
-        <p><strong>Step 1: Establish the baseline.</strong> How much fraud happens today? How much is detected (and prevented) vs. undetected? Industry research and internal data (what fraud have you caught in the past 3 years?) help. For a $2B financial services company, fraud might be $100M/year undetected. This is your value pool.</p>
-
-        <p><strong>Step 2: Estimate the impact of AI.</strong> A fraud detection model typically catches 70-85% of fraud if well-trained. So: $100M * 0.75 (conservative estimate) = $75M potential value. But this is gross value. You'll have false positives (flagging legitimate transactions as fraud), which has cost: false positive rate of 2% might mean 100K legitimate customer friction events. Customer value of each blocked legitimate transaction: $10-50 (cost to dispute, risk of churn). So false positive cost: 100K * $30 = $3M. Net value: $75M - $3M = $72M.</p>
-
-        <p><strong>Step 3: Account for realization.</strong> You don't realize all the value on day one. You'll phase in the model (80% of transactions in month 1, 95% by month 3, 99% by month 6). You'll need to tune the false positive threshold (more conservative at first to build trust). Realistic realization: 50% of value in year 1, 80% by year 2, 95% by year 3. So: $72M * 0.5 = $36M year 1 benefit.</p>
-
-        <p><strong>Step 4: Calculate cost.</strong> Model development: $300-500K. Deployment and integration: $200-300K. Ongoing MLOps (model monitoring, retraining, data management): $100-150K/year. Total cost year 1: $700K-$950K. Year 2+: $100-150K/year (no development cost).</p>
-
-        <p><strong>Step 5: Calculate ROI.</strong> Year 1: ($36M benefit - $950K cost) / $950K = 3,678% ROI. Payback: less than 1 week (you earn back the investment immediately). This is why fraud detection is typically a quick-win AI use case.</p>
-
-        <div class="callout">
-            <div class="callout-title">Common AI Business Case Mistakes</div>
-            <p>Mistake 1: Valuing 100% of the opportunity (fraud model is "capable" of stopping all fraud, but practically stops 70-85%). Be conservative. Discount by 25-30%.</p>
-            <p>Mistake 2: Ignoring false positive cost (a fraud model that flags 10% of legitimate transactions as fraud creates massive friction). Quantify and subtract.</p>
-            <p>Mistake 3: Assuming instant realization (day 1 the model prevents 100% of fraud). Models need tuning, users need to adapt behavior. Model realization takes 6-12 months to peak.</p>
-            <p>Mistake 4: Underestimating ongoing cost (you think "build the model, deploy it, done." Actually: model degrades over time, you need to retrain, you need MLOps infrastructure, you need data pipelines). Budget 20-30% of development cost annually for ongoing management.</p>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>The Data Foundation Prerequisite</h2>
-        <p>The silent blocker to AI: inadequate data. A company might have perfect use cases, but if they don't have clean, accessible, historical data, AI projects stall. Before you commit to an AI use case, do a data readiness assessment.</p>
-
-        <h3>Data Readiness Assessment</h3>
-        <p><strong>Data Availability:</strong> Do you have historical data for the problem you're trying to solve? For fraud detection, do you have 3+ years of historical transactions with fraud labels (which transactions were actually fraud)? For churn prediction, do you have 2+ years of customer history with churn outcomes? For many companies, the answer is "we think we have this data somewhere, but it's scattered." Spend 2-3 weeks doing a data inventory.</p>
-
-        <p><strong>Data Quality:</strong> Is the data clean? Machine learning models are sensitive to data quality. Missing values, duplicates, inconsistent formats, outliers all degrade model performance. A common finding: the data exists but is 40-60% dirty (missing values, inconsistencies). Expect to spend 20-30% of model development time on data cleaning.</p>
-
-        <p><strong>Data Accessibility:</strong> Can you get the data to the data scientists? Is it stored in databases? Data lakes? Legacy systems? Multiple systems? The easier access, the faster development. If data is locked in legacy mainframe systems, extract takes weeks.</p>
-
-        <p><strong>Data Governance:</strong> Can you use this data? Are there privacy concerns? Data ownership questions? If you're doing customer churn prediction in Europe, GDPR applies. You need consent, you need to be careful with personal data, you need audit trails. Governance overhead can add 2-4 weeks to model development.</p>
-
-        <p>Data readiness scoring: Excellent (0-2 week delay), Good (2-4 weeks), Fair (4-8 weeks), Poor (8+ weeks or blockers). If a project has "poor" data readiness, you might want to address data foundation before diving into AI.</p>
-
-        <div class="framework">
-            <div class="framework-title">Data Readiness Checklist</div>
-            <p>✓ Historical data exists and has been archived (not just real-time)? ✓ Data is stored in accessible system (not legacy mainframe, spreadsheet, or paper)? ✓ Data quality is documented (error rates, missing values)? ✓ 2+ years of historical data for supervised learning? ✓ Outcome variable is labeled (for supervised learning: we know which customers churned, which fraud was real)? ✓ Privacy/governance concerns are identified and addressed? ✓ Data ownership is clear (who owns this data, who can use it)? ✓ Data dictionary is documented (what does each field mean)?</p>
-        </div>
-    </div>
-
-    <div class="section">
-        <h2>AI Pilots and the Path to Scale</h2>
-        <p>Rather than full-scale AI projects, most successful implementations start with pilots. A pilot: (1) proves the use case can work, (2) builds internal capabilities, (3) generates proof points for expansion. The pilot usually runs 3-4 months and costs $300-500K. Success unlocks a path to scale: roll out the model to 80%+ of the addressable opportunity within 12 months.</p>
-
-        <h3>Pilot Design</h3>
-        <p><strong>Scope:</strong> Rather than building fraud detection for all 100M transactions, build it for high-value customers (10M transactions). Prove the model works on that segment, then expand. Rather than churn prediction for all customers, build it for top 20% by value. Faster to build, more immediate value impact.</p>
-
-        <p><strong>Success Criteria:</strong> Clear definition of what "success" looks like. Fraud model success: (1) achieves 70%+ fraud detection rate, (2) keeps false positive rate below 2%, (3) improves by 10% over rules-based system. Churn prediction success: (1) identifies 60%+ of churners 90 days in advance, (2) improves over current churn baseline by 15%+, (3) enables business team to take action (reach out, offer retention incentive).</p>
-
-        <p><strong>Go/No-Go Decision:</strong> At pilot end, a decision: does the model meet success criteria? If yes, plan scale-out. If no, what did we learn? Do we iterate, or do we kill the project? Many failed AI projects kill too early; many successful ones almost kill themselves before they hit their stride. The decision should be: "the core concept works; we're investing in scale-out" or "the concept doesn't work; let's try a different approach."</p>
-
-        <h3>Scale-Out Plan</h3>
-        <p>Once a pilot succeeds, the business case shifts from "build proof of concept" to "deploy at scale." Cost shifts from development (30% of pilot cost) to deployment and MLOps (70% of ongoing cost). You need: (1) infrastructure to serve the model (API layer, low-latency serving, monitoring), (2) data pipelines (automated data extraction, validation, feature engineering), (3) MLOps (model retraining, monitoring for drift, performance tracking). Scaling a fraud detection model from 10M to 100M transactions adds ~50% to infrastructure cost and ~30% to data pipeline cost. Plan for this in the business case.</p>
-    </div>
-
-    <div class="section">
-        <h2>GenAI and LLM Strategy</h2>
-        <p>The newest frontier: Large Language Models (LLMs) and generative AI. This requires different thinking than traditional machine learning. LLMs are pre-trained foundation models; you don't typically retrain them. You use them as a service (OpenAI, Anthropic, Azure OpenAI) or self-host (Llama, Mistral). The use case strategy is different: instead of "build a fraud detector," you're thinking "how can I augment my team with AI?" Common use cases: customer service (chatbots), software development (code generation), knowledge work (summarization, analysis), creative work (content generation).</p>
-
-        <p>LLM use cases typically have lower capital cost (you're not building custom models) but higher operational cost (inference costs scale with usage). A 50,000-employee company running Copilot for M365 at $30/user/month = $18M/year recurring cost. Compare this to a custom fraud detection model (one-time $500K + $150K/year). LLM strategy should include: (1) use case selection (which knowledge work can we augment?), (2) deployment model (OpenAI API, Azure OpenAI, self-hosted), (3) cost management (inference costs can balloon if not managed), (4) governance (data privacy, responsible AI).</p>
-    </div>
-
-    <div class="section">
-        <h2>Quick Reference: AI Strategy Essentials</h2>
-        <div class="framework">
-            <div class="framework-title">AI Use Case Scoring Matrix</div>
-            <p><strong>Value (0-10):</strong> Revenue impact + cost savings + risk reduction. Score 10 if >$10M annual impact, 5 if $1-10M, 1 if <$1M.</p>
-            <p><strong>Data Readiness (0-10):</strong> Do you have clean, historical, accessible data? Score 10 if "excellent," 7 if "good," 4 if "fair," 1 if "poor."</p>
-            <p><strong>Technical Complexity (0-10):</strong> How hard is it to build? Score 1 if standard use case (fraud detection, demand forecasting), 5 if custom/unique, 10 if extremely complex (requires new algorithm research).</p>
-            <p><strong>Org Readiness (0-10):</strong> Are people ready to adopt this? Score 10 if strong sponsor + clear use case, 5 if moderate interest, 1 if skepticism.</p>
-            <p><strong>Priority Score:</strong> (Value * Data Readiness) / (Technical Complexity * 2). High score = priority. Sort by score; top 3-5 are your roadmap.</p>
-        </div>
-
-        <div class="framework" style="margin-top: 20px;">
-            <div class="framework-title">Typical AI Use Case Timeline & Cost</div>
-            <p><strong>Quick-Win (3-4 months, $300-500K):</strong> Fraud detection, churn prediction, demand forecasting, customer segmentation. High data readiness, clear use case, standard techniques.</p>
-            <p><strong>Strategic (4-6 months, $500K-1.5M):</strong> Predictive maintenance, recommendation engines, next-best-action, customer lifetime value. Moderate data readiness, custom modeling required, ROI is significant.</p>
-            <p><strong>Transformational (6-12 months, $1.5M-5M):</strong> Real-time personalization, autonomous decision-making, novel AI applications. Low data readiness, significant infrastructure investment, proof-of-concept phase is extensive.</p>
-            <p><strong>Ongoing MLOps Cost (annual):</strong> 20-30% of development cost. For a $1M model, budget $200-300K/year for retraining, monitoring, infrastructure, and ongoing tuning.</p>
-        </div>
-    </div>
-
-    <div class="footer-nav">
-        <a href="p2-m5-cx-applied.html" class="nav-btn">← Previous: Digital CX</a>
-        <a href="p2-m7-sourcing-applied.html" class="nav-btn">Next: IT Sourcing →</a>
-    </div>
+<div class="hero">
+<div class="hero-badge">PHASE 2 &#183; MODULE 6 &#183; APPLIED</div>
+<h1>Data &amp; AI Strategy</h1>
+<div class="hero-sub">From Data Lake to Business Outcome: Building AI that Actually Works</div>
+<div class="hero-meta"><span>&#128197; Week 11–12</span><span>&#9201; 75 min</span><span>&#127919; Applied</span></div>
+<div class="hero-obj">
+<h3>What you'll be able to do</h3>
+<ul>
+<li>Design a data platform architecture for a given business context</li>
+<li>Build the business case for a data &amp; AI investment</li>
+<li>Evaluate data mesh vs data warehouse vs lakehouse for different scenarios</li>
+<li>Structure an AI use-case prioritisation framework</li>
+<li>Identify data governance failure modes before they happen</li>
+</ul>
+</div>
 </div>
 
+<div class="stat-row">
+<div class="stat-pill"><div class="num">87%</div><div class="lbl">of data science projects never reach production (VentureBeat)</div></div>
+<div class="stat-pill"><div class="num">$4.4M</div><div class="lbl">average cost of a data breach (IBM, 2024)</div></div>
+<div class="stat-pill"><div class="num">3x</div><div class="lbl">ROI from data-driven organisations vs peers</div></div>
+<div class="stat-pill"><div class="num">40%</div><div class="lbl">of AI pilots fail due to data quality issues, not model issues</div></div>
+</div>
+
+<div class="section">
+<h2>Why Most Data Strategies Fail Before They Start</h2>
+<p>Organisations invest in data platforms, hire data scientists, and commission AI projects — then wonder why three years later they have impressive infrastructure and no business outcomes. The failure modes are consistent: <strong>data quality problems that only surface at production</strong>, governance structures that slow everything down, organisational designs that put data scientists in a central "data team" disconnected from business decisions, and AI use cases selected by what's technically interesting rather than what's commercially valuable.</p>
+<p>The practitioner's starting point is always the same: before you invest in any technology, answer three questions. What decision do you want data to improve? Who currently makes that decision, and how? What would 10% improvement in that decision be worth?</p>
+</div>
+
+<div class="section">
+<h2>Data Architecture: Three Modern Patterns</h2>
+<div class="accordion">
+<div class="acc-item">
+<div class="acc-hd" onclick="toggleAcc('a1')"><div class="acc-hd-left"><span class="acc-icon">&#127757;</span><span class="acc-title">Data Warehouse — structured, governed, fast queries</span></div><div class="acc-arrow" id="arr-a1">&#9660;</div></div>
+<div class="acc-body" id="a1">
+<p>A centralised repository for structured, transformed data — optimised for business intelligence queries. The traditional enterprise pattern, now cloud-native (Snowflake, BigQuery, Redshift).</p>
+<ul>
+<li><strong>Best for:</strong> Finance reporting, sales analytics, operational dashboards — structured data with well-defined schemas, high query performance requirements.</li>
+<li><strong>Strength:</strong> Fast SQL queries, strong governance, easy for analysts, mature tooling ecosystem.</li>
+<li><strong>Weakness:</strong> Struggles with unstructured data (text, images, documents). Schema-on-write means data must be transformed before loading — transformation becomes a bottleneck. ML/AI workloads need raw data, not pre-aggregated summaries.</li>
+<li><strong>Cost:</strong> Compute costs scale with query complexity. Large organisations pay $500K–$2M+ annually for cloud data warehouse.</li>
+</ul>
+</div>
+</div>
+<div class="acc-item">
+<div class="acc-hd" onclick="toggleAcc('a2')"><div class="acc-hd-left"><span class="acc-icon">&#127965;&#65039;</span><span class="acc-title">Data Lakehouse — unified raw + analytics layer</span></div><div class="acc-arrow" id="arr-a2">&#9660;</div></div>
+<div class="acc-body" id="a2">
+<p>Combines the raw data storage of a data lake with the query performance of a data warehouse. Built on open formats (Delta Lake, Apache Iceberg). The dominant enterprise pattern for organisations running both BI and ML workloads.</p>
+<ul>
+<li><strong>Best for:</strong> Organisations that need both traditional BI and ML/AI on the same data. Reduces data duplication (no separate lake and warehouse).</li>
+<li><strong>Examples:</strong> Databricks Delta Lake, Apache Iceberg on S3, Snowflake Iceberg tables.</li>
+<li><strong>Governance:</strong> Requires data cataloguing (Unity Catalog, Apache Atlas) — otherwise becomes a "data swamp": data exists, nobody knows what it means or where it came from.</li>
+<li><strong>Complexity:</strong> Higher than pure warehouse. Requires data engineering capability to maintain quality layers (Bronze → Silver → Gold).</li>
+</ul>
+</div>
+</div>
+<div class="acc-item">
+<div class="acc-hd" onclick="toggleAcc('a3')"><div class="acc-hd-left"><span class="acc-icon">&#128200;</span><span class="acc-title">Data Mesh — distributed ownership by domain</span></div><div class="acc-arrow" id="arr-a3">&#9660;</div></div>
+<div class="acc-body" id="a3">
+<p>An architectural and organisational pattern where data ownership is distributed to the business domains that produce it. Each domain owns its "data products" — curated, documented datasets — that other domains consume via a central data marketplace.</p>
+<ul>
+<li><strong>Best for:</strong> Large, complex organisations with multiple business units, where a centralised data team becomes a bottleneck. Requires mature domain data ownership and significant governance investment.</li>
+<li><strong>Not best for:</strong> Small organisations, or those without clear domain boundaries. Mesh without strong federated governance becomes chaos, not autonomy.</li>
+<li><strong>Organisational implication:</strong> Each domain needs embedded data engineers. Central data team shifts from "build and own" to "platform and standards." This is a significant operating model change.</li>
+<li><strong>Real-world status:</strong> More aspirational than operational for most organisations. Partial mesh (3–4 mature domains) is a practical intermediate state.</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>AI Use-Case Prioritisation Framework</h2>
+<p>Most organisations have more AI ideas than they have capacity to execute. The prioritisation framework filters by business value, data readiness, and implementation risk.</p>
+<div class="flow">
+<div class="flow-step"><h4>1. Value Sizing</h4><p>What decision does this AI improve? What is the annual value of a 10% improvement in that decision? Build simple bottom-up models, not top-down aspirations.</p></div>
+<div class="flow-step"><h4>2. Data Readiness</h4><p>Is the required data available, clean, and accessible? If not — fix data first, AI second. 40% of AI projects fail here, not at the model stage.</p></div>
+<div class="flow-step"><h4>3. Complexity Assessment</h4><p>Is this a rule-based automation (low complexity, quick win) or a genuine ML model requirement? Don't use ML where a decision tree works.</p></div>
+<div class="flow-step"><h4>4. Adoption Risk</h4><p>Will the people who are supposed to use this AI actually use it? Change management is half of AI implementation. Human-in-the-loop vs full automation decision.</p></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Data Mesh vs Warehouse: When to Choose Which</h2>
+<div class="compare">
+<div class="cmp">
+<h4 style="color:#79c0ff">Central Data Warehouse/Lakehouse</h4>
+<ul>
+<li><strong>Org size:</strong> Small–medium (&lt;5,000 employees)</li>
+<li><strong>Domain maturity:</strong> Low — domains don't have data engineers</li>
+<li><strong>Primary use case:</strong> BI reporting and finance analytics</li>
+<li><strong>Governance:</strong> Centralised, manageable from one team</li>
+<li><strong>Timeline to value:</strong> 6–12 months for core capability</li>
+<li><strong>Risk:</strong> Central team becomes bottleneck as scale increases</li>
+</ul>
+</div>
+<div class="cmp">
+<h4 style="color:#ff7b72">Data Mesh</h4>
+<ul>
+<li><strong>Org size:</strong> Large (&gt;10,000 employees), multiple distinct business units</li>
+<li><strong>Domain maturity:</strong> High — domains have engineering capability and clear ownership</li>
+<li><strong>Primary use case:</strong> Cross-domain ML, real-time personalisation at scale</li>
+<li><strong>Governance:</strong> Federated — standards are central, ownership is distributed</li>
+<li><strong>Timeline to value:</strong> 18–36 months to stabilise</li>
+<li><strong>Risk:</strong> Governance failure leads to data fragmentation and quality collapse</li>
+</ul>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Case Studies</h2>
+<div class="case-grid">
+<div class="case-card">
+<div class="case-tag">UK LOGISTICS &#183; AI DEMAND FORECASTING</div>
+<h4>AI That Changed Route Economics</h4>
+<p>A UK parcel delivery company built an ML demand forecasting model to optimise daily vehicle routing. Before: routes planned 24 hours ahead using static capacity rules. After: ML model ingesting 4 years of historical delivery data, weather, traffic patterns, and bank holiday calendars — forecasting demand 72 hours ahead by postcode sector.</p>
+<p>Result: 11% reduction in vehicles deployed on low-demand routes, 8% improvement in on-time delivery. Data readiness took 9 months (cleaning 4 years of address data); model build took 6 weeks. The data was the hard part.</p>
+<div class="case-result">Outcome: £3.2M annual fuel and vehicle cost reduction; on-time delivery +8%; NPS +4 points</div>
+</div>
+<div class="case-card">
+<div class="case-tag">FINANCIAL SERVICES &#183; DATA MESH FAILURE</div>
+<h4>When Mesh Becomes Swamp</h4>
+<p>A large European bank announced a data mesh programme in 2022. 18 months later: 8 domain data platforms had been built, each using different tools, schemas, and governance standards. No central data catalogue. Data scientists couldn't find or trust any of the domain datasets.</p>
+<p>Root cause: the federated governance standards ("the platform team sets the standards, domains implement") were never enforced. Each domain chose its own tools. The mesh became 8 incompatible data silos with extra infrastructure cost.</p>
+<div class="case-result">Outcome: £4M invested; no production ML use cases delivered; returned to centralised lakehouse approach with domain ownership of data products only</div>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h2>Data &amp; AI Anti-Patterns</h2>
+<div class="warn-grid">
+<div class="warn-card"><h4>&#9888; "Build the Lake First" Fallacy</h4><p>Building a comprehensive data lake before knowing what questions you want to answer. Data without purpose accumulates cost and complexity. Start with a specific business question, trace back to what data you need, build that pipeline. Expand from proven value.</p></div>
+<div class="warn-card"><h4>&#9888; Data Science Team as a Cost Centre</h4><p>Placing the data team in IT, measuring them on tickets resolved rather than business outcomes. Data scientists embedded in business teams with P&L accountability outperform centralised data teams by 3–5x on ROI. Organisational design matters as much as technology.</p></div>
+<div class="warn-card"><h4>&#9888; AI Before Data Quality</h4><p>Attempting to build ML models before fixing fundamental data quality issues. Garbage in, garbage out is not a metaphor — it's the mechanism of failure for 40% of failed AI projects. Data quality investment is the highest-ROI pre-AI investment.</p></div>
+<div class="warn-card"><h4>&#9888; Model Without Monitoring</h4><p>Deploying an ML model to production without monitoring for data drift, prediction quality degradation, and bias accumulation. Models decay — the world changes, data distributions shift, model accuracy falls. Production ML requires ongoing monitoring, not one-time deployment.</p></div>
+</div>
+</div>
+
+<div class="footer-nav">
+<a href="p2-m5-cx-applied.html" class="nav-btn">&#8592; Previous: Digital CX Applied</a>
+<a href="p2-m7-sourcing-applied.html" class="nav-btn">Next: Sourcing Applied &#8594;</a>
+</div>
+</div>
+<script>
+function toggleAcc(id){
+var body=document.getElementById(id),arrow=document.getElementById('arr-'+id),open=body.classList.contains('open');
+document.querySelectorAll('.acc-body').forEach(function(b){b.classList.remove('open');});
+document.querySelectorAll('.acc-arrow').forEach(function(a){a.classList.remove('open');});
+if(!open){body.classList.add('open');arrow.classList.add('open');}
+}
+</script>
 </body>
 </html>

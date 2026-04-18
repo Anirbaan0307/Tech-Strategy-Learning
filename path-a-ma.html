@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Path A · M&amp;A Technology — Tech Strategy Learning OS</title>
+<style>
+:root {
+  --bg:#0d1117;--s1:#161b22;--s2:#21262d;--bd:rgba(255,255,255,0.07);
+  --txt:#e6edf3;--mut:#8b949e;--acc:#58a6ff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:50;background:rgba(13,17,23,0.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
+.nav-top{display:flex;align-items:center;justify-content:space-between;padding:0 32px;height:44px}
+.brand{font-size:13px;font-weight:700;color:var(--txt);text-decoration:none}
+.brand span{color:var(--acc)}
+.nav-links{display:flex;gap:4px}
+.nl{color:var(--mut);text-decoration:none;font-size:11px;padding:4px 10px;border-radius:5px;transition:all .15s}
+.nl:hover{background:var(--s2);color:var(--txt)}
+.nav-domains{display:flex;gap:2px;padding:0 32px;height:36px;align-items:center;border-top:1px solid var(--bd);overflow-x:auto}
+.nd{color:var(--mut);text-decoration:none;font-size:10px;font-weight:600;padding:3px 9px;border-radius:4px;white-space:nowrap;transition:all .15s}
+.nd:hover{background:var(--s2);color:var(--txt)}
+
+/* HERO */
+.hero{padding:60px 32px 48px;text-align:center;max-width:760px;margin:0 auto;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 70% 50% at 50% 0%,rgba(247,129,102,0.08) 0%,transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ac);background:rgba(247,129,102,0.1);border:1px solid rgba(247,129,102,0.25);border-radius:20px;padding:4px 14px;margin-bottom:18px}
+.hero h1{font-size:clamp(26px,4.5vw,42px);font-weight:800;line-height:1.15;letter-spacing:-.02em;margin-bottom:14px}
+.hero h1 em{font-style:normal;color:var(--ac)}
+.hero-sub{font-size:15px;color:var(--mut);line-height:1.75;max-width:560px;margin:0 auto 32px}
+
+/* STAT ROW */
+.stat-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.stat-pill{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:12px 20px;text-align:center;min-width:130px}
+.stat-pill .num{font-size:22px;font-weight:800;color:var(--ac);display:block}
+.stat-pill .lbl{font-size:10px;color:var(--mut);text-transform:uppercase;letter-spacing:.06em;margin-top:3px}
+
+/* SECTION */
+.sec{max-width:880px;margin:0 auto;padding:0 32px 60px}
+.sec-label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);display:flex;align-items:center;gap:12px;margin-bottom:24px}
+.sec-label::after{content:"";flex:1;height:1px;background:var(--bd)}
+
+/* BRIDGE */
+.bridge{background:var(--s1);border-left:3px solid var(--ac);border-radius:0 10px 10px 0;padding:16px 20px;margin-bottom:16px;font-size:13px;color:var(--txt);line-height:1.75}
+.bridge strong{color:var(--ac)}
+.bridge.blue{border-left-color:#79c0ff}
+.bridge.blue strong{color:#79c0ff}
+
+/* JOURNEY TIMELINE */
+.journey{display:flex;flex-direction:column;gap:8px}
+.j-act{border:1px solid var(--bd);border-radius:12px;background:var(--s1);overflow:hidden;transition:border-color .2s}
+.j-act.active{border-color:var(--ac)}
+.j-header{display:flex;align-items:center;gap:16px;padding:18px 22px;cursor:pointer;transition:background .15s}
+.j-header:hover{background:var(--s2)}
+.j-act-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(247,129,102,0.15);color:var(--ac);font-size:13px;font-weight:800;flex-shrink:0}
+.j-title-group{flex:1}
+.j-act-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);margin-bottom:3px}
+.j-act-title{font-size:15px;font-weight:700}
+.j-act-sub{font-size:12px;color:var(--mut);margin-top:2px}
+.j-timing{font-size:11px;color:var(--mut);background:var(--s2);padding:4px 10px;border-radius:6px;flex-shrink:0}
+.j-chevron{color:var(--mut);transition:transform .25s;font-size:12px;flex-shrink:0}
+.j-act.active .j-chevron{transform:rotate(90deg);color:var(--ac)}
+.j-body{display:none;padding:0 22px 22px}
+.j-act.active .j-body{display:block}
+.j-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:4px}
+.j-col-head{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--mut);margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid var(--bd)}
+.j-activities{list-style:none;display:flex;flex-direction:column;gap:6px}
+.j-activities li{font-size:12px;color:var(--txt);padding:7px 12px;background:var(--bg);border-radius:6px;border-left:2px solid var(--bd);line-height:1.5}
+.j-activities li.tech{border-left-color:var(--ac)}
+.j-activities li.tech::before{content:"⚡ "}
+.j-activities li.warn{border-left-color:#ff7b72}
+.j-activities li.warn::before{content:"⚠️ "}
+.j-insight{margin-top:14px;background:rgba(247,129,102,0.08);border:1px solid rgba(247,129,102,0.2);border-radius:8px;padding:12px 16px;font-size:12px;line-height:1.7}
+.j-insight strong{color:var(--ac)}
+
+/* CLOCK GRID */
+.clock-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.clock-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px;position:relative;overflow:hidden}
+.clock-card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px}
+.clock-card.critical::before{background:linear-gradient(90deg,#ff7b72,#f78166)}
+.clock-card.major::before{background:linear-gradient(90deg,#ffa657,#e3b341)}
+.clock-card.moderate::before{background:linear-gradient(90deg,#79c0ff,#58a6ff)}
+.clock-badge{display:inline-block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;padding:2px 8px;border-radius:4px;margin-bottom:10px}
+.clock-badge.critical{background:rgba(255,123,114,0.15);color:#ff7b72}
+.clock-badge.major{background:rgba(255,166,87,0.15);color:#ffa657}
+.clock-badge.moderate{background:rgba(121,192,255,0.15);color:#79c0ff}
+.clock-if{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin-bottom:6px}
+.clock-miss{font-size:14px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.clock-then{font-size:10px;color:var(--mut);font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.clock-breaks{list-style:none;font-size:12px;color:var(--txt);display:flex;flex-direction:column;gap:5px}
+.clock-breaks li{padding:5px 10px;background:var(--bg);border-radius:5px;border-left:2px solid rgba(255,255,255,0.08);line-height:1.5}
+
+/* ACCORDION */
+.accordion{display:flex;flex-direction:column;gap:8px}
+.acc-item{background:var(--s1);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.acc-header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;transition:background .15s}
+.acc-header:hover{background:var(--s2)}
+.acc-icon{font-size:18px;flex-shrink:0}
+.acc-title-wrap{flex:1}
+.acc-title{font-size:14px;font-weight:600}
+.acc-preview{font-size:11px;color:var(--mut);margin-top:2px}
+.acc-ch{color:var(--mut);transition:transform .25s;font-size:12px;flex-shrink:0}
+.acc-item.open .acc-ch{transform:rotate(90deg);color:var(--ac)}
+.acc-body{display:none;padding:16px 20px 20px;border-top:1px solid var(--bd)}
+.acc-item.open .acc-body{display:block}
+.acc-body p{font-size:13px;color:var(--txt);line-height:1.75;margin-bottom:12px}
+.acc-body ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.acc-body li{font-size:12px;padding:7px 12px;background:var(--bg);border-radius:6px;border-left:2px solid var(--ac);line-height:1.5}
+
+/* CASES */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;padding:20px}
+.case-co{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);margin-bottom:6px}
+.case-title{font-size:14px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.case-body{font-size:12px;color:var(--mut);line-height:1.65;margin-bottom:12px}
+.case-outcome{font-size:12px;padding:8px 12px;background:var(--bg);border-radius:6px;border-left:3px solid var(--ac);line-height:1.6}
+.case-outcome strong{color:var(--ac)}
+
+/* MODULE PATH */
+.modules-path{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mod-link{background:var(--s1);border:1px solid var(--bd);border-radius:10px;padding:16px;text-decoration:none;color:var(--txt);transition:all .18s;display:flex;align-items:flex-start;gap:12px}
+.mod-link:hover{border-color:var(--ac);transform:translateY(-2px)}
+.mod-phase{font-size:9px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ac);background:rgba(247,129,102,0.1);border:1px solid rgba(247,129,102,0.2);border-radius:4px;padding:2px 7px;white-space:nowrap;flex-shrink:0;margin-top:2px}
+.mod-info h4{font-size:13px;font-weight:700;margin-bottom:4px}
+.mod-info p{font-size:11px;color:var(--mut);line-height:1.55}
+
+/* NEXT DOMAIN */
+.next-domain{background:linear-gradient(135deg,rgba(247,129,102,0.05),rgba(121,192,255,0.05));border:1px solid var(--bd);border-radius:14px;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;text-decoration:none;color:var(--txt);transition:all .2s}
+.next-domain:hover{border-color:rgba(121,192,255,0.35);transform:translateY(-2px)}
+.next-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:8px}
+.next-name{font-size:20px;font-weight:800;margin-bottom:8px}
+.next-name span{color:#79c0ff}
+.next-reason{font-size:13px;color:var(--mut);line-height:1.65;max-width:500px}
+.next-arr{font-size:36px;color:#79c0ff;transition:transform .2s;flex-shrink:0}
+.next-domain:hover .next-arr{transform:translateX(6px)}
+
+footer{border-top:1px solid var(--bd);padding:24px 32px;text-align:center;font-size:11px;color:#484f58}
+footer span{color:var(--acc)}
+
+@media(max-width:750px){
+  .j-grid{grid-template-columns:1fr}
+  .clock-grid{grid-template-columns:1fr}
+  .cases{grid-template-columns:1fr}
+  .modules-path{grid-template-columns:1fr}
+  .next-domain{flex-direction:column}
+  .next-arr{display:none}
+  .nav-domains{gap:1px}
+}
+@media(max-width:480px){.hero{padding:44px 20px 36px}.sec{padding:0 20px 48px}}
+</style>
+</head>
+<body style="--ac:#f78166">
+
+<nav>
+  <div class="nav-top">
+    <a href="index.html" class="brand">Tech Strategy <span>Learning OS</span></a>
+    <div class="nav-links">
+      <a href="mindmap.html" class="nl">🗺 Map</a>
+      <a href="learning-plan.html" class="nl">📋 Plan</a>
+      <a href="domain-paths.html" class="nl">🔍 Path A</a>
+    </div>
+  </div>
+  <div class="nav-domains">
+    <a href="path-a-ma.html" class="nd" style="color:var(--ac);background:rgba(247,129,102,0.12)">01 M&amp;A</a>
+    <a href="path-a-cost.html" class="nd">02 Cost</a>
+    <a href="path-a-opmodel.html" class="nd">03 Op Model</a>
+    <a href="path-a-arch.html" class="nd">04 Architecture</a>
+    <a href="path-a-cx.html" class="nd">05 Digital &amp; CX</a>
+    <a href="path-a-data.html" class="nd">06 Data &amp; AI</a>
+    <a href="path-a-sourcing.html" class="nd">07 Sourcing</a>
+    <a href="path-a-delivery.html" class="nd">08 Delivery</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="eyebrow">🤝 Path A · Domain 01</div>
+  <h1>The World of<br><em>M&amp;A Technology</em></h1>
+  <p class="hero-sub">Two companies decide to become one — or one decides to become two. Every M&amp;A event is, at its core, a technology integration or separation challenge hiding inside a financial transaction.</p>
+  <div class="stat-row">
+    <div class="stat-pill"><span class="num">70%</span><div class="lbl">of deals fail to capture synergies</div></div>
+    <div class="stat-pill"><span class="num">$350M</span><div class="lbl">Verizon's Yahoo write-down</div></div>
+    <div class="stat-pill"><span class="num">3–5×</span><div class="lbl">IT costs underestimated in diligence</div></div>
+    <div class="stat-pill"><span class="num">80%</span><div class="lbl">of deal volume involves separations</div></div>
+  </div>
+</div>
+
+<!-- SCENE SETTING -->
+<div class="sec">
+  <div class="sec-label">Setting the Scene</div>
+  <div class="bridge">
+    When a PE firm acquires a business, when two banks merge, when a conglomerate carves out a division — the bankers and lawyers get the headline. But the reason most deals destroy value isn't the price. It's what happens on Day 1 of integration, and the 730 days that follow. <strong>Technology is the circulatory system of every company.</strong> You can't merge two companies without merging their tech. You can't sell a division without severing it.
+  </div>
+  <div class="bridge blue">
+    There are two fundamentally different journeys: <strong>buy-and-integrate</strong> (two become one) and <strong>sell-and-separate</strong> (one becomes two). Both start with due diligence. Both end with a transformed technology estate. But the problems, risks, and failure modes are mirror images of each other. In this domain we walk both paths — simultaneously — so you understand the full picture.
+  </div>
+</div>
+
+<!-- A DEAL IN 5 ACTS -->
+<div class="sec">
+  <div class="sec-label">A Deal in 5 Acts — Click Each Stage to Explore</div>
+  <div class="journey">
+
+    <!-- ACT 1 -->
+    <div class="j-act active" id="act1">
+      <div class="j-header" onclick="toggleAct('act1')">
+        <div class="j-act-num">1</div>
+        <div class="j-title-group">
+          <div class="j-act-label">Act 1 · Pre-Sign</div>
+          <div class="j-act-title">Due Diligence — The First Look Under the Hood</div>
+          <div class="j-act-sub">Weeks −12 to −4 before signing</div>
+        </div>
+        <div class="j-timing">4–8 weeks</div>
+        <div class="j-chevron">▶</div>
+      </div>
+      <div class="j-body">
+        <div class="j-grid">
+          <div class="j-col">
+            <div class="j-col-head">🤝 Buy &amp; Integrate — What Happens</div>
+            <ul class="j-activities">
+              <li>Financial team models synergies: headcount, procurement, revenue cross-sell</li>
+              <li class="tech">Tech diligence team gets 4 weeks of data room access</li>
+              <li class="tech">Map 200–2,000 applications onto a portfolio heat-map</li>
+              <li class="tech">Identify "spaghetti" — custom integrations tying systems together</li>
+              <li class="tech">Estimate: how long to integrate? How much will it cost?</li>
+              <li class="warn">Red flags: undocumented legacy, shadow IT, expired licences</li>
+            </ul>
+          </div>
+          <div class="j-col">
+            <div class="j-col-head">✂️ Sell &amp; Separate — What's Different</div>
+            <ul class="j-activities">
+              <li>Seller must prove the division can stand alone as an independent tech estate</li>
+              <li class="tech">Identify every shared service: ERP, HR, IT helpdesk, network</li>
+              <li class="tech">Tangle map: which systems are shared, standalone, or entangled?</li>
+              <li class="tech">Estimate cost to replicate shared services the buyer won't inherit</li>
+              <li class="warn">Red flags: entangled ERP, single Active Directory, shared cloud tenancies</li>
+              <li>Carve-out timeline directly affects the deal price</li>
+            </ul>
+          </div>
+        </div>
+        <div class="j-insight">
+          <strong>The consultant's leverage point:</strong> Your diligence output shapes the deal price. A well-evidenced view that integration will cost $50M (not the banker's $15M estimate) can either reprice the deal or kill it — both of which protect the client. Vague estimates here become career-limiting after close.
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 2 -->
+    <div class="j-act" id="act2">
+      <div class="j-header" onclick="toggleAct('act2')">
+        <div class="j-act-num">2</div>
+        <div class="j-title-group">
+          <div class="j-act-label">Act 2 · Sign → Close</div>
+          <div class="j-act-title">Transition Planning — Before You Own It</div>
+          <div class="j-act-sub">Weeks −4 to 0 (regulatory close)</div>
+        </div>
+        <div class="j-timing">4–12 weeks</div>
+        <div class="j-chevron">▶</div>
+      </div>
+      <div class="j-body">
+        <div class="j-grid">
+          <div class="j-col">
+            <div class="j-col-head">🤝 Buy &amp; Integrate</div>
+            <ul class="j-activities">
+              <li>Clean teams operate under "gun-jumping" rules — limited information sharing</li>
+              <li class="tech">Design integration architecture in the abstract: which ERP wins? Which cloud?</li>
+              <li class="tech">Define Day 1 "must-haves" vs. "nice-to-haves"</li>
+              <li class="tech">Stand up Integration Management Office (IMO)</li>
+              <li class="warn">Cannot execute — regulators prohibit acting like you own it yet</li>
+            </ul>
+          </div>
+          <div class="j-col">
+            <div class="j-col-head">✂️ Sell &amp; Separate</div>
+            <ul class="j-activities">
+              <li class="tech">Negotiate TSAs — parent supports carve-out for 12–24 months post-close</li>
+              <li class="tech">Define which services are covered, for how long, at what cost</li>
+              <li>Buyer's IT team negotiates scope and exit triggers</li>
+              <li class="tech">Design target-state architecture for the standalone entity</li>
+              <li class="warn">TSA overreach: TSAs should be exit-focused, not comfortable</li>
+            </ul>
+          </div>
+        </div>
+        <div class="j-insight">
+          <strong>TSA insight:</strong> A TSA is a crutch, not a destination. Every day of TSA dependence costs money (the seller charges for it) and delays value creation. The best carve-out teams design the TSA to expire as fast as possible — not as slowly as possible.
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 3 -->
+    <div class="j-act" id="act3">
+      <div class="j-header" onclick="toggleAct('act3')">
+        <div class="j-act-num">3</div>
+        <div class="j-title-group">
+          <div class="j-act-label">Act 3 · Day 1</div>
+          <div class="j-act-title">Day 1 Readiness — The Moment of Legal Transfer</div>
+          <div class="j-act-sub">Close date ± 24 hours</div>
+        </div>
+        <div class="j-timing">Single day (1–3 months prep)</div>
+        <div class="j-chevron">▶</div>
+      </div>
+      <div class="j-body">
+        <div class="j-grid">
+          <div class="j-col">
+            <div class="j-col-head">🤝 Buy &amp; Integrate — Day 1 Goals</div>
+            <ul class="j-activities">
+              <li class="tech">Email domain routing — employees can email across companies</li>
+              <li class="tech">Network connectivity — sites communicate securely</li>
+              <li class="tech">Identity federation — single sign-on bridge between AD domains</li>
+              <li>HR systems show new org structure; payroll doesn't break</li>
+              <li class="tech">Finance can report consolidated numbers from Day 2</li>
+              <li class="warn">NOT full ERP integration — that takes 18–36 months</li>
+            </ul>
+          </div>
+          <div class="j-col">
+            <div class="j-col-head">✂️ Sell &amp; Separate — Day 1 Goals</div>
+            <ul class="j-activities">
+              <li class="tech">Carved-out entity has its own email domain, AD, network</li>
+              <li class="tech">TSA services are live and confirmed — parent systems accessible under SLA</li>
+              <li>Employees have correct access to their systems — not the parent's</li>
+              <li class="tech">Data has been logically separated (physical separation comes later)</li>
+              <li class="warn">Security risk window: brief period where access boundaries blur</li>
+            </ul>
+          </div>
+        </div>
+        <div class="j-insight">
+          <strong>Day 1 is not "done" — it's "safe to operate."</strong> The goal is: employees can do their jobs, customers notice nothing, regulators have no grounds for concern. A successful Day 1 buys you 18 months to do the real work.
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 4 -->
+    <div class="j-act" id="act4">
+      <div class="j-header" onclick="toggleAct('act4')">
+        <div class="j-act-num">4</div>
+        <div class="j-title-group">
+          <div class="j-act-label">Act 4 · Stabilise</div>
+          <div class="j-act-title">Integration &amp; Separation Execution — The Grind</div>
+          <div class="j-act-sub">Months 1–18 post-close</div>
+        </div>
+        <div class="j-timing">12–18 months</div>
+        <div class="j-chevron">▶</div>
+      </div>
+      <div class="j-body">
+        <div class="j-grid">
+          <div class="j-col">
+            <div class="j-col-head">🤝 Buy &amp; Integrate — The Work</div>
+            <ul class="j-activities">
+              <li class="tech">Application rationalisation — which systems win, which get retired?</li>
+              <li class="tech">Data migration — moving master data (customers, products, financials) to unified systems</li>
+              <li class="tech">Network consolidation — single WAN, unified security perimeter</li>
+              <li>Vendor renegotiation — consolidate contracts, capture spend synergies</li>
+              <li class="tech">ERP harmonisation — typically the longest, costliest stream</li>
+              <li class="warn">Synergy tracking: did we actually capture $50M? PMO must report monthly</li>
+            </ul>
+          </div>
+          <div class="j-col">
+            <div class="j-col-head">✂️ Sell &amp; Separate — The Work</div>
+            <ul class="j-activities">
+              <li class="tech">TSA exit plan — shut down each service as standalone capability is built</li>
+              <li class="tech">Stand-up ERP: new instance (SAP, Oracle) or migrate to cloud</li>
+              <li class="tech">Data separation: physically partition shared data lakes, warehouses</li>
+              <li>IT organisation: hire CIO, build internal IT capability from scratch</li>
+              <li class="warn">Scope creep: "while we're at it" upgrades blow budgets and timelines</li>
+            </ul>
+          </div>
+        </div>
+        <div class="j-insight">
+          <strong>Where most deals die:</strong> They nail Day 1, then the IMO disbands and the hard systems work gets handed to over-stretched internal teams. Momentum stalls. TSAs auto-renew. Synergies are never captured. The acquirer paid for something they never actually realised.
+        </div>
+      </div>
+    </div>
+
+    <!-- ACT 5 -->
+    <div class="j-act" id="act5">
+      <div class="j-header" onclick="toggleAct('act5')">
+        <div class="j-act-num">5</div>
+        <div class="j-title-group">
+          <div class="j-act-label">Act 5 · Transform</div>
+          <div class="j-act-title">Synergy Realisation &amp; Future-State Architecture</div>
+          <div class="j-act-sub">Months 18–36 post-close</div>
+        </div>
+        <div class="j-timing">12–24 months</div>
+        <div class="j-chevron">▶</div>
+      </div>
+      <div class="j-body">
+        <div class="j-grid">
+          <div class="j-col">
+            <div class="j-col-head">🤝 Buy &amp; Integrate — Endgame</div>
+            <ul class="j-activities">
+              <li class="tech">Unified platform — single ERP, cloud footprint, data platform</li>
+              <li>Shared services model established — one IT organisation, two legacy businesses</li>
+              <li class="tech">Tech-enabled revenue synergies: cross-sell using combined customer data</li>
+              <li>Synergy scorecard closes — board signs off on value delivered</li>
+              <li class="warn">Risk: "unified" becomes "lowest common denominator" — don't let weaker tech win</li>
+            </ul>
+          </div>
+          <div class="j-col">
+            <div class="j-col-head">✂️ Sell &amp; Separate — Endgame</div>
+            <ul class="j-activities">
+              <li class="tech">All TSAs exited — fully independent technology estate</li>
+              <li>New company operates standalone: own CIO, IT team, vendor contracts</li>
+              <li class="tech">Technology strategy defined: where to invest, what to modernise</li>
+              <li>PE sponsor prepares for next exit — tech story is part of the sale narrative</li>
+              <li class="warn">Companies that rush independence often have fragile, under-invested tech estates</li>
+            </ul>
+          </div>
+        </div>
+        <div class="j-insight">
+          <strong>The consultant's role shifts:</strong> From "deliver the separation" to "advise on the target state." Now you need Enterprise Architecture and IT Cost Optimisation skills — which is exactly why those domains come next in Path A.
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- THE TICKING CLOCK -->
+<div class="sec">
+  <div class="sec-label">The Ticking Clock — Miss This, Break That</div>
+  <div class="bridge">
+    M&amp;A tech is uniquely time-pressured. Unlike a normal transformation, you don't control the calendar — deal lawyers do. Every missed milestone cascades forward. Here's what actually breaks when key handoffs are late.
+  </div>
+  <div class="clock-grid">
+    <div class="clock-card critical">
+      <div class="clock-badge critical">Critical</div>
+      <div class="clock-if">If you miss…</div>
+      <div class="clock-miss">Day 1 network connectivity</div>
+      <div class="clock-then">Then…</div>
+      <ul class="clock-breaks">
+        <li>Sites can't communicate → operations halt or run on manual workarounds</li>
+        <li>Security perimeter undefined → immediate cyber risk &amp; breach notification obligations</li>
+        <li>Finance can't consolidate → Day 2 close doesn't happen → audit finding</li>
+        <li>Deal close may be legally challenged if operational separation isn't evidenced</li>
+      </ul>
+    </div>
+    <div class="clock-card critical">
+      <div class="clock-badge critical">Critical</div>
+      <div class="clock-if">If you miss…</div>
+      <div class="clock-miss">TSA negotiation before signing</div>
+      <div class="clock-then">Then…</div>
+      <ul class="clock-breaks">
+        <li>Seller provides services under undefined terms → disputes multiply post-close</li>
+        <li>Exit milestones undefined → TSAs run 5 years instead of 18 months</li>
+        <li>No SLAs → service degrades as seller loses motivation to maintain quality</li>
+        <li>Buyer overpays: TSA costs AND standalone build costs run simultaneously</li>
+      </ul>
+    </div>
+    <div class="clock-card major">
+      <div class="clock-badge major">Major</div>
+      <div class="clock-if">If you miss…</div>
+      <div class="clock-miss">App rationalisation decision (month 3)</div>
+      <div class="clock-then">Then…</div>
+      <ul class="clock-breaks">
+        <li>Both IT orgs keep running duplicate systems → licence costs double</li>
+        <li>Integration teams build new connectors to systems that will be retired anyway</li>
+        <li>Business units entrench around existing tools → political resistance hardens</li>
+        <li>Synergy realisation slips 6–12 months → compounding into $10–20M of lost savings</li>
+      </ul>
+    </div>
+    <div class="clock-card major">
+      <div class="clock-badge major">Major</div>
+      <div class="clock-if">If you miss…</div>
+      <div class="clock-miss">Cyber assessment in diligence</div>
+      <div class="clock-then">Then…</div>
+      <ul class="clock-breaks">
+        <li>You inherit an undisclosed breach (Marriott/Starwood: 500M records, $124M fine)</li>
+        <li>GDPR/CCPA liability transfers with the acquisition at close</li>
+        <li>Integration accelerates the breach: new network links expose vulnerabilities</li>
+        <li>Reps &amp; warranties insurance won't cover known pre-close issues</li>
+      </ul>
+    </div>
+    <div class="clock-card moderate">
+      <div class="clock-badge moderate">Moderate</div>
+      <div class="clock-if">If you miss…</div>
+      <div class="clock-miss">Synergy tracking office (month 6)</div>
+      <div class="clock-then">Then…</div>
+      <ul class="clock-breaks">
+        <li>Nobody owns the synergy number → $50M target becomes an aspiration</li>
+        <li>Integration costs grow without clear accountability or escalation path</li>
+        <li>Board loses confidence → PE sponsor pushes for early exit before value is realised</li>
+      </ul>
+    </div>
+    <div class="clock-card moderate">
+      <div class="clock-badge moderate">Moderate</div>
+      <div class="clock-if">If you miss…</div>
+      <div class="clock-miss">Data separation (carve-out, month 12)</div>
+      <div class="clock-then">Then…</div>
+      <ul class="clock-breaks">
+        <li>Commingled data violates customer consent → regulatory exposure mounts</li>
+        <li>Seller retains competitive intelligence about the carve-out's customers</li>
+        <li>Physical data separation becomes progressively harder as data drifts further</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- CORE CONCEPTS -->
+<div class="sec">
+  <div class="sec-label">Core Concepts — The Building Blocks</div>
+  <div class="bridge">
+    Now that you understand the journey, these concepts land differently. Each one is a specific tool you deploy at a specific act in the deal.
+  </div>
+  <div class="accordion">
+
+    <div class="acc-item open" id="acc1">
+      <div class="acc-header" onclick="toggleAcc('acc1')">
+        <div class="acc-icon">🔍</div>
+        <div class="acc-title-wrap">
+          <div class="acc-title">Technology Due Diligence</div>
+          <div class="acc-preview">Act 1 tool · The structured assessment of a target's IT estate</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>Tech DD is not an IT audit. An IT audit checks compliance. Tech DD answers one question: <strong>what will it cost the acquirer to operate and integrate this technology estate?</strong></p>
+        <p>You assess across five lenses: application portfolio (count, age, customisation, licences), architecture (cloud vs. on-prem, integration patterns, technical debt), IT organisation (capability, key-person dependency), contracts &amp; IP (assignability, change-of-control clauses), and cybersecurity (vulnerabilities, past incidents, data practices).</p>
+        <ul>
+          <li>Output: red/amber/green rating per lens + estimated integration cost range + deal risks</li>
+          <li>Typical engagement: 3–5 consultants, 4–6 weeks, limited data room access</li>
+          <li>Shadow IT problem: 40% of applications are often undiscovered until post-close</li>
+          <li>Change-of-control clauses in SaaS contracts can terminate licences at close — frequently missed</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc2">
+      <div class="acc-header" onclick="toggleAcc('acc2')">
+        <div class="acc-icon">📄</div>
+        <div class="acc-title-wrap">
+          <div class="acc-title">Transition Service Agreements (TSAs)</div>
+          <div class="acc-preview">Acts 2–4 tool · Contractual bridge that lets a carved-out entity operate temporarily</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>A TSA is a contract where the seller agrees to provide specific services to the newly separated entity for a fixed period at a fixed cost. Without it, Day 1 would be impossible — you can't build a standalone ERP in 8 weeks.</p>
+        <p>Good TSA design requires: service scope (exactly what's covered), pricing (cost-plus or market rate), SLAs, exit triggers (which milestones end each service), and governance (who resolves disputes).</p>
+        <ul>
+          <li>Scope creep: vague TSAs balloon to cover services never intended — always use precise language</li>
+          <li>Reverse TSAs: sometimes the carve-out provides services back to the parent</li>
+          <li>TSA costs: typically 15–25% above cost-of-service due to dedicated resourcing overhead</li>
+          <li>Stranded costs: seller retains fixed IT costs after revenue has already left the business</li>
+          <li>Best practice: design TSAs to expire, not to comfort. Every extra month extends costs and delays independence</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc3">
+      <div class="acc-header" onclick="toggleAcc('acc3')">
+        <div class="acc-icon">🚀</div>
+        <div class="acc-title-wrap">
+          <div class="acc-title">Day 1 Readiness</div>
+          <div class="acc-preview">Act 3 tool · The minimum viable technology state required at legal transfer</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>Day 1 is binary: ready or not ready. Unlike most projects, you cannot delay it — the legal transfer happens on a fixed date. Day 1 Readiness means the entity can legally operate the morning after close.</p>
+        <p>The Day 1 checklist covers: identity (AD, SSO, email), connectivity (network, VPN), communication (email routing, phone), finance (ability to invoice, report, pay), HR (payroll, benefits), and compliance (data residency, regulatory reporting).</p>
+        <ul>
+          <li>Identity federation almost always sits on the critical path — start AD planning first</li>
+          <li>Email domain transition: employees, customers, and suppliers all need coordinated notification</li>
+          <li>Financial reporting: consolidated numbers must be available for the Day 2 board pack</li>
+          <li>War room protocol: hypercare support for 72 hours post-Day-1 for all critical issues</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc4">
+      <div class="acc-header" onclick="toggleAcc('acc4')">
+        <div class="acc-icon">💰</div>
+        <div class="acc-title-wrap">
+          <div class="acc-title">Synergy Modelling &amp; Realisation</div>
+          <div class="acc-preview">Acts 4–5 tool · Translating deal rationale into measurable IT savings</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>The synergy case is built pre-close, often by bankers. The tech team's job is to validate those numbers — or challenge them — and then actually deliver them. Technology synergies come from: application rationalisation, infrastructure consolidation, IT workforce reduction, and vendor consolidation.</p>
+        <ul>
+          <li>Banker synergy models routinely miss one-time integration costs — which can equal or exceed the synergy</li>
+          <li>Gross vs. net: "$50M in savings" often requires "$40M in one-time investment" to actually realise</li>
+          <li>Timeline matters: year-1 savings vs. year-3 savings have very different NPV implications for the deal</li>
+          <li>Synergy governance: monthly reporting with accountable owners per stream is essential</li>
+          <li>Technology-enabled revenue synergies (cross-sell via combined data) are often larger than cost savings but take longer</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acc-item" id="acc5">
+      <div class="acc-header" onclick="toggleAcc('acc5')">
+        <div class="acc-icon">🏗</div>
+        <div class="acc-title-wrap">
+          <div class="acc-title">Integration Architecture Decisions</div>
+          <div class="acc-preview">Acts 2–4 tool · The structural choices that determine integration cost and speed</div>
+        </div>
+        <div class="acc-ch">▶</div>
+      </div>
+      <div class="acc-body">
+        <p>Every integration requires a position on the "which system wins?" question for ERP, HR, CRM, infrastructure, and data. There are four archetypes: absorb, preserve, best-of-both, and transform.</p>
+        <ul>
+          <li>Absorb (acquirer's systems replace target's): fastest and cheapest — but only works if acquirer's systems can scale</li>
+          <li>Preserve (target keeps its own systems): protects revenue operations — but delivers no IT cost synergy</li>
+          <li>Best-of-both (hybrid): politically safe but operationally expensive — you end up running two of everything, forever</li>
+          <li>Transform (both migrate to new platforms): maximises long-term value but takes 3–5 years and massive investment</li>
+          <li>The "winning system" must be chosen on capability, not politics — political choices here are the #1 failure mode</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- CASE STUDIES -->
+<div class="sec">
+  <div class="sec-label">From the Field — What Actually Happened</div>
+  <div class="cases">
+    <div class="case-card">
+      <div class="case-co">Marriott International</div>
+      <div class="case-title">The Hidden Breach: Starwood Acquisition</div>
+      <div class="case-body">Marriott acquired Starwood Hotels in 2016 for $13.6B. Tech diligence failed to uncover a breach active in Starwood's reservation system since 2014. Discovered in 2018, it affected 500 million guests. Because the breach pre-dated acquisition, Marriott inherited full legal liability.</div>
+      <div class="case-outcome"><strong>Outcome:</strong> $124M GDPR fine. Reputational damage across two brands. Lesson: cybersecurity DD must include historical forensic analysis — not just a current-state snapshot.</div>
+    </div>
+    <div class="case-card">
+      <div class="case-co">Verizon / Yahoo</div>
+      <div class="case-title">The Breach That Repriced a $4.8B Deal</div>
+      <div class="case-body">Verizon agreed to acquire Yahoo's core internet assets for $4.83B. During integration planning, two massive breaches were disclosed (3 billion accounts total). Verizon's tech team re-assessed liability exposure and revised integration complexity upward.</div>
+      <div class="case-outcome"><strong>Outcome:</strong> Deal repriced down $350M. Verizon eventually wrote down most of the "Oath" investment — total losses exceeded $4.5B. Lesson: undisclosed incidents discovered between sign and close must trigger renegotiation rights.</div>
+    </div>
+    <div class="case-card">
+      <div class="case-co">PE-Backed Carve-Out</div>
+      <div class="case-title">The TSA That Wouldn't End</div>
+      <div class="case-body">A PE firm carved out a manufacturing division from a diversified industrial group. The TSA listed 47 services but was vaguely scoped with no hard exit dates. Exit milestones were written as "until the buyer builds capability."</div>
+      <div class="case-outcome"><strong>Outcome:</strong> TSA ran 4.5 years instead of 18 months. Annual TSA cost: $8M. Total overspend: $24M. The standalone ERP kept slipping because the TSA made the status quo "good enough." Lesson: TSAs must have hard exit dates and penalty mechanisms for overrun.</div>
+    </div>
+    <div class="case-card">
+      <div class="case-co">Tech Company Merger</div>
+      <div class="case-title">The App Portfolio That Wasn't Mapped</div>
+      <div class="case-body">Two mid-size SaaS companies merged. Diligence identified ~400 applications. Post-close audit found 847 — more than double. Shadow IT (Slack workspaces, Dropbox accounts, departmental tools) accounted for 60% of undiscovered systems.</div>
+      <div class="case-outcome"><strong>Outcome:</strong> Integration delayed 8 months. Cost overrun: $12M. Two unintended GDPR violations from undiscovered EU data stores. Lesson: pre-close discovery must include network traffic analysis and spend mining — not just IT self-reporting.</div>
+    </div>
+  </div>
+</div>
+
+<!-- YOUR LEARNING PATH -->
+<div class="sec">
+  <div class="sec-label">Your M&amp;A Learning Path — The Modules</div>
+  <div class="bridge">
+    Each act in the deal journey maps to a specific learning module. These four take you from foundational knowledge through to cutting-edge practice.
+  </div>
+  <div class="modules-path">
+    <a href="p1-m1-ma-foundations.html" class="mod-link">
+      <div class="mod-phase">Phase 1</div>
+      <div class="mod-info">
+        <h4>M&amp;A Technology Foundations</h4>
+        <p>DD lenses, TSA design, Day 1 checklist, integration archetypes, synergy modelling. Builds the full vocabulary.</p>
+      </div>
+    </a>
+    <a href="p2-m1-ma-applied.html" class="mod-link">
+      <div class="mod-phase">Phase 2</div>
+      <div class="mod-info">
+        <h4>Applied M&amp;A: Live Deal Simulations</h4>
+        <p>Work through a real-world DD data room, build a TSA schedule, and design a Day 1 playbook from scratch.</p>
+      </div>
+    </a>
+    <a href="p3-m1-cross-domain.html" class="mod-link">
+      <div class="mod-phase">Phase 3</div>
+      <div class="mod-info">
+        <h4>M&amp;A Meets Architecture &amp; Cost</h4>
+        <p>How architecture decisions and cost models interact with integration planning across domains.</p>
+      </div>
+    </a>
+    <a href="p4-m2-future-ma.html" class="mod-link">
+      <div class="mod-phase">Phase 4</div>
+      <div class="mod-info">
+        <h4>The Future of M&amp;A Technology</h4>
+        <p>AI-accelerated diligence, digital-native integration patterns, cloud-first carve-outs, and what PE firms expect in 2026.</p>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- NEXT DOMAIN -->
+<div class="sec">
+  <div class="sec-label">Up Next in Path A</div>
+  <a href="path-a-cost.html" class="next-domain">
+    <div class="next-txt">
+      <div class="next-label">Domain 02 →</div>
+      <div class="next-name">IT Cost <span>Optimisation</span></div>
+      <div class="next-reason">You've just walked through a deal end-to-end. Now ask the question every client asks once the dust settles: can we cut IT spend without killing value? Every M&amp;A consultant eventually faces a cost reduction mandate — and that requires a completely different toolkit: TCO analysis, benchmarking, FinOps, and vendor renegotiation. Domain 02 builds exactly that.</div>
+    </div>
+    <div class="next-arr">→</div>
+  </a>
+</div>
+
+<footer>
+  <p>Built for <span>Anirbaan Das</span> · Tech Strategy Learning OS · Path A — Domain 01 M&amp;A Technology</p>
+</footer>
+
+<script>
+function toggleAct(id) {
+  const act = document.getElementById(id);
+  const isOpen = act.classList.contains('active');
+  document.querySelectorAll('.j-act').forEach(a => a.classList.remove('active'));
+  if (!isOpen) act.classList.add('active');
+}
+
+function toggleAcc(id) {
+  const item = document.getElementById(id);
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.acc-item').forEach(a => a.classList.remove('open'));
+  if (!isOpen) item.classList.add('open');
+}
+</script>
+</body>
+</html>

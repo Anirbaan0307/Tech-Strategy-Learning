@@ -228,7 +228,7 @@
 
     .skills-matrix h3 {
       font-size: 20px;
-      margin-bottom: 24px;
+      margin-bottom: 8px;
     }
 
     .matrix-grid {
@@ -267,6 +267,92 @@
     .progress-fill {
       height: 100%;
       background: #58a6ff;
+    }
+
+    /* ---- INTERACTIVE SKILLS MATRIX ---- */
+    .sm-path-tabs {
+      display: flex; gap: 6px; margin-bottom: 24px;
+    }
+    .sm-tab {
+      padding: 8px 20px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1);
+      background: #21262d; color: #8b949e; font-size: 12px; font-weight: 700;
+      cursor: pointer; transition: all .15s; user-select: none;
+    }
+    .sm-tab.active { background: #58a6ff; color: #000; border-color: #58a6ff; }
+    .sm-panel { display: none; }
+    .sm-panel.active { display: block; }
+    .sm-domain-grid {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 28px;
+    }
+    .sm-domain-cb {
+      background: #21262d; border: 1px solid rgba(255,255,255,.1); border-radius: 10px;
+      padding: 14px; cursor: pointer; transition: all .15s; user-select: none;
+    }
+    .sm-domain-cb:hover { border-color: rgba(88,166,255,.4); }
+    .sm-domain-cb.checked { border-color: #58a6ff; background: rgba(88,166,255,.08); }
+    .sm-domain-cb-top { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .sm-check { width: 16px; height: 16px; border-radius: 4px; border: 2px solid rgba(255,255,255,.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all .15s; }
+    .sm-domain-cb.checked .sm-check { background: #58a6ff; border-color: #58a6ff; }
+    .sm-check-mark { color: #000; font-size: 10px; font-weight: 900; display: none; }
+    .sm-domain-cb.checked .sm-check-mark { display: block; }
+    .sm-d-icon { font-size: 14px; }
+    .sm-d-name { font-size: 12px; font-weight: 700; color: #e6edf3; }
+    .sm-d-modules { font-size: 10px; color: #8b949e; }
+
+    .sm-phase-group { margin-bottom: 20px; }
+    .sm-phase-label {
+      font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em;
+      color: #8b949e; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid rgba(255,255,255,.07);
+      display: flex; align-items: center; gap: 8px;
+    }
+    .sm-module-list { display: grid; grid-template-columns: repeat(4,1fr); gap: 8px; }
+    .sm-module-cb {
+      background: #21262d; border: 1px solid rgba(255,255,255,.1); border-radius: 8px;
+      padding: 10px 12px; cursor: pointer; transition: all .15s; user-select: none;
+      display: flex; align-items: flex-start; gap: 8px;
+    }
+    .sm-module-cb:hover { border-color: rgba(88,166,255,.3); }
+    .sm-module-cb.checked { border-color: #58a6ff; background: rgba(88,166,255,.07); }
+    .sm-module-cb.checked .sm-check { background: #58a6ff; border-color: #58a6ff; }
+    .sm-module-cb.checked .sm-check-mark { display: block; }
+    .sm-m-info { flex: 1; }
+    .sm-m-num { font-size: 9px; color: #8b949e; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+    .sm-m-name { font-size: 11px; font-weight: 600; color: #e6edf3; line-height: 1.3; }
+
+    .sm-skills-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px;
+    }
+    .sm-skill {
+      background: #0d1117; border: 1px solid rgba(255,255,255,.07); border-radius: 8px;
+      padding: 14px 16px;
+    }
+    .sm-skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .sm-skill-name { font-size: 12px; font-weight: 700; color: #e6edf3; }
+    .sm-skill-pct { font-size: 13px; font-weight: 800; color: #58a6ff; }
+    .sm-skill-bar { height: 6px; background: rgba(255,255,255,.07); border-radius: 3px; overflow: hidden; }
+    .sm-skill-fill { height: 100%; background: linear-gradient(90deg, #58a6ff, #79c0ff); border-radius: 3px; transition: width .4s cubic-bezier(.4,0,.2,1); }
+    .sm-skill-fill.high { background: linear-gradient(90deg, #56d364, #79c0ff); }
+    .sm-skill-fill.med { background: linear-gradient(90deg, #e3b341, #58a6ff); }
+
+    .sm-actions { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .sm-note { font-size: 11px; color: #8b949e; line-height: 1.6; flex: 1; }
+    .sm-reset {
+      padding: 7px 16px; background: #21262d; border: 1px solid rgba(255,255,255,.1);
+      color: #8b949e; border-radius: 6px; font-size: 11px; cursor: pointer; transition: all .15s;
+      white-space: nowrap; flex-shrink: 0; margin-left: 16px;
+    }
+    .sm-reset:hover { background: #30363d; color: #e6edf3; }
+    .sm-total-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(88,166,255,.1); border: 1px solid rgba(88,166,255,.2);
+      border-radius: 6px; padding: 4px 10px; font-size: 11px; color: #58a6ff;
+      font-weight: 700; margin-bottom: 16px;
+    }
+    @media(max-width:750px){
+      .sm-domain-grid{grid-template-columns:repeat(2,1fr)}
+      .sm-module-list{grid-template-columns:repeat(2,1fr)}
+      .sm-skills-grid{grid-template-columns:1fr}
     }
 
     .footer {
@@ -746,59 +832,152 @@
     </div>
   </div>
 
-  <!-- SKILLS MATRIX -->
+  <!-- INTERACTIVE SKILLS MATRIX -->
   <div class="skills-matrix">
     <h3>📈 Skills Progression Matrix</h3>
-    <p style="color: #8b949e; margin-bottom: 24px;">By module, you'll develop mastery across these key consulting competencies:</p>
-    <div class="matrix-grid">
-      <div class="skill-item">
-        <div class="skill-name">Deal Architecture</div>
-        <div class="skill-progression">
-          <div class="progress-bar"><div class="progress-fill" style="width: 60%;"></div></div>
+    <p style="color: #8b949e; margin-bottom: 20px; font-size: 13px; line-height: 1.6;">Track which consulting competencies you're building. Mark what you've completed — skills are weighted across multiple domains and modules, so no single area gives you mastery of any skill.</p>
+
+    <!-- Path Toggle -->
+    <div class="sm-path-tabs">
+      <div class="sm-tab active" id="tab-a" onclick="switchPath('a')">🔍 Path A — Domain Deep-Dive</div>
+      <div class="sm-tab" id="tab-b" onclick="switchPath('b')">🔗 Path B — Module by Module</div>
+    </div>
+
+    <!-- PATH A: Domain Checkboxes -->
+    <div class="sm-panel active" id="panel-a">
+      <div class="sm-domain-grid">
+        <div class="sm-domain-cb" id="da-1" onclick="toggleDomain(1)">
+          <div class="sm-domain-cb-top">
+            <div class="sm-check"><div class="sm-check-mark">✓</div></div>
+            <div class="sm-d-icon">🤝</div>
+            <div class="sm-d-name">M&amp;A Technology</div>
+          </div>
+          <div class="sm-d-modules">4 modules · Foundations → Cutting Edge</div>
+        </div>
+        <div class="sm-domain-cb" id="da-2" onclick="toggleDomain(2)">
+          <div class="sm-domain-cb-top">
+            <div class="sm-check"><div class="sm-check-mark">✓</div></div>
+            <div class="sm-d-icon">💰</div>
+            <div class="sm-d-name">IT Cost Optimisation</div>
+          </div>
+          <div class="sm-d-modules">4 modules · Foundations → Cutting Edge</div>
+        </div>
+        <div class="sm-domain-cb" id="da-3" onclick="toggleDomain(3)">
+          <div class="sm-domain-cb-top">
+            <div class="sm-check"><div class="sm-check-mark">✓</div></div>
+            <div class="sm-d-icon">🏗</div>
+            <div class="sm-d-name">Tech Operating Model</div>
+          </div>
+          <div class="sm-d-modules">4 modules · Foundations → Cutting Edge</div>
+        </div>
+        <div class="sm-domain-cb" id="da-4" onclick="toggleDomain(4)">
+          <div class="sm-domain-cb-top">
+            <div class="sm-check"><div class="sm-check-mark">✓</div></div>
+            <div class="sm-d-icon">🔷</div>
+            <div class="sm-d-name">Enterprise Architecture</div>
+          </div>
+          <div class="sm-d-modules">4 modules · Foundations → Cutting Edge</div>
+        </div>
+        <div class="sm-domain-cb" id="da-5" onclick="toggleDomain(5)">
+          <div class="sm-domain-cb-top">
+            <div class="sm-check"><div class="sm-check-mark">✓</div></div>
+            <div class="sm-d-icon">✨</div>
+            <div class="sm-d-name">Digital &amp; CX Strategy</div>
+          </div>
+          <div class="sm-d-modules">4 modules · Foundations → Cutting Edge</div>
+        </div>
+        <div class="sm-domain-cb" id="da-6" onclick="toggleDomain(6)">
+          <div class="sm-domain-cb-top">
+            <div class="sm-check"><div class="sm-check-mark">✓</div></div>
+            <div class="sm-d-icon">🧠</div>
+            <div class="sm-d-name">Data &amp; AI Strategy</div>
+          </div>
+          <div class="sm-d-modules">4 modules · Foundations → Cutting Edge</div>
+        </div>
+        <div class="sm-domain-cb" id="da-7" onclick="toggleDomain(7)">
+          <div class="sm-domain-cb-top">
+            <div class="sm-check"><div class="sm-check-mark">✓</div></div>
+            <div class="sm-d-icon">🔗</div>
+            <div class="sm-d-name">IT Sourcing &amp; Vendors</div>
+          </div>
+          <div class="sm-d-modules">4 modules · Foundations → Cutting Edge</div>
+        </div>
+        <div class="sm-domain-cb" id="da-8" onclick="toggleDomain(8)">
+          <div class="sm-domain-cb-top">
+            <div class="sm-check"><div class="sm-check-mark">✓</div></div>
+            <div class="sm-d-icon">🚀</div>
+            <div class="sm-d-name">Program Delivery</div>
+          </div>
+          <div class="sm-d-modules">4 modules · Foundations → Cutting Edge</div>
         </div>
       </div>
-      <div class="skill-item">
-        <div class="skill-name">Financial Analysis</div>
-        <div class="skill-progression">
-          <div class="progress-bar"><div class="progress-fill" style="width: 75%;"></div></div>
+    </div>
+
+    <!-- PATH B: Module Checkboxes -->
+    <div class="sm-panel" id="panel-b">
+      <div class="sm-phase-group">
+        <div class="sm-phase-label">Phase 1 — Foundations <span style="color:#58a6ff;font-weight:400;font-size:10px">(8 modules)</span></div>
+        <div class="sm-module-list">
+          <div class="sm-module-cb" id="db-p1m1" onclick="toggleModule('p1m1')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P1 · M1</div><div class="sm-m-name">M&amp;A Foundations</div></div></div>
+          <div class="sm-module-cb" id="db-p1m2" onclick="toggleModule('p1m2')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P1 · M2</div><div class="sm-m-name">Cost Foundations</div></div></div>
+          <div class="sm-module-cb" id="db-p1m3" onclick="toggleModule('p1m3')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P1 · M3</div><div class="sm-m-name">Op Model Foundations</div></div></div>
+          <div class="sm-module-cb" id="db-p1m4" onclick="toggleModule('p1m4')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P1 · M4</div><div class="sm-m-name">Architecture Foundations</div></div></div>
+          <div class="sm-module-cb" id="db-p1m5" onclick="toggleModule('p1m5')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P1 · M5</div><div class="sm-m-name">CX Foundations</div></div></div>
+          <div class="sm-module-cb" id="db-p1m6" onclick="toggleModule('p1m6')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P1 · M6</div><div class="sm-m-name">Data &amp; AI Foundations</div></div></div>
+          <div class="sm-module-cb" id="db-p1m7" onclick="toggleModule('p1m7')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P1 · M7</div><div class="sm-m-name">Sourcing Foundations</div></div></div>
+          <div class="sm-module-cb" id="db-p1m8" onclick="toggleModule('p1m8')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P1 · M8</div><div class="sm-m-name">Delivery Foundations</div></div></div>
         </div>
       </div>
-      <div class="skill-item">
-        <div class="skill-name">Organizational Design</div>
-        <div class="skill-progression">
-          <div class="progress-bar"><div class="progress-fill" style="width: 70%;"></div></div>
+      <div class="sm-phase-group">
+        <div class="sm-phase-label">Phase 2 — Applied Methods <span style="color:#56d364;font-weight:400;font-size:10px">(8 modules)</span></div>
+        <div class="sm-module-list">
+          <div class="sm-module-cb" id="db-p2m1" onclick="toggleModule('p2m1')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P2 · M1</div><div class="sm-m-name">Applied M&amp;A</div></div></div>
+          <div class="sm-module-cb" id="db-p2m2" onclick="toggleModule('p2m2')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P2 · M2</div><div class="sm-m-name">Applied Cost Opt.</div></div></div>
+          <div class="sm-module-cb" id="db-p2m3" onclick="toggleModule('p2m3')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P2 · M3</div><div class="sm-m-name">Applied Op Model</div></div></div>
+          <div class="sm-module-cb" id="db-p2m4" onclick="toggleModule('p2m4')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P2 · M4</div><div class="sm-m-name">Applied Architecture</div></div></div>
+          <div class="sm-module-cb" id="db-p2m5" onclick="toggleModule('p2m5')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P2 · M5</div><div class="sm-m-name">Applied Digital &amp; CX</div></div></div>
+          <div class="sm-module-cb" id="db-p2m6" onclick="toggleModule('p2m6')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P2 · M6</div><div class="sm-m-name">Applied Data &amp; AI</div></div></div>
+          <div class="sm-module-cb" id="db-p2m7" onclick="toggleModule('p2m7')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P2 · M7</div><div class="sm-m-name">Applied Sourcing</div></div></div>
+          <div class="sm-module-cb" id="db-p2m8" onclick="toggleModule('p2m8')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P2 · M8</div><div class="sm-m-name">Applied Delivery</div></div></div>
         </div>
       </div>
-      <div class="skill-item">
-        <div class="skill-name">Technology Roadmapping</div>
-        <div class="skill-progression">
-          <div class="progress-bar"><div class="progress-fill" style="width: 65%;"></div></div>
+      <div class="sm-phase-group">
+        <div class="sm-phase-label">Phase 3 — Cross-Domain Mastery <span style="color:#d2a8ff;font-weight:400;font-size:10px">(5 modules)</span></div>
+        <div class="sm-module-list">
+          <div class="sm-module-cb" id="db-p3m1" onclick="toggleModule('p3m1')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P3 · M1</div><div class="sm-m-name">M&amp;A × Cost × Arch</div></div></div>
+          <div class="sm-module-cb" id="db-p3m2" onclick="toggleModule('p3m2')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P3 · M2</div><div class="sm-m-name">Digital Transformation</div></div></div>
+          <div class="sm-module-cb" id="db-p3m3" onclick="toggleModule('p3m3')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P3 · M3</div><div class="sm-m-name">Op Model × Sourcing</div></div></div>
+          <div class="sm-module-cb" id="db-p3m4" onclick="toggleModule('p3m4')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P3 · M4</div><div class="sm-m-name">Data Strategy X-Domain</div></div></div>
+          <div class="sm-module-cb" id="db-p3m5" onclick="toggleModule('p3m5')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P3 · M5</div><div class="sm-m-name">Enterprise Transformation</div></div></div>
         </div>
       </div>
-      <div class="skill-item">
-        <div class="skill-name">Risk Assessment</div>
-        <div class="skill-progression">
-          <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+      <div class="sm-phase-group">
+        <div class="sm-phase-label">Phase 4 — Cutting Edge <span style="color:#ffa657;font-weight:400;font-size:10px">(4 modules)</span></div>
+        <div class="sm-module-list">
+          <div class="sm-module-cb" id="db-p4m1" onclick="toggleModule('p4m1')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P4 · M1</div><div class="sm-m-name">AI &amp; GenAI Strategy</div></div></div>
+          <div class="sm-module-cb" id="db-p4m2" onclick="toggleModule('p4m2')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P4 · M2</div><div class="sm-m-name">Future of M&amp;A Tech</div></div></div>
+          <div class="sm-module-cb" id="db-p4m3" onclick="toggleModule('p4m3')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P4 · M3</div><div class="sm-m-name">Modern Operating Model</div></div></div>
+          <div class="sm-module-cb" id="db-p4m4" onclick="toggleModule('p4m4')"><div class="sm-check"><div class="sm-check-mark">✓</div></div><div class="sm-m-info"><div class="sm-m-num">P4 · M4</div><div class="sm-m-name">FinOps &amp; Cloud Economics</div></div></div>
         </div>
       </div>
-      <div class="skill-item">
-        <div class="skill-name">Stakeholder Management</div>
-        <div class="skill-progression">
-          <div class="progress-bar"><div class="progress-fill" style="width: 85%;"></div></div>
-        </div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-name">Cross-Domain Synthesis</div>
-        <div class="skill-progression">
-          <div class="progress-bar"><div class="progress-fill" style="width: 50%;"></div></div>
-        </div>
-      </div>
-      <div class="skill-item">
-        <div class="skill-name">Program Governance</div>
-        <div class="skill-progression">
-          <div class="progress-bar"><div class="progress-fill" style="width: 72%;"></div></div>
-        </div>
-      </div>
+    </div>
+
+    <!-- Skill Bars -->
+    <div class="sm-actions">
+      <div class="sm-note">Each skill draws from multiple domains and phases — no single area maxes any skill. <span id="sm-progress-note" style="color:#58a6ff;font-weight:600"></span></div>
+      <button class="sm-reset" onclick="resetMatrix()">Reset all</button>
+    </div>
+    <div class="sm-skills-grid" id="sm-skills">
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">🤝 M&amp;A Execution</span><span class="sm-skill-pct" id="pct-0">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-0" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">💰 IT Cost &amp; Financial Analysis</span><span class="sm-skill-pct" id="pct-1">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-1" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">🗺 Technology Roadmapping</span><span class="sm-skill-pct" id="pct-2">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-2" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">🏗 Operating Model Design</span><span class="sm-skill-pct" id="pct-3">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-3" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">🔷 Enterprise Architecture</span><span class="sm-skill-pct" id="pct-4">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-4" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">🧠 Data &amp; AI Strategy</span><span class="sm-skill-pct" id="pct-5">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-5" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">🔗 Sourcing &amp; Vendor Mgmt</span><span class="sm-skill-pct" id="pct-6">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-6" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">🚀 Programme Delivery</span><span class="sm-skill-pct" id="pct-7">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-7" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">🤝 Stakeholder Advisory</span><span class="sm-skill-pct" id="pct-8">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-8" style="width:0%"></div></div></div>
+      <div class="sm-skill"><div class="sm-skill-header"><span class="sm-skill-name">✨ Cross-Domain Synthesis</span><span class="sm-skill-pct" id="pct-9">0%</span></div><div class="sm-skill-bar"><div class="sm-skill-fill" id="bar-9" style="width:0%"></div></div></div>
     </div>
   </div>
 
@@ -807,5 +986,180 @@
   </div>
 </div>
 
+<script>
+// ---- SKILLS MATRIX ENGINE ----
+
+// Module weights: each module contributes to skills 0-9
+// Format: { moduleId: [w0, w1, w2, w3, w4, w5, w6, w7, w8, w9] }
+// Skills: 0=M&A, 1=Cost/Finance, 2=Tech Roadmap, 3=Op Model, 4=Arch, 5=Data/AI, 6=Sourcing, 7=Delivery, 8=Stakeholder, 9=Cross-Domain
+const W = {
+  p1m1: [18,  8,  0, 0, 0,  0,  6, 0,  4,  2],
+  p1m2: [ 0, 18,  0, 0, 4,  0,  8, 0,  0,  2],
+  p1m3: [ 0,  0,  0,15, 0,  0,  0, 0,  8,  2],
+  p1m4: [ 0,  0,  8, 0,15,  0,  0, 0,  0,  2],
+  p1m5: [ 0,  0,  0, 0, 0,  4,  0, 0,  8,  2],
+  p1m6: [ 0,  0,  4, 0, 0, 15,  0, 0,  0,  2],
+  p1m7: [ 0,  0,  0, 8, 0,  0, 18, 0,  0,  2],
+  p1m8: [ 0,  0,  0, 8, 0,  0,  0,15,  4,  2],
+
+  p2m1: [20,  4,  0, 0, 0,  0,  0, 4,  4,  2],
+  p2m2: [ 0, 18,  0, 0, 0,  0,  8, 0,  0,  2],
+  p2m3: [ 0,  0,  0,15, 0,  0,  0, 4,  8,  2],
+  p2m4: [ 0,  0, 12, 0,20,  0,  0, 0,  0,  2],
+  p2m5: [ 0,  0,  0, 0, 0,  4,  0, 0,  8,  2],
+  p2m6: [ 0,  0,  8, 0, 0, 20,  0, 0,  0,  2],
+  p2m7: [ 0,  0,  0, 8, 0,  0, 20, 0,  0,  2],
+  p2m8: [ 0,  0,  0, 0, 0,  0,  0,20,  8,  2],
+
+  p3m1: [12,  8,  0, 0,12,  0,  0, 0,  0, 12],
+  p3m2: [ 0,  0, 12, 0, 0,  4,  0, 0,  8, 12],
+  p3m3: [ 0,  0,  0,12, 0,  0,  8,12,  8, 10],
+  p3m4: [ 0,  0,  8, 0, 0, 16,  0, 0,  0, 10],
+  p3m5: [ 8,  0,  0, 0, 0,  0,  0,16, 16,  8],
+
+  p4m1: [ 0,  0, 12, 0, 8, 12,  0, 0,  0,  1],
+  p4m2: [12,  0,  8, 0, 0,  0,  0, 0,  0,  1],
+  p4m3: [ 0,  0,  0,12, 0,  0,  0, 8, 12,  3],
+  p4m4: [ 0, 12,  4, 0, 4,  0,  4, 0,  0,  2]
+};
+
+// Domain → module mapping for Path A
+const DOMAIN_MODULES = {
+  1: ['p1m1','p2m1','p3m1','p4m2'],
+  2: ['p1m2','p2m2','p3m1','p4m4'],
+  3: ['p1m3','p2m3','p3m3','p4m3'],
+  4: ['p1m4','p2m4','p3m1','p4m1'],
+  5: ['p1m5','p2m5','p3m2','p4m1'],
+  6: ['p1m6','p2m6','p3m4','p4m1'],
+  7: ['p1m7','p2m7','p3m3','p4m4'],
+  8: ['p1m8','p2m8','p3m5','p4m3']
+};
+
+// State
+let checkedModules = new Set();
+let currentPath = 'a';
+
+// Precompute skill maximums (sum of all module weights per skill)
+const SKILL_MAX = Array(10).fill(0);
+for (const mods of Object.values(W)) {
+  mods.forEach((w, i) => { SKILL_MAX[i] += w; });
+}
+
+function switchPath(path) {
+  currentPath = path;
+  document.getElementById('tab-a').classList.toggle('active', path === 'a');
+  document.getElementById('tab-b').classList.toggle('active', path === 'b');
+  document.getElementById('panel-a').classList.toggle('active', path === 'a');
+  document.getElementById('panel-b').classList.toggle('active', path === 'b');
+  save();
+}
+
+function toggleDomain(d) {
+  const el = document.getElementById('da-' + d);
+  const isChecked = el.classList.contains('checked');
+  const mods = DOMAIN_MODULES[d];
+  if (isChecked) {
+    el.classList.remove('checked');
+    // Only remove modules not shared by other checked domains
+    mods.forEach(m => {
+      let shared = false;
+      for (let od = 1; od <= 8; od++) {
+        if (od !== d && document.getElementById('da-'+od).classList.contains('checked')
+            && DOMAIN_MODULES[od].includes(m)) { shared = true; break; }
+      }
+      if (!shared) checkedModules.delete(m);
+    });
+  } else {
+    el.classList.add('checked');
+    mods.forEach(m => checkedModules.add(m));
+  }
+  updateBars();
+  save();
+}
+
+function toggleModule(moduleId) {
+  const el = document.getElementById('db-' + moduleId);
+  if (checkedModules.has(moduleId)) {
+    checkedModules.delete(moduleId);
+    el.classList.remove('checked');
+  } else {
+    checkedModules.add(moduleId);
+    el.classList.add('checked');
+  }
+  updateBars();
+  save();
+}
+
+function updateBars() {
+  // Compute score per skill
+  const scores = Array(10).fill(0);
+  checkedModules.forEach(m => {
+    if (W[m]) W[m].forEach((w, i) => { scores[i] += w; });
+  });
+  // Update bars and percentages
+  scores.forEach((s, i) => {
+    const pct = SKILL_MAX[i] > 0 ? Math.round((s / SKILL_MAX[i]) * 100) : 0;
+    const fill = document.getElementById('bar-' + i);
+    const pctEl = document.getElementById('pct-' + i);
+    if (fill) {
+      fill.style.width = pct + '%';
+      fill.className = 'sm-skill-fill' + (pct >= 70 ? ' high' : pct >= 40 ? ' med' : '');
+    }
+    if (pctEl) pctEl.textContent = pct + '%';
+  });
+  // Update progress note
+  const note = document.getElementById('sm-progress-note');
+  const total = checkedModules.size;
+  if (note) note.textContent = total > 0 ? total + '/25 modules completed' : '';
+}
+
+function resetMatrix() {
+  checkedModules.clear();
+  for (let d = 1; d <= 8; d++) {
+    const el = document.getElementById('da-' + d);
+    if (el) el.classList.remove('checked');
+  }
+  document.querySelectorAll('.sm-module-cb').forEach(el => el.classList.remove('checked'));
+  updateBars();
+  save();
+}
+
+function save() {
+  try {
+    localStorage.setItem('sm_path', currentPath);
+    localStorage.setItem('sm_modules', JSON.stringify([...checkedModules]));
+  } catch(e) {}
+}
+
+function load() {
+  try {
+    const path = localStorage.getItem('sm_path') || 'a';
+    const mods = JSON.parse(localStorage.getItem('sm_modules') || '[]');
+    mods.forEach(m => checkedModules.add(m));
+
+    if (path !== 'a') switchPath(path);
+
+    // Restore Path B module checkboxes
+    checkedModules.forEach(m => {
+      const el = document.getElementById('db-' + m);
+      if (el) el.classList.add('checked');
+    });
+
+    // Restore Path A domain checkboxes
+    for (let d = 1; d <= 8; d++) {
+      const domMods = DOMAIN_MODULES[d];
+      if (domMods.every(m => checkedModules.has(m))) {
+        const el = document.getElementById('da-' + d);
+        if (el) el.classList.add('checked');
+      }
+    }
+
+    updateBars();
+  } catch(e) {}
+}
+
+// Init
+load();
+</script>
 </body>
 </html>

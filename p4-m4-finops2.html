@@ -3,349 +3,576 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FinOps 2.0 & AI Cost Management | Tech Strategy Learning</title>
+  <title>FinOps 2.0 | Tech Strategy Learning OS</title>
   <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
-    a { color: #58a6ff; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{font-family:'Segoe UI',system-ui,sans-serif;background:#0d1117;color:#e6edf3;--ac:#79c0ff;--ac-rgb:121,192,255}
+    a{color:var(--ac);text-decoration:none}
+    a:hover{text-decoration:underline}
 
-    #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
-    #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
-    #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
-    #gnav .gsp{flex:1}
-    #gnav .gl{color:#8b949e;text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
-    #gnav .gl:hover{background:rgba(255,255,255,.07);color:#e6edf3}
-    #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
-    .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
-    .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+    /* NAV */
+    nav{position:sticky;top:0;z-index:100;background:#161b22;border-bottom:1px solid #30363d}
+    .nav-row1{display:flex;align-items:center;gap:1rem;padding:.6rem 1.5rem;flex-wrap:wrap}
+    .nav-row1 .brand{font-weight:700;font-size:1rem;color:#e6edf3}
+    .nav-row1 .sep{color:#484f58}
+    .nav-links{display:flex;gap:.5rem;flex-wrap:wrap}
+    .nav-links a{font-size:.8rem;padding:.25rem .6rem;border-radius:6px;color:#8b949e;background:#0d1117;border:1px solid #30363d;transition:.2s}
+    .nav-links a:hover,.nav-links a.active{color:#e6edf3;border-color:var(--ac);text-decoration:none}
+    .nav-row2{display:flex;gap:.4rem;padding:.4rem 1.5rem;flex-wrap:wrap;border-top:1px solid #21262d}
+    .domain-pill{font-size:.72rem;padding:.2rem .6rem;border-radius:12px;border:1px solid;transition:.2s;white-space:nowrap}
+    .domain-pill:hover{text-decoration:none;opacity:.85}
 
-    .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-    .hero { border-radius: 8px; padding: 40px; margin-bottom: 40px; background: linear-gradient(135deg, #79c0ff 20%, rgba(121,192,255,0.1) 100%); border: 1px solid rgba(121,192,255,0.3); }
-    .hero-badge { display: inline-block; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; background: rgba(121,192,255,0.2); border: 1px solid #79c0ff; color: #79c0ff; }
-    .hero h1 { font-size: 2.5em; margin-bottom: 8px; }
-    .hero-meta { display: flex; gap: 20px; margin-bottom: 20px; font-size: 14px; color: #8b949e; }
+    /* LAYOUT */
+    .hero{padding:2.5rem 1.5rem 1.5rem;max-width:860px;margin:0 auto}
+    .hero h1{font-size:1.8rem;font-weight:700;color:var(--ac);margin-bottom:.5rem}
+    .hero .sub{font-size:1rem;color:#8b949e;margin-bottom:1rem}
+    .hero p{font-size:.95rem;line-height:1.7;color:#c9d1d9;margin-bottom:.75rem}
+    .content{max-width:860px;margin:0 auto;padding:0 1.5rem 3rem}
+    section{margin-bottom:2.5rem}
+    h2{font-size:1.15rem;font-weight:600;color:var(--ac);margin-bottom:1rem;padding-bottom:.4rem;border-bottom:1px solid #30363d}
+    h3{font-size:.95rem;font-weight:600;color:#e6edf3;margin-bottom:.5rem}
+    p{font-size:.9rem;line-height:1.7;color:#c9d1d9;margin-bottom:.6rem}
 
-    .section { margin-bottom: 40px; }
-    .section h2 { font-size: 1.8em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid #79c0ff; color: #79c0ff; }
-    .section h3 { color: #58a6ff; font-size: 1.2em; margin-top: 20px; margin-bottom: 12px; }
-    .section p { margin-bottom: 14px; color: #e6edf3; }
-    .section strong { color: #79c0ff; }
+    /* STAT PILLS */
+    .stat-row{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.25rem}
+    .stat-pill{background:rgba(var(--ac-rgb),.12);border:1px solid rgba(var(--ac-rgb),.35);border-radius:20px;padding:.35rem .9rem;font-size:.82rem;color:var(--ac);white-space:nowrap}
+    .stat-pill strong{font-weight:700}
 
-    .framework { background: #161b22; border: 1px solid rgba(255,255,255,0.07); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-    .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px; }
-    .grid-item { background: #0d1117; border: 1px solid rgba(255,255,255,0.07); padding: 16px; border-radius: 6px; }
-    .grid-item h4 { margin-bottom: 10px; color: #79c0ff; }
-    .grid-item p { font-size: 14px; color: #8b949e; }
+    /* CALLOUT */
+    .callout{background:#161b22;border-left:3px solid var(--ac);border-radius:0 8px 8px 0;padding:.9rem 1.1rem;margin-bottom:1.25rem;font-size:.88rem;line-height:1.6;color:#c9d1d9}
+    .callout strong{color:var(--ac)}
 
-    .callout { border-left: 3px solid #79c0ff; padding: 16px; margin: 20px 0; border-radius: 4px; background: rgba(121,192,255,0.05); }
-    .callout-title { font-weight: 600; margin-bottom: 8px; color: #79c0ff; }
+    /* TIMELINE */
+    .timeline{display:flex;flex-direction:column;gap:.5rem}
+    .tl-step{background:#161b22;border:1px solid #30363d;border-radius:8px;overflow:hidden;cursor:pointer;transition:.2s}
+    .tl-step:hover{border-color:var(--ac)}
+    .tl-head{display:flex;align-items:center;gap:.75rem;padding:.75rem 1rem}
+    .tl-num{width:28px;height:28px;border-radius:50%;background:rgba(var(--ac-rgb),.2);border:1px solid var(--ac);display:flex;align-items:center;justify-content:center;font-size:.78rem;font-weight:700;color:var(--ac);flex-shrink:0}
+    .tl-title{font-size:.9rem;font-weight:600;color:#e6edf3;flex:1}
+    .tl-tag{font-size:.72rem;padding:.15rem .5rem;border-radius:10px;background:rgba(var(--ac-rgb),.15);color:var(--ac);border:1px solid rgba(var(--ac-rgb),.3)}
+    .tl-chevron{color:#484f58;font-size:.8rem;transition:.3s}
+    .tl-body{display:none;padding:.75rem 1rem 1rem 1rem;border-top:1px solid #21262d;font-size:.86rem;line-height:1.6;color:#c9d1d9}
+    .tl-body ul{padding-left:1.1rem;margin-top:.4rem}
+    .tl-body ul li{margin-bottom:.3rem}
+    .tl-step.open .tl-chevron{transform:rotate(180deg)}
+    .tl-step.open .tl-body{display:block}
 
-    .cost-landscape { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 30px 0; }
-    .cost-segment { border-radius: 6px; padding: 20px; text-align: center; border: 1px solid rgba(121,192,255,0.3); }
-    .cost-segment.primary { background: rgba(121,192,255,0.2); border-color: #79c0ff; }
-    .cost-segment.secondary { background: rgba(121,192,255,0.1); }
-    .cost-percent { font-size: 2em; font-weight: 700; color: #79c0ff; margin-bottom: 8px; }
-    .cost-label { font-size: 13px; color: #8b949e; margin-bottom: 4px; }
-    .cost-category { font-weight: 600; color: #e6edf3; }
+    /* ACCORDION */
+    .accordion{display:flex;flex-direction:column;gap:.5rem}
+    .acc-item{background:#161b22;border:1px solid #30363d;border-radius:8px;overflow:hidden}
+    .acc-head{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem;cursor:pointer;transition:.2s}
+    .acc-head:hover{background:#1c2128;border-radius:8px}
+    .acc-head h3{font-size:.9rem;font-weight:600;color:#e6edf3;margin:0}
+    .acc-chev{color:#484f58;font-size:.8rem;transition:.3s}
+    .acc-body{display:none;padding:.75rem 1rem 1rem;border-top:1px solid #21262d;font-size:.86rem;line-height:1.6;color:#c9d1d9}
+    .acc-body ul{padding-left:1.1rem;margin-top:.4rem}
+    .acc-body ul li{margin-bottom:.3rem}
+    .acc-item.open .acc-chev{transform:rotate(180deg)}
+    .acc-item.open .acc-body{display:block}
 
-    .maturity-level { background: #161b22; border-left: 3px solid #79c0ff; padding: 20px; margin-bottom: 16px; border-radius: 4px; }
-    .maturity-title { font-weight: 600; color: #79c0ff; margin-bottom: 8px; font-size: 1.1em; }
-    .maturity-desc { font-size: 14px; color: #8b949e; line-height: 1.6; }
+    /* COMPARE */
+    .compare{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+    @media(max-width:600px){.compare{grid-template-columns:1fr}}
+    .cmp{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:1rem}
+    .cmp h3{font-size:.85rem;font-weight:700;margin-bottom:.75rem;padding-bottom:.4rem;border-bottom:1px solid #30363d}
+    .cmp ul{padding-left:1.1rem;font-size:.84rem;line-height:1.6;color:#c9d1d9}
+    .cmp ul li{margin-bottom:.35rem}
 
-    .footer-nav { display: flex; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.07); }
-    .nav-btn { flex: 1; padding: 12px 16px; background: #161b22; border: 1px solid rgba(255,255,255,0.07); border-radius: 6px; color: #58a6ff; text-align: center; font-size: 14px; }
-    .nav-btn:hover { background: #21262d; }
+    /* GRID CARDS */
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+    @media(max-width:600px){.grid-2{grid-template-columns:1fr}}
+    .grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+    @media(max-width:600px){.grid-3{grid-template-columns:1fr}}
+    .g-card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:.9rem}
+    .g-card h3{font-size:.85rem;font-weight:700;color:var(--ac);margin-bottom:.5rem}
+    .g-card p{font-size:.82rem;color:#8b949e;margin:0}
+    .g-card ul{padding-left:1rem;font-size:.82rem;color:#c9d1d9;line-height:1.6}
+    .g-card ul li{margin-bottom:.2rem}
 
-    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
-    th { background: #161b22; padding: 10px 14px; text-align: left; font-size: 13px; color: #8b949e; border-bottom: 1px solid rgba(255,255,255,0.07); }
-    td { padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 14px; }
+    /* FLOW */
+    .flow{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.25rem}
+    .flow-step{background:rgba(var(--ac-rgb),.1);border:1px solid rgba(var(--ac-rgb),.35);border-radius:8px;padding:.6rem .9rem;font-size:.84rem;color:var(--ac);flex:1;min-width:130px;text-align:center}
+    .flow-arrow{color:#484f58;font-size:1.1rem}
 
-    .ai-cost-card { background: #161b22; border-left: 3px solid #79c0ff; padding: 20px; margin-bottom: 16px; border-radius: 4px; }
-    .ai-cost-title { font-weight: 600; color: #79c0ff; margin-bottom: 10px; font-size: 1.1em; }
-    .ai-cost-desc { font-size: 14px; color: #8b949e; }
+    /* CASE CARDS */
+    .case-card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:1.1rem;margin-bottom:.75rem}
+    .case-card .case-tag{display:inline-block;font-size:.72rem;padding:.15rem .5rem;border-radius:10px;background:rgba(var(--ac-rgb),.15);color:var(--ac);border:1px solid rgba(var(--ac-rgb),.3);margin-bottom:.5rem}
+    .case-card h3{font-size:.92rem;font-weight:600;color:#e6edf3;margin-bottom:.4rem}
+    .case-card p{font-size:.85rem;color:#8b949e;margin-bottom:.5rem}
+    .case-card .outcome{font-size:.88rem;color:#56d364;font-weight:600}
 
-    @media (max-width: 768px) {
-      .grid-2, .grid-3, .cost-landscape { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 1.8em; }
-      .section h2 { font-size: 1.4em; }
-    }
+    /* WARN GRID */
+    .warn-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem}
+    @media(max-width:600px){.warn-grid{grid-template-columns:1fr}}
+    .warn-card{background:#161b22;border:1px solid #3d2a2a;border-radius:8px;padding:.9rem}
+    .warn-card .warn-icon{font-size:1rem;margin-bottom:.4rem}
+    .warn-card h3{font-size:.85rem;font-weight:600;color:#f78166;margin-bottom:.3rem}
+    .warn-card p{font-size:.82rem;color:#8b949e;margin:0}
+
+    /* BADGES */
+    .badge{font-size:.7rem;padding:.15rem .45rem;border-radius:8px;font-weight:600;margin-left:.5rem}
+    .badge-live{background:rgba(86,211,100,.15);color:#56d364;border:1px solid rgba(86,211,100,.3)}
+    .badge-em{background:rgba(255,166,87,.15);color:#ffa657;border:1px solid rgba(255,166,87,.3)}
+    .badge-adv{background:rgba(121,192,255,.15);color:#79c0ff;border:1px solid rgba(121,192,255,.3)}
+
+    /* MATURITY ROWS */
+    .maturity-table{width:100%;border-collapse:collapse;font-size:.84rem;margin-bottom:1.25rem}
+    .maturity-table th{text-align:left;padding:.5rem .75rem;color:#8b949e;font-weight:600;border-bottom:1px solid #30363d;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+    .maturity-table td{padding:.6rem .75rem;border-bottom:1px solid #21262d;color:#c9d1d9;vertical-align:top}
+    .maturity-table tr:last-child td{border-bottom:none}
+    .maturity-table td:first-child{color:var(--ac);font-weight:600;white-space:nowrap}
+
+    /* NAV FOOTER */
+    .page-nav{display:flex;justify-content:space-between;padding:1.5rem 1.5rem;max-width:860px;margin:0 auto;border-top:1px solid #21262d}
+    .page-nav a{font-size:.85rem;padding:.4rem .9rem;border:1px solid #30363d;border-radius:6px;color:#8b949e;transition:.2s}
+    .page-nav a:hover{border-color:var(--ac);color:var(--ac);text-decoration:none}
   </style>
 </head>
 <body>
 
-<nav id="gnav">
-  <div class="gt">
-    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
-    <div class="gsp"></div>
-    <a href="index.html" class="gl">🏠 Hub</a>
-    <a href="mindmap.html" class="gl">🗺 Map</a>
-    <a href="learning-plan.html" class="gl">📋 Plan</a>
+<nav>
+  <div class="nav-row1">
+    <span class="brand">Tech Strategy OS</span>
+    <span class="sep">›</span>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="learning-plan.html">Learning Plan</a>
+      <a href="path-a-ma.html">Path A</a>
+      <a href="#" class="active">P4 M4</a>
+    </div>
   </div>
-  <div class="gd">
-    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
-    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
-    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
-    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
-    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
-    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
-    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
-    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  <div class="nav-row2">
+    <a href="path-a-ma.html" class="domain-pill" style="color:#f78166;border-color:#f78166">M&amp;A</a>
+    <a href="path-a-cost.html" class="domain-pill" style="color:#79c0ff;border-color:#79c0ff">Cost</a>
+    <a href="path-a-opmodel.html" class="domain-pill" style="color:#56d364;border-color:#56d364">Op Model</a>
+    <a href="path-a-arch.html" class="domain-pill" style="color:#d2a8ff;border-color:#d2a8ff">Architecture</a>
+    <a href="path-a-cx.html" class="domain-pill" style="color:#ffa657;border-color:#ffa657">CX</a>
+    <a href="path-a-data.html" class="domain-pill" style="color:#ff7b72;border-color:#ff7b72">Data &amp; AI</a>
+    <a href="path-a-sourcing.html" class="domain-pill" style="color:#e3b341;border-color:#e3b341">Sourcing</a>
+    <a href="path-a-delivery.html" class="domain-pill" style="color:#58a6ff;border-color:#58a6ff">Delivery</a>
   </div>
 </nav>
 
-<div class="container">
-  <div class="hero">
-    <div class="hero-badge">PHASE 4 — CUTTING EDGE</div>
-    <h1>FinOps 2.0 & AI Cost Management</h1>
-    <div class="hero-meta">
-      <span>📚 Cutting Edge Module 4</span>
-      <span>⏱ 60 minutes</span>
-      <span>🎯 Advanced</span>
+<div class="hero">
+  <div class="sub">Phase 4 · Module 4 · Future of Cost</div>
+  <h1>FinOps 2.0: Cloud Financial Intelligence</h1>
+  <p>FinOps 1.0 taught enterprises to see their cloud bill. FinOps 2.0 teaches them to act on it — autonomously, at the unit-economics level, with AI-driven optimisation baked into every engineering decision. The shift is from periodic cost reviews to continuous financial intelligence embedded in the delivery lifecycle.</p>
+  <div class="stat-row">
+    <div class="stat-pill"><strong>$1.1T</strong> global cloud spend 2025</div>
+    <div class="stat-pill"><strong>32%</strong> avg cloud waste rate</div>
+    <div class="stat-pill"><strong>68%</strong> enterprises now have FinOps function</div>
+    <div class="stat-pill"><strong>3×</strong> ROI from mature FinOps programmes</div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- WHY FINOPS 1.0 IS NOT ENOUGH -->
+  <section>
+    <h2>Why FinOps 1.0 Is No Longer Enough</h2>
+    <p>Classic FinOps — tagging policies, reserved instance purchasing, monthly showback reports — was designed for a world where cloud cost was an infrastructure concern. Today, cloud cost is a product engineering decision made in every sprint, every AI inference call, every real-time data pipeline. The governance model must match.</p>
+    <div class="callout">
+      <strong>The FinOps 2.0 thesis:</strong> Cloud financial management is not a finance or infrastructure problem. It is an engineering culture problem. Tooling without culture change delivers single-digit savings. Culture without tooling creates analysis paralysis. FinOps 2.0 wires financial accountability into the engineering workflow itself.
     </div>
-    <p style="margin-top: 20px; font-size: 1.1em;">Cloud costs are spiraling. AI infrastructure is expensive and complex to cost. Most organizations have no idea what they are spending, why, or whether they are getting value. FinOps 2.0 is the discipline of managing cloud + AI costs at enterprise scale.</p>
-  </div>
+    <div class="grid-3">
+      <div class="g-card">
+        <h3>FinOps 1.0</h3>
+        <ul>
+          <li>Monthly cost reviews</li>
+          <li>Tagging and showback</li>
+          <li>RI/SP purchasing</li>
+          <li>Central FinOps team owns optimisation</li>
+          <li>Reactive: fix waste after it appears</li>
+        </ul>
+      </div>
+      <div class="g-card">
+        <h3>FinOps 2.0</h3>
+        <ul>
+          <li>Real-time cost anomaly detection</li>
+          <li>Unit economics by product/feature</li>
+          <li>AI-driven rightsizing recommendations</li>
+          <li>Engineering teams own their cost</li>
+          <li>Proactive: prevent waste in design</li>
+        </ul>
+      </div>
+      <div class="g-card">
+        <h3>FinOps 3.0 (Emerging)</h3>
+        <ul>
+          <li>Autonomous cost actions (approved thresholds)</li>
+          <li>AI inference cost optimisation</li>
+          <li>Sustainability-cost co-optimisation</li>
+          <li>Cost as a first-class SLA metric</li>
+          <li>FinOps embedded in platform engineering</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <div class="section">
-    <h2>The New IT Cost Frontier</h2>
-    <p>The traditional on-premise data center had a predictable cost structure: you bought servers (capex), maintained them (opex), and costs were relatively stable year-to-year. Cloud was supposed to fix this—pay-as-you-go model, no upfront capex, variable costs that scale with demand. For many organizations, it has done the opposite.</p>
+  <!-- MATURITY MODEL -->
+  <section>
+    <h2>FinOps Maturity Journey</h2>
+    <p>The FinOps Foundation defines Crawl-Walk-Run maturity. Most enterprises are stuck in Walk. FinOps 2.0 is the Run phase — and AI is beginning to push beyond it.</p>
+    <table class="maturity-table">
+      <thead>
+        <tr><th>Stage</th><th>Capability</th><th>Typical Saving</th><th>Constraint</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Crawl</td><td>Tagging, basic showback, RI purchasing</td><td>5–10%</td><td>Incomplete tagging, no accountability</td></tr>
+        <tr><td>Walk</td><td>Chargeback, anomaly alerts, rightsizing recommendations</td><td>10–20%</td><td>Engineering teams don't act on recommendations</td></tr>
+        <tr><td>Run</td><td>Unit economics, automated rightsizing, committed use forecasting</td><td>20–35%</td><td>Requires platform engineering investment</td></tr>
+        <tr><td>AI-Native</td><td>Autonomous optimisation, inference cost control, continuous waste prevention</td><td>35–50%</td><td>Governance and trust in automation</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-    <p>Why? Three reasons: <strong>First, complexity.</strong> Traditional IT had maybe 3-5 main systems (email, ERP, CRM, data warehouse). Cloud organizations run dozens or hundreds of services (compute, storage, databases, ML, networking, security, monitoring, logging, analytics, etc.). Each service has its own pricing model, consumption patterns, and optimization strategies. <strong>Second, lack of governance.</strong> In on-premise environments, IT controlled resource allocation. In cloud, any engineer can spin up resources. Without cost accountability, consumption grows unchecked. <strong>Third, waste.</strong> Gartner estimates 30-35% of cloud spend is wasted—underutilized resources, unused services, inefficient configurations, poor purchasing decisions.</p>
-
-    <p>Now add AI. This is an entirely new cost category that most finance and IT teams do not know how to manage. Large language model API calls, GPU-intensive model training, vector databases for AI features, inference infrastructure for AI agents—these introduce new cost drivers that don't fit into traditional cloud cost models.</p>
-
-    <p><strong>Real impact:</strong> A company might spend $50M/year on cloud infrastructure and suddenly find itself spending $20M/year on AI infrastructure without understanding why or whether it is necessary. The board asks "what are we getting for this $70M?" and nobody can answer confidently.</p>
-
-    <p>This is where FinOps 2.0 comes in. It is the discipline of making cloud + AI costs visible, accountable, and optimized.</p>
-  </div>
-
-  <div class="section">
-    <h2>FinOps Foundations — What's Changed?</h2>
-    <p>FinOps as a practice emerged around 2018 with the FinOps Foundation (founded by Costello, Imbriaco, and others). The original framework was simple: Inform → Optimize → Operate. Track your cloud spending, identify optimization opportunities, and operationalize cost controls.</p>
-
-    <p>That framework is still relevant, but the landscape has evolved significantly since 2018:</p>
-
+  <!-- UNIT ECONOMICS -->
+  <section>
+    <h2>Unit Economics: The FinOps 2.0 North Star</h2>
+    <p>Unit economics flips the cost conversation from "how much did we spend?" to "how much did it cost to deliver one unit of value?" The metric depends on the business model but must connect engineering decisions to commercial outcomes.</p>
     <div class="grid-2">
-      <div class="grid-item">
-        <h4>Then (2018-2022)</h4>
-        <p><strong>Primary Focus:</strong> Single cloud (usually AWS), VMs and storage optimization, reserved instances and savings plans, basic tagging and chargeback.</p>
-        <p><strong>Challenges:</strong> Rightsize VMs, eliminate idle resources, negotiate commitment discounts.</p>
-        <p><strong>Typical Savings:</strong> 15-25% through optimization.</p>
+      <div class="g-card">
+        <h3>Unit Cost Examples by Business Model</h3>
+        <ul>
+          <li><strong>SaaS:</strong> Cloud cost per active user per month</li>
+          <li><strong>Marketplace:</strong> Infrastructure cost per transaction</li>
+          <li><strong>Streaming:</strong> Delivery cost per hour of content viewed</li>
+          <li><strong>FS:</strong> Processing cost per payment/trade</li>
+          <li><strong>AI product:</strong> Inference cost per API call</li>
+          <li><strong>Logistics:</strong> Tech cost per shipment tracked</li>
+        </ul>
       </div>
-      <div class="grid-item">
-        <h4>Now (2024-2026)</h4>
-        <p><strong>Primary Focus:</strong> Multi-cloud (AWS + Azure + GCP), container orchestration cost allocation, serverless economics, SaaS sprawl, AI cost management.</p>
-        <p><strong>Challenges:</strong> Kubernetes cost attribution, monitoring costs that exceed compute, managing AI infrastructure and API costs, enterprise SaaS license optimization.</p>
-        <p><strong>Typical Savings:</strong> 20-35% through optimization, but requires more sophisticated tooling and processes.</p>
-      </div>
-    </div>
-
-    <p>The evolution matters because old FinOps approaches (focus on VM rightsizing) are insufficient. You need new competencies: container/Kubernetes cost expertise, serverless cost modeling, understanding pricing models of multiple cloud providers, AI infrastructure knowledge, and data-centric cost optimization (data egress, storage tiers, query costs).</p>
-  </div>
-
-  <div class="section">
-    <h2>AI Cost Management: The New Discipline</h2>
-    <p>AI cost management is genuinely new territory. Most organizations are either ignoring it or discovering it through surprise billing. Here is what you need to understand:</p>
-
-    <div class="ai-cost-card">
-      <div class="ai-cost-title">LLM API Costs</div>
-      <div class="ai-cost-desc">Language model API pricing is token-based, not compute-based. You are charged per 1,000 tokens in your prompt and per 1,000 tokens in the response. Key complication: completion tokens (response) are often 2-3x more expensive than prompt tokens (input). A chatbot that generates long responses is much more expensive than one that generates short answers. Another trap: inefficient prompting. A prompt that is 2,000 tokens when it could be 500 tokens costs 4x more. For enterprise deployments with thousands of concurrent users, this gets expensive fast. Estimate: a customer service chatbot serving 100,000 customers daily can cost $50K-$500K/month depending on response length and architecture.</div>
-    </div>
-
-    <div class="ai-cost-card">
-      <div class="ai-cost-title">GPU Infrastructure Costs</div>
-      <div class="ai-cost-desc">Training large AI models requires GPUs (NVIDIA H100/H200, A100, etc.). Renting H100 GPUs costs $2-3/hour on-demand, $1-1.5/hour on spot instances. Training a large model (100B+ parameters) might require 100+ GPUs for weeks or months. Math: 100 GPUs × 24 hours × 30 days × $2/hour = $144,000/month. Now add multiple experiments/iterations and the bill gets massive. Inference (running trained models) is cheaper than training but still expensive at scale. A single A100 GPU can serve ~10-20 concurrent API requests depending on model size and latency requirements. You need multiple GPUs for real traffic, which gets expensive.</div>
-    </div>
-
-    <div class="ai-cost-card">
-      <div class="ai-cost-title">Vector Database and Retrieval-Augmented Generation (RAG) Costs</div>
-      <div class="ai-cost-desc">When you embed documents into vector databases (Pinecone, Weaviate, pgvector on RDS, etc.), you are paying for storage, embedding generation (converting documents to vectors), and retrieval operations. Pricing varies: Pinecone charges by pod type and number of vectors (from $0.12/month for small deployments to $10K+/month for large). If you are re-embedding documents frequently or generating embeddings for millions of documents, this gets expensive. Also: large-scale RAG requires efficient retrieval (you don't want to search millions of vectors every query), which means infrastructure (indexing, caching) that has its own costs.</div>
-    </div>
-
-    <div class="ai-cost-card">
-      <div class="ai-cost-title">AI Agent Orchestration Costs</div>
-      <div class="ai-cost-desc">Agentic AI systems that take multiple steps (step 1: analyze request, step 2: fetch data, step 3: query database, step 4: generate response) can be expensive because each step costs money. Even efficient agents might make 5-10 API calls for a single user request. At 1,000 requests/day, that is 5,000-10,000 API calls. If each call costs $0.01 (rough estimate for low-cost models like Claude Haiku or GPT-3.5), that is $50-100/day, or $1,500-3,000/month, just in API costs. This is hidden from people who think "we called an API once" without understanding that agentic systems are chatty.</div>
-    </div>
-
-    <p style="margin-top: 20px;"><strong>Building a unit economics model for AI:</strong> This is critical. You need to track: cost per query, cost per user per month, cost per outcome (for use cases where there is a concrete outcome like a support ticket resolution). Example: for a customer service agent, you should know: "our agent handles 1,000 tickets/month, costs $15,000/month, so cost per ticket is $15." If your average first-contact resolution is 60%, then cost per successfully resolved ticket is $25. Is that economical vs. human agents ($80+ per ticket)? Only if you factor in the benefit (24/7 availability, reduced human agent headcount required, etc.).</p>
-
-    <p><strong>POC vs. production cost surprises:</strong> Here is a common pattern: a company runs a successful POC of an AI chatbot. 100 test users. Cost: $500/month. Looks great! Scale it to production: 100,000 users. Cost: $500K+/month. Suddenly the ROI does not work. The mistake: the POC did not stress-test the cost model at scale. You must extrapolate POC costs and stress-test assumptions: What if response length doubles? What if we hit edge cases that require more API calls? What if users ask more complex questions? Most POCs underestimate production costs by 3-10x.</p>
-  </div>
-
-  <div class="section">
-    <h2>The FinOps Operating Model</h2>
-    <p>FinOps is not just a function; it is an operating model that affects multiple teams. Here is how mature organizations structure it:</p>
-
-    <div class="framework">
-      <h3>FinOps Team Structure</h3>
-      <p><strong>FinOps Practitioner:</strong> Owns the FinOps practice, reports to either CFO or CTO depending on organizational structure. Responsible for strategy, tooling, process, and outcomes.</p>
-
-      <p><strong>Cloud Financial Analyst:</strong> Does deep dives into cost analysis. Identifies anomalies, investigates root causes, models optimization opportunities.</p>
-
-      <p><strong>Engineering Liaison:</strong> Works with engineering teams on understanding cost implications of technical decisions. Helps optimize architectures for cost. Represents engineering perspective in FinOps discussions.</p>
-
-      <p><strong>FinOps Council:</strong> Cross-functional governance. Includes representatives from Finance, IT/Engineering, Product, and Business units. Meets monthly to review costs, discuss optimization opportunities, and resolve trade-offs (performance vs. cost, etc.).</p>
-
-      <p>For large organizations: specialized roles for AI cost management, Kubernetes cost optimization, SaaS license management.</p>
-    </div>
-
-    <div class="framework">
-      <h3>Key FinOps Processes</h3>
-
-      <p><strong>Monthly Cloud Cost Reviews:</strong> Finance and IT leadership review cloud spend trends, YoY changes, forecast for the year. Key questions: Are we on track to budget? What is driving variance? Which cost centers are outliers? Need for action?</p>
-
-      <p><strong>Anomaly Detection and Alerting:</strong> Automated alerts when spend exceeds normal patterns. Example: "Data egress jumped 200% yesterday—investigate." This catches problems early before they explode.</p>
-
-      <p><strong>Showback vs. Chargeback:</strong> How do you hold teams accountable for cloud costs? Showback: transparent reporting of costs by team/project (informational). Chargeback: actual billing of costs to teams (creates accountability). Most organizations use some combination: engineering teams see showback reports to raise awareness; business units might be charged back for major initiatives.</p>
-
-      <p><strong>Budget Forecasting for Variable Costs:</strong> Cloud costs are variable, not fixed. Traditional budgeting assumes fixed costs. You need forecasting models that account for: seasonal patterns (e-commerce peaks in Q4), growth trajectories (does data usage grow with user growth?), and AI costs (which are still unpredictable). This requires more sophisticated financial planning.</p>
-
-      <p><strong>Commitment Management:</strong> AWS, Azure, and GCP offer savings when you commit to usage (1-year or 3-year commitments). FinOps should: forecast future needs, recommend optimal commitment portfolio, manage commitment expiration schedule (so you don't accidentally lose discounts), and track utilization against commitments.</p>
-
-      <p><strong>Vendor Negotiation:</strong> At scale ($10M+/year cloud spend), you often have negotiation leverage. FinOps should work with vendors on: volume discounts, credits, custom pricing, performance commitments (e.g., discounted rates if provider hits uptime SLAs).</p>
-    </div>
-
-    <div class="framework">
-      <h3>Tooling: The FinOps Stack</h3>
-
-      <p><strong>Native cloud tools:</strong> AWS Cost Explorer, Azure Cost Management, Google Cloud's BigQuery for billing. These are included with your cloud accounts and provide basic cost visibility.</p>
-
-      <p><strong>Third-party FinOps platforms:</strong> Specialized tools that provide deeper analysis and optimization recommendations. Major players: Apptio Cloudability, CloudHealth by VMware, CAST AI, Flexera, Vantage. These aggregate costs across multiple clouds, provide benchmarking, anomaly detection, and optimization recommendations. Cost: typically $10K-$100K+/year depending on cloud spend size and features.</p>
-
-      <p><strong>Data analytics platforms:</strong> For sophisticated organizations, building custom FinOps analytics on top of billing data (stored in data warehouses like Snowflake or BigQuery). Enables highly customized cost analysis and forecasting.</p>
-
-      <p><strong>Automation tooling:</strong> CAST AI, Kubernetes cost optimization tools (Kubecost, etc.), and custom automation that automatically optimizes resources (scale down idle instances, auto-terminate unneeded resources, etc.).</p>
-
-      <p>The tooling landscape is evolving rapidly. AI-powered cost optimization (using ML to predict optimal resource configurations) is emerging as new capability in 2025-2026.</p>
-    </div>
-  </div>
-
-  <div class="section">
-    <h2>Advanced FinOps Techniques</h2>
-    <p>After mastering the basics, leading organizations adopt more sophisticated approaches:</p>
-
-    <p><strong>Unit Economics Tracking:</strong> Do not just track costs; track cost per unit of business value. Examples: cost per active user, cost per transaction, cost per API call, cost per customer. This connects infrastructure costs to business outcomes. You can then optimize for: "How do we reduce cost per active user while maintaining service quality?" Unit economics also enables better ROI justification: "This feature is $2M/year in infrastructure cost; it generates $5M in incremental revenue; ROI is 2.5x."</p>
-
-    <p><strong>Cost-Performance Optimization:</strong> Not just "minimize cost," but "optimize for value per dollar spent." Sometimes spending more on infrastructure (better caching, CDNs, faster databases) is worth it if it improves customer experience enough to drive higher conversion or retention. You need frameworks to make these trade-off decisions explicitly.</p>
-
-    <p><strong>Carbon Cost Accounting:</strong> Increasingly important as organizations adopt sustainability commitments. Track not just financial cost but carbon footprint of your infrastructure. Some clouds (Microsoft Azure with Azure Sustainability) provide carbon tracking. Others require estimation. The idea: optimize for both financial and environmental impact.</p>
-
-    <p><strong>FinOps for Data:</strong> Data is expensive. Data egress (moving data between regions or out of cloud) is particularly expensive. Data storage in multiple tiers (hot, warm, cold) has different costs. Querying massive datasets (BigQuery, Snowflake) incurs per-query costs. Advanced FinOps includes: query cost optimization (rewriting queries for efficiency), storage tier optimization (moving old data to cheaper tiers), and data lifecycle management (archiving or deleting old data).</p>
-
-    <p><strong>Platform Engineering and Internal Developer Platforms (IDPs):</strong> A sophisticated cost control mechanism. Rather than letting engineers provision infrastructure directly, an IDP provides templated deployments that are cost-optimized. Example: instead of engineers building custom Kubernetes deployments (which might be inefficient), the IDP provides a standard microservices template that is automatically optimized. This centralizes cost control while maintaining developer autonomy.</p>
-
-    <p><strong>Rightsizing at Scale:</strong> Automated tools that continuously monitor resource utilization and recommend rightsizing. Instead of manual reviews, automation continuously suggests that instance X is 30% utilized and can be downsized by 50%. At scale (thousands of instances), automation is the only feasible approach.</p>
-  </div>
-
-  <div class="section">
-    <h2>The AI Investment Conversation</h2>
-    <p>This is becoming a critical consulting skill and business conversation. Boards and executives ask: "We're spending $50M on AI—what are we getting?" This requires a framework:</p>
-
-    <p><strong>AI ROI Frameworks:</strong> AI investments generate returns through: productivity gains (employees can do more in less time), revenue uplift (AI features drive customer value), cost avoidance (automation replaces manual processes), and risk reduction (AI-powered controls reduce operational risk). You need to quantify each. Example: "We deployed an AI customer service agent. Cost: $15M/year in infrastructure and maintenance. Benefit: 200 FTEs of human agent labor eliminated ($15M/year), improved customer satisfaction leading to 2% higher retention ($20M/year retained revenue), and faster resolution times enabling scaling customer base 10% without adding staff. Total benefit: $35M/year. ROI: 2.3x."</p>
-
-    <p><strong>The AI Portfolio Concept:</strong> Not all AI investments have the same payoff timeline. Some are short-term wins (an AI chatbot that immediately reduces support costs). Others are longer-term (building proprietary AI models that create competitive advantages, which takes 2-3 years). You should maintain a portfolio: some bets on proven use cases (fast payoff), some on emerging opportunities (higher risk, higher potential value). This is portfolio management, not random project selection.</p>
-
-    <p><strong>Total Cost of AI Ownership:</strong> Beyond just API costs and GPU infrastructure, consider: data preparation ($10-50% of AI project cost; often underestimated), model evaluation and testing, human oversight and refinement, retraining as models drift, infrastructure to serve models reliably, security and governance, and organizational change management (teams need to learn new ways of working with AI). A $5M AI infrastructure investment might have $15M in total first-year cost when you include everything. Build this into your ROI models.</p>
-
-    <p><strong>Managing Board Conversations:</strong> Executives want to see: clear ROI projections, comparison to alternative approaches (what would we do without AI?), risk assessment (what could go wrong?), and realistic timelines. Avoid "AI will transform everything" vagueness. Be specific: "This AI project will eliminate 50 FTEs of routine work, costing $15M to implement, with payoff in 18 months." This is much more credible than "AI will drive $100M in value."</p>
-
-    <p><strong>Continuing the AI Investment Conversation:</strong> After the first AI implementation, boards ask harder questions: "Which of our AI projects are actually delivering value?" "Why are some ROI negative?" "Which should we kill?" This requires rigorous outcome tracking and honest assessment. Most organizations are bad at this (they keep failing AI projects alive because of sunk costs). Leading organizations build mechanisms to systematically evaluate AI outcomes and reallocate funding from low-value to high-value projects.</p>
-  </div>
-
-  <div class="section">
-    <h2>FinOps 2.0 Maturity Model</h2>
-    <p>Understanding your organization's maturity helps you plan the FinOps evolution:</p>
-
-    <div class="maturity-level">
-      <div class="maturity-title">Level 1: Crawl</div>
-      <div class="maturity-desc">Basic visibility of cloud spend. Maybe one person partially responsible for FinOps. Tagging is inconsistent. No formal cost controls. Optimization is reactive ("we got a surprise bill, we should look at this"). Budget forecasting is rough. Typical maturity for early-stage companies or large companies just starting cloud adoption. Typical spend visibility: 50-60% of actual costs (many are invisible or consolidated).</div>
-    </div>
-
-    <div class="maturity-level">
-      <div class="maturity-title">Level 2: Walk</div>
-      <div class="maturity-desc">Dedicated FinOps team (1-3 people). Tagging strategy implemented across most resources. Monthly cost reviews. Basic showback (teams see their costs). Engineering accountability starting to happen. Optimization opportunities identified and partially implemented. Typical maturity for mid-size companies or mature startups. Typical spend visibility: 80-90% of actual costs.</div>
-    </div>
-
-    <div class="maturity-level">
-      <div class="maturity-title">Level 3: Run</div>
-      <div class="maturity-desc">Mature FinOps function. Team of 5-10+ people with specialized roles. Chargeback implemented (teams billed for infrastructure). Automated cost controls and anomaly detection. Commitment management optimized. AI cost tracking beginning. FinOps council governing trade-offs. Continuous optimization (not just periodic reviews). Typical maturity for large enterprises or cloud-heavy companies. Typical spend visibility: 95%+ of actual costs.</div>
-    </div>
-
-    <div class="maturity-level">
-      <div class="maturity-title">Level 4: Fly</div>
-      <div class="maturity-desc">Advanced FinOps embedded in every decision. Real-time cost optimization. AI-powered cost forecasting and recommendations. Unit economics tracked for every service/product. Cost-performance trade-off decisions are data-driven. FinOps is not a separate function; it is integrated into engineering and product workflows. Typical maturity for only the most sophisticated organizations (large tech companies, hyperscalers). Cost savings typically 30-35% relative to baseline through continuous optimization.</div>
-    </div>
-
-    <p style="margin-top: 20px;">Most enterprises are between Level 2 and Level 3. The jump from Level 2 to Level 3 requires: organizational commitment (FinOps is not cost center; it is value driver), hiring/training talent, tooling investment, and process change. This typically takes 12-24 months.</p>
-  </div>
-
-  <div class="section">
-    <h2>The FinOps 2.0 Cost Landscape</h2>
-    <p>Here is what modern IT cost spend looks like for a large enterprise:</p>
-
-    <div class="cost-landscape">
-      <div class="cost-segment primary">
-        <div class="cost-percent">40%</div>
-        <div class="cost-label">Cloud Infrastructure</div>
-        <div class="cost-category">Compute, Storage, Networking</div>
-      </div>
-      <div class="cost-segment">
-        <div class="cost-percent">25%</div>
-        <div class="cost-label">SaaS Applications</div>
-        <div class="cost-category">Salesforce, Workday, Azure AD, etc.</div>
-      </div>
-      <div class="cost-segment primary">
-        <div class="cost-percent">15%</div>
-        <div class="cost-label">AI/ML Costs</div>
-        <div class="cost-category">Growing fast — mark as risk area</div>
-      </div>
-      <div class="cost-segment">
-        <div class="cost-percent">12%</div>
-        <div class="cost-label">Traditional IT</div>
-        <div class="cost-category">On-prem, licensing, support</div>
+      <div class="g-card">
+        <h3>Why Unit Economics Changes Behaviour</h3>
+        <ul>
+          <li>Engineers see business impact of architectural choices</li>
+          <li>Product managers can price features against their cost</li>
+          <li>CFO can model cloud spend as a variable cost tied to revenue</li>
+          <li>Anomalies are visible before the monthly bill arrives</li>
+          <li>Growth and efficiency can be tracked simultaneously</li>
+          <li>Enables cost-conscious design — not just post-launch optimisation</li>
+        </ul>
       </div>
     </div>
-
-    <p style="margin-top: 20px; text-align: center; color: #8b949e; font-size: 14px;">Note: 8% unaccounted for (data platforms, security tools, monitoring, other)</p>
-
-    <p style="margin-top: 20px;">The critical observation: AI is growing rapidly (was <5% three years ago, now 15%+ for leading companies). Without active FinOps management, this grows to 25-30% within 2-3 years, crowding out investment in other areas. The companies that win are those that manage this growth actively.</p>
-  </div>
-
-  <div class="section">
-    <h2>Key Takeaways</h2>
     <div class="callout">
-      <div class="callout-title">Cloud costs are out of control in most organizations</div>
-      <p>30-35% waste is typical. This is not a technology problem; it is a process and governance problem. FinOps is the discipline of fixing it, and it works.</p>
+      <strong>Implementation prerequisite:</strong> Unit economics requires reliable tagging at the resource level AND business-metric instrumentation (active users, transactions, API calls) piped into the same data platform. Most enterprises have neither fully in place — the data engineering investment often precedes the FinOps insight by 6–12 months.
     </div>
+  </section>
 
+  <!-- TOOLING LANDSCAPE -->
+  <section>
+    <h2>FinOps Tooling Landscape</h2>
+    <p>The market has consolidated into three tiers: native cloud tools (free, limited), dedicated FinOps platforms (best-in-class for multi-cloud), and embedded FinOps (platform engineering integration). Mature programmes use all three layers.</p>
+    <div class="accordion">
+
+      <div class="acc-item" id="acc-native">
+        <div class="acc-head" onclick="toggleAcc('acc-native')">
+          <h3>Native Cloud Tools <span class="badge badge-live">FREE</span></h3>
+          <span class="acc-chev">▼</span>
+        </div>
+        <div class="acc-body">
+          <p><strong>AWS Cost Explorer + Cost &amp; Usage Report (CUR):</strong> Granular hourly spend data. Foundation for all AWS FinOps. CUR feeds into Athena or Redshift for custom analysis. Limited: AWS-only, no normalised multi-cloud view.</p>
+          <p><strong>Azure Cost Management:</strong> Similar capability for Azure. Tag-based allocation, budget alerts, Advisor recommendations (rightsizing). Integrates with Power BI for executive reporting.</p>
+          <p><strong>GCP BigQuery Billing Export:</strong> Most analytics-native billing export. GCP's per-second billing granularity enables accurate unit economics. Looker Studio dashboards standard.</p>
+          <p><strong>Limitation:</strong> All native tools require significant engineering effort to build dashboards, normalise multi-cloud spend, and surface unit economics. They are inputs, not complete FinOps solutions.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" id="acc-dedicated">
+        <div class="acc-head" onclick="toggleAcc('acc-dedicated')">
+          <h3>Dedicated FinOps Platforms <span class="badge badge-adv">ENTERPRISE</span></h3>
+          <span class="acc-chev">▼</span>
+        </div>
+        <div class="acc-body">
+          <p><strong>Apptio Cloudability (IBM):</strong> Market leader for enterprise multi-cloud cost management. Strongest on chargeback/showback and IT financial management integration (TBM framework). Preferred in FS and telco sectors. Weakness: complex to configure, slower to add AI-native features.</p>
+          <p><strong>CloudHealth by VMware (Broadcom):</strong> Strong multi-cloud cost governance. Policy-based automation for tagging enforcement. Widely used in mid-market. Post-Broadcom acquisition: roadmap uncertainty is a procurement risk.</p>
+          <p><strong>FOCUS (FinOps Open Cost &amp; Usage Specification):</strong> New open standard for normalising multi-cloud billing data. Major cloud providers committed. Reduces vendor lock-in in tooling. Expect tooling ecosystem to consolidate around FOCUS by 2026–27.</p>
+          <p><strong>Spot by NetApp / ProsperOps:</strong> Specialist RI/SP optimisation platforms. Use ML to automate commitment purchasing. Typically 5–15% additional saving on top of manual RI management with near-zero engineering overhead.</p>
+        </div>
+      </div>
+
+      <div class="acc-item" id="acc-embedded">
+        <div class="acc-head" onclick="toggleAcc('acc-embedded')">
+          <h3>Embedded FinOps (Platform Engineering Integration) <span class="badge badge-em">EMERGING</span></h3>
+          <span class="acc-chev">▼</span>
+        </div>
+        <div class="acc-body">
+          <p><strong>Cost as a pipeline gate:</strong> IDP (Internal Developer Platform) integrations that surface estimated cost impact of infrastructure changes in pull requests. Engineers see "this change adds ~£420/month" before merge. Tools: Infracost (open source), Scalr, Terraform Cloud cost estimates.</p>
+          <p><strong>Kubernetes cost allocation:</strong> Kubecost and OpenCost attribute K8s spend to namespace, team, and workload. Critical for platform teams operating shared clusters — without this, showback is impossible and teams have no cost accountability.</p>
+          <p><strong>AI inference cost monitoring:</strong> Emerging category. Tools like Helicone, LangSmith, and Portkey track per-model, per-prompt token costs and latency. As AI inference becomes a major cost line, this becomes a FinOps-critical capability.</p>
+          <p><strong>FinOps in CI/CD:</strong> Pre-deployment cost estimation automated into every release pipeline. When infrastructure-as-code changes exceed a cost threshold, human approval is required. Prevents runaway spend from misconfigured auto-scaling or large dataset processing jobs.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CHARGEBACK & ALLOCATION -->
+  <section>
+    <h2>Chargeback vs Showback: Getting Accountability Right</h2>
+    <p>The philosophical debate in every FinOps programme: should business units pay for their cloud usage, or just see it? Both models have failure modes. The answer depends on cultural maturity and financial structure.</p>
+    <div class="compare">
+      <div class="cmp">
+        <h3 style="color:#79c0ff">Showback</h3>
+        <ul>
+          <li>Teams see their attributed spend — no actual financial transfer</li>
+          <li>Lower organisational friction to adopt</li>
+          <li>Good starting point for immature tagging environments</li>
+          <li>Risk: teams don't act if there is no financial consequence</li>
+          <li>Works when engineering culture is strong and leaders drive behaviour change</li>
+          <li>Typical saving: 10–15% from visibility alone</li>
+        </ul>
+      </div>
+      <div class="cmp">
+        <h3 style="color:#56d364">Chargeback</h3>
+        <ul>
+          <li>Cloud costs hit the P&amp;L of the consuming business unit</li>
+          <li>Creates strong incentive to rightsize and optimise</li>
+          <li>Requires near-complete tagging coverage (&gt;95%) to be credible</li>
+          <li>Risk: teams under-provision to save budget, causing reliability incidents</li>
+          <li>Requires finance team alignment and P&amp;L restructuring</li>
+          <li>Typical additional saving vs showback: 5–12%</li>
+        </ul>
+      </div>
+    </div>
     <div class="callout">
-      <div class="callout-title">AI cost management is entirely new and most organizations are unprepared</div>
-      <p>Organizations are being surprised by AI costs in production because they did not stress-test POC economics at scale. This is fixable with rigorous unit economics tracking and cost forecasting.</p>
+      <strong>The hybrid model that works:</strong> Showback for shared platform costs (networking, security tooling, observability) + chargeback for application-level compute and data processing. This separates "tax" costs (unavoidable) from "decision" costs (controllable by the team) and creates fair accountability without perverse incentives.
+    </div>
+  </section>
+
+  <!-- AI INFERENCE COST -->
+  <section>
+    <h2>The AI Inference Cost Problem</h2>
+    <p>AI is rapidly becoming the largest new cloud cost category for enterprises deploying LLMs in production. A single poorly governed AI feature can add £500K–£2M annually in inference costs. FinOps 2.0 must address this explicitly.</p>
+
+    <div class="stat-row">
+      <div class="stat-pill"><strong>GPT-4 Turbo:</strong> ~$10/1M input tokens</div>
+      <div class="stat-pill"><strong>Claude Sonnet:</strong> ~$3/1M input tokens</div>
+      <div class="stat-pill"><strong>Self-hosted Llama:</strong> ~$0.20/1M tokens (GPU cost)</div>
+      <div class="stat-pill"><strong>Prompt caching:</strong> up to 90% cost reduction</div>
     </div>
 
+    <div class="timeline">
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-head">
+          <div class="tl-num">1</div>
+          <div class="tl-title">Model Selection as a Cost Decision</div>
+          <div class="tl-tag">Foundation</div>
+          <span class="tl-chevron">▼</span>
+        </div>
+        <div class="tl-body">
+          <p>Most enterprises default to the most capable model available. FinOps 2.0 treats model selection as an economic decision: does this use case require frontier capability, or will a smaller/cheaper model suffice?</p>
+          <ul>
+            <li><strong>Routing:</strong> Smart routers (LiteLLM, PortKey) send simple queries to cheap models and complex queries to frontier models. 40–60% cost reduction typical.</li>
+            <li><strong>Distillation:</strong> Fine-tune a smaller model on outputs from a frontier model for a specific task. Once trained, inference costs drop 10–50×.</li>
+            <li><strong>Benchmark before committing:</strong> Evaluate task-specific accuracy vs cost for every model in your selection set. Don't pay frontier prices for non-frontier tasks.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-head">
+          <div class="tl-num">2</div>
+          <div class="tl-title">Prompt and Context Optimisation</div>
+          <div class="tl-tag">Quick Wins</div>
+          <span class="tl-chevron">▼</span>
+        </div>
+        <div class="tl-body">
+          <p>Token costs scale linearly with input + output length. Prompt engineering is cost engineering.</p>
+          <ul>
+            <li><strong>Prompt caching:</strong> Cache system prompts and static context (Anthropic, Google support this). Up to 90% reduction on repeated context. Implement immediately for any high-volume use case.</li>
+            <li><strong>Context window management:</strong> Truncate conversation history beyond what's needed. Most LLM apps send the full history — this compounds cost rapidly.</li>
+            <li><strong>Output length control:</strong> Explicit max-token limits in API calls. Structured output formats (JSON schema) reduce verbose generation. 20–40% output token saving typical.</li>
+            <li><strong>Semantic caching:</strong> Cache responses to semantically similar queries. Tools: GPTCache, Momento. High hit-rate for FAQ/support use cases (30–70% cache hit rate).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-head">
+          <div class="tl-num">3</div>
+          <div class="tl-title">Batch Processing vs Real-Time</div>
+          <div class="tl-tag">Architecture</div>
+          <span class="tl-chevron">▼</span>
+        </div>
+        <div class="tl-body">
+          <p>Real-time synchronous inference is 2–5× more expensive than batch. Most enterprise AI use cases don't require sub-second response times.</p>
+          <ul>
+            <li><strong>Batch API:</strong> OpenAI Batch API and Anthropic Message Batches offer 50% cost reduction for asynchronous workloads (document processing, nightly reports, enrichment pipelines).</li>
+            <li><strong>Queue-based architecture:</strong> Decouple AI inference from user-facing response time. Process in batches, return results asynchronously.</li>
+            <li><strong>Hybrid:</strong> Real-time for interactive features (search, chat), batch for backend processing (classification, summarisation, enrichment).</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tl-step" onclick="toggleTL(this)">
+        <div class="tl-head">
+          <div class="tl-num">4</div>
+          <div class="tl-title">Build vs Buy for Inference Infrastructure</div>
+          <div class="tl-tag">Scale Decision</div>
+          <span class="tl-chevron">▼</span>
+        </div>
+        <div class="tl-body">
+          <p>At scale (&gt;100M tokens/day), self-hosted open-source models can be 5–10× cheaper than API pricing. Below this threshold, API is almost always cheaper when engineering cost is included.</p>
+          <ul>
+            <li><strong>Self-host threshold:</strong> Typically &gt;£500K/year in API spend before GPU infrastructure becomes cost-competitive after engineering overhead.</li>
+            <li><strong>Models to consider:</strong> Llama 3, Mistral, Qwen — strong open-source alternatives for many enterprise tasks.</li>
+            <li><strong>Serving infrastructure:</strong> vLLM, TGI (Text Generation Inference), Ollama for internal tooling. Kubernetes-based auto-scaling for variable demand.</li>
+            <li><strong>Hidden costs:</strong> Model evaluation, safety/compliance validation, serving infra ops, model updates. These are often underestimated in the build case.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GOVERNANCE -->
+  <section>
+    <h2>FinOps Governance Operating Model</h2>
+    <p>FinOps governance determines who owns the cost problem. The answer is everyone — but with clear swim lanes. The FinOps Foundation's Inform-Optimise-Operate model provides a useful structure.</p>
+    <div class="flow">
+      <div class="flow-step">Inform<br><small style="color:#8b949e">Visibility &amp; allocation</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Optimise<br><small style="color:#8b949e">Recommendations &amp; automation</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Operate<br><small style="color:#8b949e">Accountability &amp; culture</small></div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-step">Govern<br><small style="color:#8b949e">Policy &amp; guardrails</small></div>
+    </div>
+    <div class="grid-2">
+      <div class="g-card">
+        <h3>FinOps Team Responsibilities</h3>
+        <ul>
+          <li>Cloud cost reporting and anomaly alerting</li>
+          <li>RI/SP purchasing strategy and execution</li>
+          <li>Tagging policy enforcement</li>
+          <li>Unit economics framework design</li>
+          <li>Tooling selection and integration</li>
+          <li>Executive dashboard and CTO/CFO reporting</li>
+        </ul>
+      </div>
+      <div class="g-card">
+        <h3>Engineering Team Responsibilities</h3>
+        <ul>
+          <li>Resource tagging compliance</li>
+          <li>Acting on rightsizing recommendations</li>
+          <li>Cost-aware architectural decisions</li>
+          <li>Monitoring their unit cost metrics</li>
+          <li>PR-level infrastructure cost review</li>
+          <li>Participating in monthly cost reviews</li>
+        </ul>
+      </div>
+    </div>
     <div class="callout">
-      <div class="callout-title">FinOps 2.0 is fundamentally different from FinOps 1.0</div>
-      <p>The old playbook (VM rightsizing, reserved instances) is still relevant, but insufficient. You need: multi-cloud expertise, container orchestration cost knowledge, AI cost management, SaaS license optimization, and data-centric cost approaches.</p>
+      <strong>The FinOps culture trap:</strong> Many programmes create a central FinOps team that becomes responsible for saving money on behalf of engineering teams. This never works at scale. The FinOps team should own the <em>capability</em> (tooling, data, framework) — engineering teams must own the <em>outcomes</em> (their unit costs). Without that accountability shift, FinOps stalls at the Walk stage.
+    </div>
+  </section>
+
+  <!-- CASE STUDIES -->
+  <section>
+    <h2>Case Studies</h2>
+
+    <div class="case-card">
+      <div class="case-tag">UK Fintech · AWS · FinOps 2.0 Transformation</div>
+      <h3>Payments Platform: £4.2M Annual Saving Through Unit Economics</h3>
+      <p>A UK payments fintech with £18M/year AWS spend had done the basics — Reserved Instances, tagging, monthly showback reports. But spend was still growing 35% year-on-year despite flat transaction volume growth. The FinOps team realised they were optimising infrastructure in isolation from product decisions.</p>
+      <p>They implemented unit economics (cost per payment processed), embedded Infracost into the CI/CD pipeline, and moved to chargeback for the three largest product teams. Within 90 days, engineers were making architectural trade-offs they had never previously considered — dropping a caching layer that cost £180K/month but had a cache miss rate making it net negative on unit economics.</p>
+      <div class="outcome">Outcome: £4.2M annual saving (23% of cloud spend). Cost per payment reduced 31%. Unit economics dashboard became a product team OKR metric.</div>
     </div>
 
-    <div class="callout">
-      <div class="callout-title">FinOps is high-leverage consulting and organizational work</div>
-      <p>A company spending $70M/year on cloud can save $15-25M/year through mature FinOps. This is real money with high ROI. It requires sustained commitment, not one-time consulting.</p>
+    <div class="case-card">
+      <div class="case-tag">Global Bank · Multi-Cloud · AI Inference Cost Control</div>
+      <h3>LLM Governance Programme Prevents £3.8M Annual Overrun</h3>
+      <p>A global bank deployed 14 AI use cases across Azure OpenAI and Anthropic APIs within 18 months. Without a FinOps framework for AI, monthly inference spend grew from £120K to £410K in six months. Investigation revealed three root causes: no model routing (all queries going to GPT-4), no context window management (full conversation history sent every call), and no semantic caching (identical regulatory queries re-processed thousands of times daily).</p>
+      <p>The bank implemented a model router (simple queries → GPT-3.5/Claude Haiku, complex → frontier), prompt caching for the regulatory system prompts used in 80% of queries, and semantic caching with a 52% hit rate. AI inference cost dropped from £410K to £127K/month.</p>
+      <div class="outcome">Outcome: 69% reduction in AI inference costs. Projected annual overrun of £3.8M eliminated. Framework now gates all new AI deployments with cost modelling as a pre-production requirement.</div>
     </div>
 
-    <div class="callout">
-      <div class="callout-title">Unit economics are the gateway to AI investment management</div>
-      <p>You cannot have intelligent conversations about AI ROI without knowing cost per query, cost per user, cost per outcome. Build this discipline early; it compounds over time.</p>
-    </div>
-  </div>
+  </section>
 
-  <div class="footer-nav">
-    <a href="p4-m3-gcc2.html" class="nav-btn">← Previous: GCC 2.0: From Cost Center to Value Creator</a>
-    <a href="learning-plan.html" class="nav-btn">Back to Learning Plan →</a>
-  </div>
+  <!-- WARN GRID -->
+  <section>
+    <h2>Critical Failure Modes</h2>
+    <div class="warn-grid">
+      <div class="warn-card">
+        <div class="warn-icon">⚠️</div>
+        <h3>Tagging as the Blocking Dependency</h3>
+        <p>Programmes that require 100% tagging compliance before starting chargeback never start. Begin with the 20% of resources driving 80% of spend. Imperfect chargeback is better than no accountability.</p>
+      </div>
+      <div class="warn-card">
+        <div class="warn-icon">⚠️</div>
+        <h3>RI Purchasing Without Demand Forecasting</h3>
+        <p>Buying 3-year Reserved Instances without workload forecast creates stranded commitments. RI/SP coverage should match committed baseline load — surge capacity stays on-demand. Automate with tools like ProsperOps.</p>
+      </div>
+      <div class="warn-card">
+        <div class="warn-icon">⚠️</div>
+        <h3>Optimising Cost Without Reliability Context</h3>
+        <p>Rightsizing recommendations ignore workload patterns. A p95 spike every Thursday can be invisible in weekly averages. Always validate recommendations against performance metrics before applying — especially for databases and queuing systems.</p>
+      </div>
+      <div class="warn-card">
+        <div class="warn-icon">⚠️</div>
+        <h3>AI Cost as an Afterthought</h3>
+        <p>Teams ship AI features without cost modelling. A document processing pipeline that looks cheap in development can cost 50× more in production at scale. Require cost estimation as part of the AI feature design review, not post-launch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GLOSSARY -->
+  <section>
+    <h2>Key Terms</h2>
+    <div class="grid-2">
+      <div class="g-card">
+        <h3>Unit Economics</h3>
+        <p>Cloud cost expressed as cost-per-unit-of-business-value (per user, per transaction, per API call). Connects engineering decisions to commercial outcomes.</p>
+      </div>
+      <div class="g-card">
+        <h3>RI / SP (Reserved Instance / Savings Plan)</h3>
+        <p>Commitment-based discounts on cloud compute. RIs are resource-specific; Savings Plans are flexible across instance types. Typical discount: 30–60% vs on-demand.</p>
+      </div>
+      <div class="g-card">
+        <h3>Chargeback vs Showback</h3>
+        <p>Showback: teams see their cloud cost attribution. Chargeback: those costs hit the team's actual budget. Chargeback creates stronger optimisation incentives.</p>
+      </div>
+      <div class="g-card">
+        <h3>Rightsizing</h3>
+        <p>Matching cloud resource size (CPU, memory, storage) to actual utilisation. Typically 20–40% of cloud spend is over-provisioned. The single highest-ROI FinOps action.</p>
+      </div>
+      <div class="g-card">
+        <h3>Semantic Caching</h3>
+        <p>Caching AI responses by semantic similarity rather than exact string match. Reduces inference API costs by serving cached responses to functionally identical queries.</p>
+      </div>
+      <div class="g-card">
+        <h3>FOCUS Standard</h3>
+        <p>FinOps Open Cost &amp; Usage Specification — open standard for normalising cloud billing data across AWS, Azure, GCP, and SaaS providers. Reduces multi-cloud tooling lock-in.</p>
+      </div>
+      <div class="g-card">
+        <h3>Spot / Preemptible Instances</h3>
+        <p>Spare cloud capacity sold at 60–90% discount vs on-demand. Can be reclaimed with 2-minute notice. Suitable for stateless, fault-tolerant workloads (batch, ML training).</p>
+      </div>
+      <div class="g-card">
+        <h3>FinOps Foundation</h3>
+        <p>Industry body defining FinOps best practices, the Crawl-Walk-Run maturity model, and the FOCUS billing standard. Certification: FinOps Certified Practitioner (FOCP).</p>
+      </div>
+    </div>
+  </section>
 
 </div>
+
+<div class="page-nav">
+  <a href="p4-m3-gcc2.html">← P4 M3: GCC 2.0</a>
+  <a href="learning-plan.html">Back to Learning Plan</a>
+</div>
+
+<script>
+function toggleTL(el){
+  el.classList.toggle('open');
+}
+function toggleAcc(id){
+  const el=document.getElementById(id);
+  if(!el) return;
+  el.classList.toggle('open');
+}
+</script>
 
 </body>
 </html>

@@ -3,37 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Digital CX + Operating Model + Delivery - The Digital Transformation</title>
+    <title>Digital CX + Operating Model + Delivery — Tech Strategy Learning OS</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { background: #0d1117; color: #e6edf3; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; line-height: 1.6; }
-        a { color: #58a6ff; text-decoration: none; }
-        a:hover { text-decoration: underline; }
-        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
-        .hero { background: linear-gradient(135deg, #ffa657 20%, rgba(255, 166, 87, 0.1) 100%); border: 1px solid rgba(255, 166, 87, 0.3); border-radius: 8px; padding: 40px; margin-bottom: 40px; }
-        .hero-badge { display: inline-block; background: rgba(255, 166, 87, 0.2); border: 1px solid #ffa657; color: #ffa657; padding: 4px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; margin-bottom: 16px; }
-        .hero h1 { font-size: 2.5em; margin-bottom: 8px; color: #ffa657; }
-        .hero-meta { display: flex; gap: 20px; margin-bottom: 20px; font-size: 14px; color: #8b949e; }
-        .hero-objectives { margin-top: 20px; }
-        .hero-objectives h3 { color: #e6edf3; margin-bottom: 10px; font-size: 14px; }
-        .hero-objectives ul { margin-left: 20px; }
-        .hero-objectives li { margin-bottom: 8px; }
-        .section { margin-bottom: 40px; }
-        .section h2 { color: #ffa657; font-size: 1.8em; margin-bottom: 16px; padding-bottom: 8px; border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
-        .section h3 { color: #58a6ff; font-size: 1.2em; margin-top: 20px; margin-bottom: 12px; }
-        .section p { margin-bottom: 14px; color: #e6edf3; }
-        .section strong { color: #79c0ff; }
-        .framework { background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 8px; padding: 24px; margin-bottom: 20px; }
-        .framework-title { color: #ffa657; font-size: 1.1em; font-weight: 600; margin-bottom: 16px; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
-        .grid-item { background: #0d1117; border: 1px solid rgba(255, 255, 255, 0.07); padding: 16px; border-radius: 6px; }
-        .grid-item h4 { color: #ffa657; margin-bottom: 10px; }
-        .grid-item p { font-size: 14px; color: #8b949e; }
-        .callout { background: rgba(255, 166, 87, 0.05); border-left: 3px solid #ffa657; padding: 16px; margin: 20px 0; border-radius: 4px; }
-        .callout-title { color: #ffa657; font-weight: 600; margin-bottom: 8px; }
-        .footer-nav { display: flex; gap: 10px; margin-top: 40px; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.07); }
-        .nav-btn { flex: 1; padding: 12px 16px; background: #161b22; border: 1px solid rgba(255, 255, 255, 0.07); border-radius: 6px; color: #58a6ff; text-align: center; font-size: 14px; }
-        .nav-btn:hover { background: #21262d; }
+        *{margin:0;padding:0;box-sizing:border-box}
+        body{background:#0d1117;color:#e6edf3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.6;--ac:#ffa657;--ac-rgb:255,166,87}
+        a{color:#58a6ff;text-decoration:none}a:hover{text-decoration:underline}
+        .container{max-width:900px;margin:0 auto;padding:40px 20px}
         #gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid rgba(255,255,255,.07);backdrop-filter:blur(12px)}
         #gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
         #gnav .gb{font-size:13px;font-weight:700;color:#e6edf3;text-decoration:none}.gb span{color:#58a6ff}
@@ -43,6 +18,62 @@
         #gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
         .dn{display:flex;align-items:center;gap:5px;color:#8b949e;text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
         .dn:hover{background:rgba(255,255,255,.07);color:#e6edf3}
+        .hero{background:linear-gradient(135deg,rgba(var(--ac-rgb),.18) 0%,rgba(var(--ac-rgb),.04) 100%);border:1px solid rgba(var(--ac-rgb),.3);border-radius:8px;padding:40px;margin-bottom:40px}
+        .hero-badge{display:inline-block;background:rgba(var(--ac-rgb),.15);border:1px solid var(--ac);color:var(--ac);padding:4px 12px;border-radius:20px;font-size:12px;font-weight:600;margin-bottom:16px}
+        .hero h1{font-size:2.2em;margin-bottom:8px;color:var(--ac)}
+        .hero-sub{color:#8b949e;font-size:1em;margin-bottom:16px}
+        .hero-meta{display:flex;gap:20px;margin-bottom:20px;font-size:14px;color:#8b949e;flex-wrap:wrap}
+        .hero-obj h3{color:#e6edf3;font-size:14px;margin-bottom:8px}
+        .hero-obj ul{margin-left:20px}
+        .hero-obj li{margin-bottom:6px;font-size:14px}
+        .stat-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+        .stat-pill{background:#161b22;border:1px solid rgba(var(--ac-rgb),.3);border-radius:8px;padding:14px 18px;flex:1;min-width:130px}
+        .stat-pill .num{font-size:1.8em;font-weight:700;color:var(--ac);line-height:1}
+        .stat-pill .lbl{font-size:11px;color:#8b949e;margin-top:4px}
+        .section{margin-bottom:40px}
+        .section h2{color:var(--ac);font-size:1.6em;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.07)}
+        .section h3{color:#79c0ff;font-size:1.1em;margin:20px 0 10px}
+        .section p{margin-bottom:14px;color:#e6edf3}
+        .section strong{color:#79c0ff}
+        .trinity{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+        .trinity-card{background:#161b22;border:1px solid rgba(var(--ac-rgb),.2);border-radius:8px;padding:20px}
+        .trinity-card h4{color:var(--ac);font-size:14px;font-weight:700;margin-bottom:8px}
+        .trinity-card p{font-size:13px;color:#8b949e}
+        .resistance{margin:20px 0}
+        .res-item{border:1px solid rgba(255,255,255,.07);border-radius:8px;margin-bottom:8px;overflow:hidden}
+        .res-hd{display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;background:#161b22;transition:background .15s}
+        .res-hd:hover{background:#21262d}
+        .res-type{font-size:11px;font-weight:700;padding:3px 8px;border-radius:4px;background:rgba(var(--ac-rgb),.15);color:var(--ac)}
+        .res-title{font-weight:600;color:#e6edf3;flex:1}
+        .res-arrow{color:#8b949e;transition:transform .2s;font-size:12px}
+        .res-body{display:none;padding:16px 18px;background:#0d1117;border-top:1px solid rgba(255,255,255,.07)}
+        .res-body.open{display:block}
+        .res-arrow.open{transform:rotate(180deg)}
+        .res-body p{font-size:14px;color:#8b949e;margin-bottom:8px}
+        .res-body strong{color:#e6edf3}
+        .mode-compare{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+        .mode-card{background:#161b22;border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:20px}
+        .mode-card h4{font-size:13px;font-weight:700;margin-bottom:12px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.07)}
+        .mode-card ul{margin-left:16px}
+        .mode-card li{font-size:13px;color:#8b949e;margin-bottom:6px}
+        .mode-card li strong{color:#e6edf3}
+        .case-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0}
+        .case-card{background:#161b22;border:1px solid rgba(var(--ac-rgb),.2);border-radius:8px;padding:20px}
+        .case-tag{font-size:10px;font-weight:700;color:var(--ac);letter-spacing:.05em;margin-bottom:8px}
+        .case-card h4{color:#e6edf3;font-size:14px;font-weight:700;margin-bottom:8px}
+        .case-card p{font-size:13px;color:#8b949e;margin-bottom:8px}
+        .case-result{font-size:13px;color:var(--ac);font-weight:600}
+        .warn-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+        .warn-card{background:rgba(255,123,114,.06);border:1px solid rgba(255,123,114,.25);border-radius:8px;padding:16px}
+        .warn-card h4{color:#ff7b72;font-size:13px;font-weight:700;margin-bottom:6px}
+        .warn-card p{font-size:13px;color:#8b949e}
+        .timeline-note{background:rgba(var(--ac-rgb),.06);border-left:3px solid var(--ac);padding:16px 20px;border-radius:4px;margin:20px 0}
+        .timeline-note strong{color:var(--ac);display:block;margin-bottom:8px;font-size:13px}
+        .timeline-note p{font-size:13px;color:#8b949e;margin:0}
+        .footer-nav{display:flex;gap:10px;margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.07)}
+        .nav-btn{flex:1;padding:12px 16px;background:#161b22;border:1px solid rgba(255,255,255,.07);border-radius:6px;color:#58a6ff;text-align:center;font-size:14px;transition:background .15s}
+        .nav-btn:hover{background:#21262d}
+        @media(max-width:600px){.trinity,.mode-compare,.case-grid,.warn-grid{grid-template-columns:1fr}}
     </style>
 </head>
 <body>
@@ -50,125 +81,225 @@
   <div class="gt">
     <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
     <div class="gsp"></div>
-    <a href="index.html" class="gl">🏠 Hub</a>
-    <a href="mindmap.html" class="gl">🗺 Map</a>
-    <a href="learning-plan.html" class="gl">📋 Plan</a>
+    <a href="index.html" class="gl">&#127968; Hub</a>
+    <a href="mindmap.html" class="gl">&#128506; Map</a>
+    <a href="learning-plan.html" class="gl">&#128203; Plan</a>
   </div>
   <div class="gd">
-    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
-    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
-    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
-    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
-    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
-    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
-    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
-    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">&#129309; M&amp;A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">&#128176; IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">&#127959; Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">&#128311; Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">&#10024; Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">&#129504; Data &amp; AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">&#128279; Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">&#128640; Delivery</a>
   </div>
 </nav>
 
 <div class="container">
     <div class="hero">
-        <div class="hero-badge">PHASE 3 — CROSS-DOMAIN MASTERY</div>
-        <h1>Digital CX + Operating Model + Delivery</h1>
-        <h2 style="color: #ffa657; font-size: 1.3em; margin-top: 8px; margin-bottom: 16px;">The Digital Transformation Trinity</h2>
+        <div class="hero-badge">PHASE 3 &#183; MODULE 3 &#183; CROSS-DOMAIN MASTERY</div>
+        <h1>The Digital Transformation Trinity</h1>
+        <div class="hero-sub">Digital CX + Operating Model + Delivery — why they must be designed together</div>
         <div class="hero-meta">
-            <span>📅 Week 23-24</span>
-            <span>⏱ 90 minutes</span>
-            <span>🎯 Expert</span>
+            <span>&#128197; Week 23–24</span>
+            <span>&#9201; 90 min</span>
+            <span>&#127919; Expert</span>
         </div>
-        <div class="hero-objectives">
-            <h3>Learning Objectives</h3>
+        <div class="hero-obj">
+            <h3>Learning objectives</h3>
             <ul>
-                <li>Understand why digital transformations fail and how to design ones that succeed</li>
-                <li>Recognize the operating model as the constraint to digital delivery</li>
-                <li>Build change management strategies that overcome organizational resistance</li>
-                <li>Design product delivery models that sustain digital initiatives</li>
-                <li>Integrate CX strategy with technology and organizational capability</li>
+                <li>Explain why most digital transformations fail and how to design ones that succeed</li>
+                <li>Diagnose the operating model as the binding constraint to digital delivery</li>
+                <li>Build change management strategies that overcome the four types of resistance</li>
+                <li>Design Mode 1 vs Mode 2 operating model separation</li>
+                <li>Integrate CX strategy, operating model, and delivery model into a coherent transformation plan</li>
             </ul>
         </div>
     </div>
 
-    <div class="section">
-        <h2>Why Most Digital Transformations Fail</h2>
-        <p>Most digital transformation initiatives deliver technology but fail to deliver outcomes. A retailer launches a beautiful new mobile app (technology delivered), but usage is low because the in-store experience wasn't transformed to support mobile (organizational capability not there). A financial services company builds an AI-driven recommendation engine (technology delivered), but adoption is low because the risk and compliance functions weren't aligned (governance not aligned). A manufacturer implements IoT sensors on equipment (technology delivered), but production doesn't improve because the ops team lacks skills to use the data (skills not there). The pattern: technology gets delivered, organizational change doesn't, and therefore business outcome isn't realized.</p>
-
-        <p>The insight: digital transformation is not primarily a technology problem. It's an organizational change problem that happens to involve technology. This is why CIO-led digital transformations often fail (CIOs focus on technology) and why CEOs and CMOs drive successful ones (they focus on business change enabled by technology).</p>
+    <div class="stat-row">
+        <div class="stat-pill"><div class="num">70%</div><div class="lbl">of digital transformations fail to meet objectives</div></div>
+        <div class="stat-pill"><div class="num">18–24</div><div class="lbl">months for organisational change to truly stick</div></div>
+        <div class="stat-pill"><div class="num">$2M</div><div class="lbl">typical change capability investment for 500-person org</div></div>
+        <div class="stat-pill"><div class="num">35%</div><div class="lbl">of organisations conflate technology delivery with transformation</div></div>
     </div>
 
     <div class="section">
-        <h2>The Operating Model Constraint</h2>
-        <p>Most large organizations have project-based IT operating models (we staff projects, execute, move on). Digital delivery requires product-based operating models (we own products, drive continuous improvement). Until the operating model changes, digital initiatives struggle. Here's why: (1) in project mode, you spec requirements upfront and try to lock them down. In digital/product mode, requirements evolve based on user learning. (2) in project mode, you optimize for on-time/on-budget delivery of spec. In digital mode, you optimize for business outcomes. (3) in project mode, teams disband after delivery. In digital mode, teams stay together and continuously improve. Most organizations try to do digital delivery with a project operating model, creating inherent conflict.</p>
-
-        <p>The solution: before you do digital, you must shift the operating model. This means: (1) building product thinking (outcomes, not outputs), (2) building cross-functional teams (product managers, engineers, designers, data scientists), (3) shifting from project budgeting to product budgeting, (4) establishing experimentation as normal (not everything will work, we'll learn and iterate).</p>
+        <h2>Why Digital Transformations Fail</h2>
+        <p>The pattern is consistent: a retailer launches a beautiful mobile app but usage is low because the in-store experience wasn't transformed to support mobile. A bank builds an AI recommendation engine but adoption is negligible because risk and compliance functions weren't aligned. A manufacturer deploys IoT sensors but production doesn't improve because the ops team lacks the skills to use the data.</p>
+        <p>The common thread: <strong>technology gets delivered, organisational change doesn't, and therefore the business outcome isn't realised.</strong> Digital transformation is not primarily a technology problem — it's an organisational change problem that happens to involve technology.</p>
+        <p>This is why CIO-led transformations often fail (CIOs focus on technology) while CEO and CMO-led ones succeed (they focus on business change enabled by technology). The consultant's role is to design transformations where all three components — CX strategy, operating model, and delivery — change simultaneously.</p>
     </div>
 
     <div class="section">
-        <h2>The Integrated Transformation Model</h2>
-        <p>A successful digital transformation coordinates three simultaneous changes: CX strategy, operating model, and delivery approach. They must be designed together, not sequentially.</p>
-
-        <div class="framework">
-            <div class="framework-title">The Digital Transformation Trinity</div>
-            <div class="grid-2">
-                <div class="grid-item">
-                    <h4>CX Strategy Layer</h4>
-                    <p>What customer experience do we want to deliver? What are the capability gaps? What customer journeys need redesign? This is the vision layer.</p>
-                </div>
-                <div class="grid-item">
-                    <h4>Operating Model Layer</h4>
-                    <p>What organizational structure do we need to deliver this CX at scale? Centralized or federated? What skills do we need? What governance? This is the structure layer.</p>
-                </div>
-                <div class="grid-item">
-                    <h4>Delivery Model Layer</h4>
-                    <p>How do we actually deliver digital initiatives? Agile or waterfall? Product teams or projects? How do we learn and iterate? This is the execution layer.</p>
-                </div>
-                <div class="grid-item">
-                    <h4>Integration</h4>
-                    <p>These three must align. A great CX strategy with a project-based operating model and waterfall delivery won't work. A product-based operating model with no clear CX strategy is rudderless. Design all three simultaneously.</p>
-                </div>
+        <h2>The Digital Transformation Trinity</h2>
+        <p>Successful digital transformation requires coordinating three simultaneous changes. They must be designed together — not sequentially — because each creates constraints on the others.</p>
+        <div class="trinity">
+            <div class="trinity-card">
+                <h4>CX Strategy Layer</h4>
+                <p>What customer experience do we want to deliver? What are the capability gaps? Which customer journeys need redesign? This is the vision layer — without it, technology investment has no direction.</p>
+            </div>
+            <div class="trinity-card">
+                <h4>Operating Model Layer</h4>
+                <p>What organisational structure do we need to deliver this CX at scale? Centralised or federated? What skills do we need? What governance? This is the structure layer — the binding constraint most organisations neglect.</p>
+            </div>
+            <div class="trinity-card">
+                <h4>Delivery Model Layer</h4>
+                <p>How do we actually build and iterate digital capabilities? Agile product teams or waterfall projects? How do we learn and pivot? This is the execution layer — without product thinking, digital becomes just another IT project.</p>
+            </div>
+            <div class="trinity-card">
+                <h4>The Integration Requirement</h4>
+                <p>A great CX strategy with a project-based operating model and waterfall delivery will fail. A product-based operating model with no CX strategy is rudderless. All three must align — sequence them wrong and you'll spend 18 months discovering incompatibilities.</p>
             </div>
         </div>
     </div>
 
     <div class="section">
-        <h2>Change Management for Digital Transformation</h2>
-        <p>Digital transformation creates fear: business teams fear losing control, IT teams fear becoming obsolete, employees fear their jobs disappearing, executives fear the cost and disruption. Managing this fear is half the battle.</p>
+        <h2>The Operating Model Constraint</h2>
+        <p>Most large organisations have project-based IT operating models: we staff projects, execute deliverables, then disband the team and move on. Digital delivery requires product-based operating models: we own capabilities, drive continuous improvement, measure business outcomes. The tension is real and irreconcilable without deliberate change.</p>
 
-        <h3>The Four Types of Resistance</h3>
-        <p><strong>Technical Resistance:</strong> "The new system won't work the way our current system works." This is usually expressed as "we need custom features" or "this won't integrate with our legacy systems." Real cause: fear of change, not genuine technical concern. Mitigation: demonstrate working prototypes, run pilots, show other customers using similar solutions.</p>
-
-        <p><strong>Process Resistance:</strong> "Our processes are unique and can't be standardized." This is usually true—processes are usually unique at the margin. But the core is usually standard. Mitigation: process redesign workshops where teams understand what's core (standardize) and what's unique (customize).</p>
-
-        <p><strong>Skill Resistance:</strong> "We don't have the skills to use the new system/do digital delivery." This is real. Digital requires new skills: product thinking, experimentation mindset, agile delivery, data literacy. Mitigation: training program + hiring + supporting people through transition. Budget 6-12 months and $500K-$2M for a 500-person organization.</p>
-
-        <p><strong>Power Resistance:</strong> "If we change this, my role/influence diminishes." This is rarely stated explicitly but is often the real barrier. An IT manager whose job is "manage the infrastructure team" fears if we move to cloud, their team shrinks. A business leader whose job is "manage the project portfolio" fears if we move to product mode, project governance becomes less relevant. Mitigation: clear communication about new roles (infrastructure teams become cloud optimization specialists, project managers become product owners), support people through transitions (career counseling, new opportunities).</p>
-
-        <div class="callout">
-            <div class="callout-title">The Change Management Timeline</div>
-            <p>Digital transformation change management takes 18-24 months to really stick. Month 1-3: launch, announce, excitement. Month 3-6: initial resistance as people realize change is real, not just talk. Month 6-12: implementation, continued resistance, some early wins that build confidence. Month 12-18: momentum building, more people seeing benefits, organizational culture shifting. Month 18-24: new operating model becoming normal, resistance declining, people starting to embrace new way of working. If you think change management is 3-month activity, you'll be disappointed.</p>
-        </callout>
+        <div class="mode-compare">
+            <div class="mode-card">
+                <h4 style="color:#8b949e">Project-Based (Mode 1 instinct)</h4>
+                <ul>
+                    <li><strong>Requirements:</strong> Specified upfront, locked down</li>
+                    <li><strong>Success metric:</strong> On-time, on-budget, on-spec</li>
+                    <li><strong>Team structure:</strong> Assembled for project, disbands on delivery</li>
+                    <li><strong>Budgeting:</strong> Per-project capital approval</li>
+                    <li><strong>Learning:</strong> Post-implementation review (if at all)</li>
+                    <li><strong>Best for:</strong> Well-defined, bounded scope; infrastructure builds; compliance implementations</li>
+                </ul>
+            </div>
+            <div class="mode-card">
+                <h4 style="color:#ffa657">Product-Based (Mode 2 requirement)</h4>
+                <ul>
+                    <li><strong>Requirements:</strong> Evolve based on user learning and data</li>
+                    <li><strong>Success metric:</strong> Business outcomes (NPS, conversion, retention)</li>
+                    <li><strong>Team structure:</strong> Persistent cross-functional product team</li>
+                    <li><strong>Budgeting:</strong> Per-product run rate, reviewed quarterly</li>
+                    <li><strong>Learning:</strong> Continuous — experimentation is the operating model</li>
+                    <li><strong>Best for:</strong> Customer-facing digital, data products, high-iteration capabilities</li>
+                </ul>
+            </div>
+        </div>
+        <p style="color:#8b949e;font-size:14px">The mistake: trying to make Mode 1 agile. Mode 1 needs reliability and efficiency — "boring and safe". Mode 2 needs innovation and experimentation — "try things and learn". They require different governance, budgeting, and talent models. Conflating them creates confusion for everyone.</p>
     </div>
 
     <div class="section">
-        <h2>Product Delivery Model for Digital</h2>
-        <p>Digital initiatives require product delivery: agile teams, continuous iteration, outcomes focus, experimentation. Not all IT can be product—some IT is operational (keep the lights on). The operating model needs to separate Mode 1 (stable, efficient, project-based) from Mode 2 (dynamic, experimental, product-based).</p>
+        <h2>The Four Types of Resistance</h2>
+        <p>Digital transformation creates fear. Business teams fear losing control; IT teams fear becoming obsolete; employees fear displacement; executives fear cost and disruption. Managing this fear is half the battle. Click each type to understand cause and mitigation.</p>
+        <div class="resistance">
+            <div class="res-item">
+                <div class="res-hd" onclick="toggleRes(this)">
+                    <div class="res-type">Technical</div>
+                    <div class="res-title">"The new system won't work the way our current one does"</div>
+                    <div class="res-arrow">&#9660;</div>
+                </div>
+                <div class="res-body">
+                    <p>Usually expressed as "we need custom features" or "this won't integrate with our legacy systems." The real cause is usually fear of change, not genuine technical concern.</p>
+                    <p><strong>Mitigation:</strong> Demonstrate working prototypes. Run pilots with friendly early adopters. Show other organisations using similar solutions. Make the abstract concrete — technical fears dissolve when people see working software.</p>
+                </div>
+            </div>
+            <div class="res-item">
+                <div class="res-hd" onclick="toggleRes(this)">
+                    <div class="res-type">Process</div>
+                    <div class="res-title">"Our processes are unique and can't be standardised"</div>
+                    <div class="res-arrow">&#9660;</div>
+                </div>
+                <div class="res-body">
+                    <p>Usually true at the margins but not at the core. Core business processes (invoice to pay, order to cash) are largely standard across industries. The unique elements are typically 10–20% of the process.</p>
+                    <p><strong>Mitigation:</strong> Process redesign workshops that help teams distinguish what's genuinely unique (worth customising) vs what's legacy habit (worth standardising). Frame it as "we're shedding bureaucracy" not "we're losing control."</p>
+                </div>
+            </div>
+            <div class="res-item">
+                <div class="res-hd" onclick="toggleRes(this)">
+                    <div class="res-type">Skill</div>
+                    <div class="res-title">"We don't have the skills to do digital delivery"</div>
+                    <div class="res-arrow">&#9660;</div>
+                </div>
+                <div class="res-body">
+                    <p>This one is real. Digital requires genuinely new skills: product thinking, experimentation mindset, agile delivery, data literacy, UX design. Most enterprise IT teams don't have them at scale.</p>
+                    <p><strong>Mitigation:</strong> Training programme + targeted hiring + structured transition support. Budget 6–12 months and $500K–$2M for a 500-person organisation. Don't underinvest here — skill gaps are the most common reason technology-enabled transformations fail to deliver outcomes.</p>
+                </div>
+            </div>
+            <div class="res-item">
+                <div class="res-hd" onclick="toggleRes(this)">
+                    <div class="res-type">Power</div>
+                    <div class="res-title">"If this changes, my influence diminishes" (rarely stated)</div>
+                    <div class="res-arrow">&#9660;</div>
+                </div>
+                <div class="res-body">
+                    <p>Rarely stated explicitly but often the real barrier. An IT manager whose job is "manage the infrastructure team" fears cloud will shrink their team. A business leader whose job is "manage the project portfolio" fears product operating models make their governance role less relevant.</p>
+                    <p><strong>Mitigation:</strong> Clear, early communication about new roles and career paths. Infrastructure teams become cloud optimisation specialists. Project managers become product owners. Show the new role as an upgrade, not a demotion. Individual coaching for leaders whose roles are most affected.</p>
+                </div>
+            </div>
+        </div>
 
-        <p><strong>Mode 1 Teams:</strong> Run core systems, manage infrastructure, support legacy applications. Use project/operational discipline. These teams don't need to be agile; they need to be reliable and cost-efficient.</p>
-
-        <p><strong>Mode 2 Teams:</strong> Build new digital capabilities, drive innovation. Use agile/product discipline. Measured on business outcomes, not outputs.</p>
-
-        <p>The mistake most organizations make: trying to make Mode 1 agile. This creates confusion. Instead, create clear separations. Tell Mode 1: "Your job is reliability and efficiency. You should be boring and safe." Tell Mode 2: "Your job is innovation and learning. You should experiment and take risks." Both are important; they're just different.</p>
+        <div class="timeline-note">
+            <strong>The Change Management Timeline: 18–24 Months</strong>
+            <p>Months 1–3: launch, announce, initial excitement. Months 3–6: first resistance — people realise change is real, not just talk. Months 6–12: implementation, continued resistance, early wins building confidence. Months 12–18: momentum building, culture shifting. Months 18–24: new operating model becoming normal. If you think change management is a 3-month activity, you'll be disappointed.</p>
+        </div>
     </div>
 
     <div class="section">
         <h2>Real Case: Retail Bank Digital Transformation</h2>
-        <p>A $50B retail bank wants to shift from branch-centric to digital-first. CX Strategy: mobile banking with AI-driven recommendations, personalized offers, seamless omnichannel experience. Operating Model: shift from product-based (mortgages org, checking accounts org, etc.) to customer segment-based (affluent, mass market, small business). Each segment has its own product team with design, engineering, product management, analytics. Delivery: agile product teams deploying every 2 weeks, experimentation (A/B testing offers), continuous improvement. Timeline: 24-month transformation. Year 1: core operating model changes, foundational technology in place, first digital initiatives launched. Year 2: scaling digital capabilities, third-party partnerships (fintechs), new digital revenue streams. Result: digital transactions increase from 35% to 60%, NPS improves 8 points, revenue per customer increases 15%. Success factors: (1) CEO drove transformation, not CIO, (2) operating model change happened first (before technology), (3) 18 months of change management, (4) significant investment in new skills (product management, design, data science), (5) tolerance for experimentation and failure.</p>
+        <div class="case-grid">
+            <div class="case-card">
+                <div class="case-tag">RETAIL BANK · $50B AUM · 24-MONTH TRANSFORMATION</div>
+                <h4>From Branch-Centric to Digital-First</h4>
+                <p><strong>CX Strategy:</strong> Mobile banking with AI-driven recommendations, personalised offers, seamless omnichannel. <strong>Operating Model:</strong> Shift from product-based silos (mortgages org, checking accounts org) to customer segment teams (affluent, mass market, SMB). Each segment: product manager, engineering, design, analytics.</p>
+                <p><strong>Delivery:</strong> Agile product teams deploying every 2 weeks, continuous A/B testing. <strong>Critical success factor:</strong> CEO drove transformation (not CIO). Operating model change happened before technology investment. 18 months of dedicated change management.</p>
+                <div class="case-result">Outcome: Digital transactions 35% → 60%; NPS +8 points; revenue per customer +15%</div>
+            </div>
+            <div class="case-card">
+                <div class="case-tag">EUROPEAN RETAILER · DIGITAL COMMERCE FAILURE</div>
+                <h4>When Technology Arrives Without the Organisation</h4>
+                <p>A European retailer launched a £40M digital commerce platform — fully cloud-native, modern stack, excellent UX. But the buying and merchandising teams still worked in weekly batch cycles. The stores team had no digital incentives. Customer service lacked systems integration to handle digital orders.</p>
+                <p>Result: platform launched, adoption was 18% of target after 6 months. The technology worked perfectly. The organisation wasn't transformed to use it. They had to restart the operating model change they skipped.</p>
+                <div class="case-result">Outcome: £40M technology investment underutilised for 18 months; operating model redesign started post-launch — the sequence that should have come first</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Common Failure Modes</h2>
+        <div class="warn-grid">
+            <div class="warn-card">
+                <h4>&#9888; Technology-First, Organisation-Last</h4>
+                <p>Building the platform before designing the operating model that will sustain it. By the time the platform is ready, the organisation still runs in project mode. Change management becomes a catch-up exercise rather than a design element.</p>
+            </div>
+            <div class="warn-card">
+                <h4>&#9888; CIO Ownership of CX Transformation</h4>
+                <p>Putting the CIO in charge of a customer experience transformation creates a technology focus when the real challenge is organisational and commercial. CX transformations need a business sponsor (CEO, CMO, CCO) with IT as an enabling function.</p>
+            </div>
+            <div class="warn-card">
+                <h4>&#9888; Agile Without Product Thinking</h4>
+                <p>Adopting agile ceremonies (sprints, standups, retros) without adopting product thinking (outcomes, user research, experimentation) creates fast project delivery, not digital transformation. Speed is not the point — learning and adapting to what customers actually want is.</p>
+            </div>
+            <div class="warn-card">
+                <h4>&#9888; Transformation Fatigue</h4>
+                <p>Launching multiple simultaneous transformation programmes (CX + ERP + cloud migration + operating model redesign) overloads organisational change capacity. Change capacity is finite. Sequence programmes deliberately; don't run them all at once.</p>
+            </div>
+        </div>
     </div>
 
     <div class="footer-nav">
-        <a href="p3-m2-arch-data-ai.html" class="nav-btn">← Previous: Architecture + Data + AI</a>
-        <a href="p3-m4-sourcing-cost.html" class="nav-btn">Next: Sourcing + Cost →</a>
+        <a href="p3-m2-arch-data-ai.html" class="nav-btn">&#8592; Previous: Architecture + Data + AI</a>
+        <a href="p3-m4-sourcing-cost.html" class="nav-btn">Next: Sourcing + Cost &#8594;</a>
     </div>
 </div>
 
+<script>
+function toggleRes(hd){
+    var body=hd.nextElementSibling;
+    var arrow=hd.querySelector('.res-arrow');
+    var open=body.classList.contains('open');
+    document.querySelectorAll('.res-body').forEach(function(b){b.classList.remove('open');});
+    document.querySelectorAll('.res-arrow').forEach(function(a){a.classList.remove('open');});
+    if(!open){body.classList.add('open');arrow.classList.add('open');}
+}
+</script>
 </body>
 </html>

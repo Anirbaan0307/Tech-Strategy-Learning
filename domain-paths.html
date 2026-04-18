@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Path A: Domain Deep-Dive — Tech Strategy Learning OS</title>
+<style>
+:root{--bg:#0d1117;--s1:#161b22;--s2:#21262d;--bd:rgba(255,255,255,0.07);--txt:#e6edf3;--mut:#8b949e;--acc:#58a6ff}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;line-height:1.6}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+
+#gnav{position:sticky;top:0;z-index:999;background:rgba(13,17,23,.97);border-bottom:1px solid var(--bd);backdrop-filter:blur(12px)}
+#gnav .gt{display:flex;align-items:center;gap:8px;padding:7px 20px;border-bottom:1px solid rgba(255,255,255,.05)}
+#gnav .gb{font-size:13px;font-weight:700;color:var(--txt);text-decoration:none}.gb span{color:var(--acc)}
+#gnav .gsp{flex:1}
+#gnav .gl{color:var(--mut);text-decoration:none;font-size:12px;padding:4px 10px;border-radius:5px;border:1px solid transparent;transition:all .15s}
+#gnav .gl:hover{background:rgba(255,255,255,.07);color:var(--txt)}
+#gnav .gd{display:flex;align-items:center;gap:4px;padding:5px 20px;overflow-x:auto;scrollbar-width:none}
+.dn{display:flex;align-items:center;gap:5px;color:var(--mut);text-decoration:none;font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;border:1px solid transparent;white-space:nowrap;transition:all .15s;flex-shrink:0}
+.dn:hover{background:rgba(255,255,255,.07);color:var(--txt)}
+
+.container{max-width:960px;margin:0 auto;padding:48px 20px}
+
+/* HERO */
+.hero{text-align:center;padding:48px 0 52px;border-bottom:1px solid var(--bd);margin-bottom:52px}
+.path-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(88,166,255,.1);border:1px solid rgba(88,166,255,.25);color:var(--acc);font-size:11px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:20px}
+.hero h1{font-size:36px;font-weight:800;margin-bottom:12px}
+.hero p{font-size:15px;color:var(--mut);max-width:580px;margin:0 auto 28px}
+.how-it-works{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.hw-step{background:var(--s1);border:1px solid var(--bd);border-radius:6px;padding:6px 14px;font-size:12px;font-weight:600;color:var(--txt)}
+.hw-arr{color:rgba(255,255,255,.2);font-size:16px}
+
+/* SECTION LABEL */
+.sec-label{display:flex;align-items:center;gap:10px;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--mut);text-transform:uppercase;margin-bottom:24px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--bd)}
+
+/* ORDER NOTE */
+.order-note{background:rgba(88,166,255,.06);border:1px solid rgba(88,166,255,.2);border-radius:8px;padding:14px 20px;font-size:13px;color:#c9d1d9;margin-bottom:32px}
+.order-note strong{color:var(--acc)}
+
+/* DOMAIN CARDS */
+.domain-list{display:flex;flex-direction:column;gap:16px}
+
+.domain-card{background:var(--s1);border:1px solid var(--bd);border-radius:12px;overflow:hidden;transition:border-color .2s}
+.domain-card:hover{border-color:rgba(255,255,255,.15)}
+
+.dc-header{display:flex;align-items:center;gap:16px;padding:20px 24px;cursor:pointer;user-select:none}
+.dc-num{font-size:11px;font-weight:700;letter-spacing:.5px;color:var(--mut);min-width:64px}
+.dc-icon{font-size:22px;flex-shrink:0}
+.dc-info{flex:1}
+.dc-name{font-size:16px;font-weight:700;color:var(--txt);margin-bottom:2px}
+.dc-desc{font-size:13px;color:var(--mut)}
+.dc-modules{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.dc-mod{font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;background:rgba(255,255,255,.06);color:var(--mut);border:1px solid rgba(255,255,255,.08)}
+.dc-cta{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex-shrink:0}
+.dc-start{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:8px 16px;border-radius:6px;text-decoration:none;transition:all .2s;white-space:nowrap}
+.dc-start:hover{text-decoration:none;transform:translateY(-1px)}
+.dc-time{font-size:11px;color:var(--mut)}
+
+/* JOURNEY STEPS (expanded) */
+.dc-journey{display:none;border-top:1px solid var(--bd);padding:0 24px 20px}
+.dc-card.open .dc-journey{display:block}
+.journey-steps{display:flex;gap:0;margin-top:20px;overflow-x:auto;padding-bottom:4px}
+.js-step{flex:1;min-width:140px;position:relative}
+.js-step::after{content:'→';position:absolute;top:16px;right:-8px;color:rgba(255,255,255,.2);font-size:12px;z-index:1}
+.js-step:last-child::after{display:none}
+.js-inner{background:rgba(255,255,255,.03);border:1px solid var(--bd);border-right:none;padding:12px 14px;margin-right:16px}
+.js-step:last-child .js-inner{border-right:1px solid var(--bd);margin-right:0}
+.js-phase{font-size:10px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;margin-bottom:4px}
+.js-title{font-size:12px;font-weight:600;color:var(--txt);margin-bottom:4px}
+.js-link{font-size:11px;color:var(--acc)}
+
+.segue-box{background:rgba(255,255,255,.03);border:1px solid var(--bd);border-radius:8px;padding:14px 18px;margin-top:16px;font-size:13px;color:#c9d1d9}
+.segue-box strong{color:var(--txt)}
+
+@media(max-width:640px){.dc-header{flex-wrap:wrap}.dc-cta{flex-direction:row;align-items:center}.journey-steps{flex-direction:column}.js-step::after{display:none}.js-inner{margin-right:0;margin-bottom:8px;border-right:1px solid var(--bd)}}
+
+/* PATH B LINK */
+.path-b-note{text-align:center;padding:40px 0;border-top:1px solid var(--bd);margin-top:52px;color:var(--mut);font-size:14px}
+.path-b-note a{color:var(--acc);font-weight:600}
+</style>
+</head>
+<body>
+
+<nav id="gnav">
+  <div class="gt">
+    <a href="index.html" class="gb">Tech Strategy <span>Learning OS</span></a>
+    <div class="gsp"></div>
+    <a href="index.html" class="gl">🏠 Hub</a>
+    <a href="mindmap.html" class="gl">🗺 Map</a>
+    <a href="learning-plan.html" class="gl">📋 Plan</a>
+  </div>
+  <div class="gd">
+    <a href="01-ma-technology.html" class="dn" style="border-color:#f7816640;color:#f78166;background:#f7816612">🤝 M&A</a>
+    <a href="02-it-cost-optimization.html" class="dn" style="border-color:#79c0ff40;color:#79c0ff;background:#79c0ff12">💰 IT Cost</a>
+    <a href="03-operating-model.html" class="dn" style="border-color:#56d36440;color:#56d364;background:#56d36412">🏗 Op Model</a>
+    <a href="04-enterprise-architecture.html" class="dn" style="border-color:#d2a8ff40;color:#d2a8ff;background:#d2a8ff12">🔷 Architecture</a>
+    <a href="05-digital-cx.html" class="dn" style="border-color:#ffa65740;color:#ffa657;background:#ffa65712">✨ Digital CX</a>
+    <a href="06-data-ai-strategy.html" class="dn" style="border-color:#ff7b7240;color:#ff7b72;background:#ff7b7212">🧠 Data & AI</a>
+    <a href="07-it-sourcing.html" class="dn" style="border-color:#e3b34140;color:#e3b341;background:#e3b34112">🔗 Sourcing</a>
+    <a href="08-program-delivery.html" class="dn" style="border-color:#58a6ff40;color:#58a6ff;background:#58a6ff12">🚀 Delivery</a>
+  </div>
+</nav>
+
+<div class="container">
+
+  <div class="hero">
+    <div class="path-badge">📍 Path A — Domain Deep-Dive</div>
+    <h1>Master one domain completely before moving on</h1>
+    <p>Each domain below is a self-contained learning journey — from orientation through to cutting-edge practice. Finish a domain, then follow the natural segue into the next.</p>
+    <div class="how-it-works">
+      <span class="hw-step">🗺 Domain overview</span><span class="hw-arr">→</span>
+      <span class="hw-step">📖 Foundations</span><span class="hw-arr">→</span>
+      <span class="hw-step">🔧 Applied methods</span><span class="hw-arr">→</span>
+      <span class="hw-step">🔗 Cross-domain</span><span class="hw-arr">→</span>
+      <span class="hw-step">⚡ Cutting edge</span><span class="hw-arr">→</span>
+      <span class="hw-step">➡️ Next domain</span>
+    </div>
+  </div>
+
+  <div class="sec-label">Choose your starting domain</div>
+
+  <div class="order-note">
+    💡 <strong>Recommended order for new learners:</strong> M&A → IT Cost → Operating Model → Enterprise Architecture → Digital CX → Data & AI → IT Sourcing → Program Delivery. Each domain builds naturally on the previous. Experienced practitioners can start anywhere.
+  </div>
+
+  <div class="domain-list">
+
+    <!-- M&A -->
+    <div class="domain-card" id="card-ma">
+      <div class="dc-header" onclick="toggleCard('ma')">
+        <div class="dc-num">Domain 01</div>
+        <div class="dc-icon">🤝</div>
+        <div class="dc-info">
+          <div class="dc-name" style="color:#f78166">M&A Technology</div>
+          <div class="dc-desc">Due diligence, carve-outs, TSAs, integration, synergy realisation</div>
+          <div class="dc-modules">
+            <span class="dc-mod">Overview</span>
+            <span class="dc-mod">Foundations</span>
+            <span class="dc-mod">Applied</span>
+            <span class="dc-mod">Cross-Domain</span>
+            <span class="dc-mod">Cutting Edge</span>
+          </div>
+        </div>
+        <div class="dc-cta">
+          <a href="path-a-ma.html" class="dc-start" style="background:rgba(247,129,102,.15);color:#f78166;border:1px solid rgba(247,129,102,.3)">Start Journey →</a>
+          <div class="dc-time">~5 hrs total</div>
+        </div>
+      </div>
+      <div class="dc-journey" id="journey-ma">
+        <div class="journey-steps">
+          <div class="js-step">
+            <div class="js-inner">
+              <div class="js-phase" style="color:#f78166">Overview</div>
+              <div class="js-title">What M&A Tech consulting actually looks like</div>
+              <a href="path-a-ma.html" class="js-link">Start here →</a>
+            </div>
+          </div>
+          <div class="js-step">
+            <div class="js-inner">
+              <div class="js-phase" style="color:#f78166">Phase 1</div>
+              <div class="js-title">M&A Foundations</div>
+              <a href="p1-m1-ma-foundations.html" class="js-link">Module →</a>
+            </div>
+          </div>
+          <div class="js-step">
+            <div class="js-inner">
+              <div class="js-phase" style="color:#f78166">Phase 2</div>
+              <div class="js-title">M&A Applied: The Practitioner Playbook</div>
+              <a href="p2-m1-ma-applied.html" class="js-link">Module →</a>
+            </div>
+          </div>
+          <div class="js-step">
+            <div class="js-inner">
+              <div class="js-phase" style="color:#f78166">Phase 3</div>
+              <div class="js-title">M&A × Cost × Operating Model</div>
+              <a href="p3-m1-ma-cost-opmodel.html" class="js-link">Module →</a>
+            </div>
+          </div>
+          <div class="js-step">
+            <div class="js-inner">
+              <div class="js-phase" style="color:#f78166">Phase 4</div>
+              <div class="js-title">AI-Accelerated M&A Integration</div>
+              <a href="p4-m2-ai-ma.html" class="js-link">Module →</a>
+            </div>
+          </div>
+        </div>
+        <div class="segue-box">
+          <strong>Next domain: IT Cost Optimization →</strong> Every M&A deal has a cost synergy target. Once you understand how deals are structured, the natural next question is "how do we actually find and deliver those savings?" That's exactly what the Cost domain answers.
+        </div>
+      </div>
+    </div>
+
+    <!-- IT COST -->
+    <div class="domain-card" id="card-cost">
+      <div class="dc-header" onclick="toggleCard('cost')">
+        <div class="dc-num">Domain 02</div>
+        <div class="dc-icon">💰</div>
+        <div class="dc-info">
+          <div class="dc-name" style="color:#79c0ff">IT Cost Optimization</div>
+          <div class="dc-desc">TCO, benchmarking, app rationalisation, FinOps, vendor consolidation</div>
+          <div class="dc-modules">
+            <span class="dc-mod">Overview</span>
+            <span class="dc-mod">Foundations</span>
+            <span class="dc-mod">Applied</span>
+            <span class="dc-mod">Cross-Domain</span>
+            <span class="dc-mod">Cutting Edge</span>
+          </div>
+        </div>
+        <div class="dc-cta">
+          <a href="02-it-cost-optimization.html" class="dc-start" style="background:rgba(121,192,255,.15);color:#79c0ff;border:1px solid rgba(121,192,255,.3)">Start Journey →</a>
+          <div class="dc-time">~5 hrs total</div>
+        </div>
+      </div>
+      <div class="dc-journey" id="journey-cost">
+        <div class="journey-steps">
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#79c0ff">Overview</div><div class="js-title">The IT cost landscape</div><a href="02-it-cost-optimization.html" class="js-link">Start here →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#79c0ff">Phase 1</div><div class="js-title">IT Cost Foundations</div><a href="p1-m2-cost-foundations.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#79c0ff">Phase 2</div><div class="js-title">Running the Cost Programme</div><a href="p2-m2-cost-applied.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#79c0ff">Phase 3</div><div class="js-title">Sourcing + Cost + Op Model</div><a href="p3-m4-sourcing-cost.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#79c0ff">Phase 4</div><div class="js-title">FinOps 2.0 & AI Cost Management</div><a href="p4-m4-finops2.html" class="js-link">Module →</a></div></div>
+        </div>
+        <div class="segue-box"><strong>Next domain: Tech Operating Model →</strong> Cost programs only stick when the operating model changes too. If you restructure without changing how IT is organised and governed, costs grow back within 18 months.</div>
+      </div>
+    </div>
+
+    <!-- OPERATING MODEL -->
+    <div class="domain-card" id="card-op">
+      <div class="dc-header" onclick="toggleCard('op')">
+        <div class="dc-num">Domain 03</div>
+        <div class="dc-icon">🏗</div>
+        <div class="dc-info">
+          <div class="dc-name" style="color:#56d364">Tech Operating Model</div>
+          <div class="dc-desc">Org design, spans & layers, location strategy, GCC, product model</div>
+          <div class="dc-modules"><span class="dc-mod">Overview</span><span class="dc-mod">Foundations</span><span class="dc-mod">Applied</span><span class="dc-mod">Cross-Domain</span><span class="dc-mod">Cutting Edge</span></div>
+        </div>
+        <div class="dc-cta">
+          <a href="03-operating-model.html" class="dc-start" style="background:rgba(86,211,100,.15);color:#56d364;border:1px solid rgba(86,211,100,.3)">Start Journey →</a>
+          <div class="dc-time">~5 hrs total</div>
+        </div>
+      </div>
+      <div class="dc-journey" id="journey-op">
+        <div class="journey-steps">
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#56d364">Overview</div><div class="js-title">What operating model design looks like</div><a href="03-operating-model.html" class="js-link">Start here →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#56d364">Phase 1</div><div class="js-title">Operating Model Foundations</div><a href="p1-m3-opmodel-foundations.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#56d364">Phase 2</div><div class="js-title">Operating Model Design: The Engagement Approach</div><a href="p2-m3-opmodel-applied.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#56d364">Phase 3</div><div class="js-title">M&A × Cost × Operating Model</div><a href="p3-m1-ma-cost-opmodel.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#56d364">Phase 4</div><div class="js-title">GCC 2.0: From Cost Centre to Value Creator</div><a href="p4-m3-gcc2.html" class="js-link">Module →</a></div></div>
+        </div>
+        <div class="segue-box"><strong>Next domain: Enterprise Architecture →</strong> Once you've designed how IT is organised, the next question is what it builds and maintains. Enterprise Architecture answers "what technology does the organisation need, and how should it all connect?"</div>
+      </div>
+    </div>
+
+    <!-- ARCHITECTURE -->
+    <div class="domain-card" id="card-arch">
+      <div class="dc-header" onclick="toggleCard('arch')">
+        <div class="dc-num">Domain 04</div>
+        <div class="dc-icon">🔷</div>
+        <div class="dc-info">
+          <div class="dc-name" style="color:#d2a8ff">Enterprise Architecture</div>
+          <div class="dc-desc">Application portfolio, technical debt, cloud strategy, modernisation</div>
+          <div class="dc-modules"><span class="dc-mod">Overview</span><span class="dc-mod">Foundations</span><span class="dc-mod">Applied</span><span class="dc-mod">Cross-Domain</span></div>
+        </div>
+        <div class="dc-cta">
+          <a href="04-enterprise-architecture.html" class="dc-start" style="background:rgba(210,168,255,.15);color:#d2a8ff;border:1px solid rgba(210,168,255,.3)">Start Journey →</a>
+          <div class="dc-time">~4 hrs total</div>
+        </div>
+      </div>
+      <div class="dc-journey" id="journey-arch">
+        <div class="journey-steps">
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#d2a8ff">Overview</div><div class="js-title">The EA landscape</div><a href="04-enterprise-architecture.html" class="js-link">Start here →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#d2a8ff">Phase 1</div><div class="js-title">Enterprise Architecture Foundations</div><a href="p1-m4-arch-foundations.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#d2a8ff">Phase 2</div><div class="js-title">EA Practitioner Methods</div><a href="p2-m4-arch-applied.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#d2a8ff">Phase 3</div><div class="js-title">Architecture × Data & AI</div><a href="p3-m2-arch-data-ai.html" class="js-link">Module →</a></div></div>
+        </div>
+        <div class="segue-box"><strong>Next domain: Digital & CX Strategy →</strong> Architecture defines the technology backbone. Digital & CX defines what the customer experiences on top of it. Understanding both is what separates good from great consultants in transformation programmes.</div>
+      </div>
+    </div>
+
+    <!-- DIGITAL CX -->
+    <div class="domain-card" id="card-cx">
+      <div class="dc-header" onclick="toggleCard('cx')">
+        <div class="dc-num">Domain 05</div>
+        <div class="dc-icon">✨</div>
+        <div class="dc-info">
+          <div class="dc-name" style="color:#ffa657">Digital & CX Strategy</div>
+          <div class="dc-desc">Customer journeys, CX tech stack, personalisation, omnichannel</div>
+          <div class="dc-modules"><span class="dc-mod">Overview</span><span class="dc-mod">Foundations</span><span class="dc-mod">Applied</span><span class="dc-mod">Cross-Domain</span></div>
+        </div>
+        <div class="dc-cta">
+          <a href="05-digital-cx.html" class="dc-start" style="background:rgba(255,166,87,.15);color:#ffa657;border:1px solid rgba(255,166,87,.3)">Start Journey →</a>
+          <div class="dc-time">~4 hrs total</div>
+        </div>
+      </div>
+      <div class="dc-journey" id="journey-cx">
+        <div class="journey-steps">
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ffa657">Overview</div><div class="js-title">CX strategy landscape</div><a href="05-digital-cx.html" class="js-link">Start here →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ffa657">Phase 1</div><div class="js-title">Digital CX Foundations</div><a href="p1-m5-cx-foundations.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ffa657">Phase 2</div><div class="js-title">Running the CX Transformation</div><a href="p2-m5-cx-applied.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ffa657">Phase 3</div><div class="js-title">Digital CX × Delivery</div><a href="p3-m3-cx-delivery.html" class="js-link">Module →</a></div></div>
+        </div>
+        <div class="segue-box"><strong>Next domain: Data & AI Strategy →</strong> CX personalisation at scale is impossible without a strong data foundation. The two domains are deeply interlinked — great CX is increasingly just great data strategy made visible to customers.</div>
+      </div>
+    </div>
+
+    <!-- DATA & AI -->
+    <div class="domain-card" id="card-data">
+      <div class="dc-header" onclick="toggleCard('data')">
+        <div class="dc-num">Domain 06</div>
+        <div class="dc-icon">🧠</div>
+        <div class="dc-info">
+          <div class="dc-name" style="color:#ff7b72">Data & AI Strategy</div>
+          <div class="dc-desc">Data platforms, analytics, AI/ML strategy, GenAI adoption, governance</div>
+          <div class="dc-modules"><span class="dc-mod">Overview</span><span class="dc-mod">Foundations</span><span class="dc-mod">Applied</span><span class="dc-mod">Cross-Domain</span><span class="dc-mod">Cutting Edge</span></div>
+        </div>
+        <div class="dc-cta">
+          <a href="06-data-ai-strategy.html" class="dc-start" style="background:rgba(255,123,114,.15);color:#ff7b72;border:1px solid rgba(255,123,114,.3)">Start Journey →</a>
+          <div class="dc-time">~5 hrs total</div>
+        </div>
+      </div>
+      <div class="dc-journey" id="journey-data">
+        <div class="journey-steps">
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ff7b72">Overview</div><div class="js-title">Data & AI strategy landscape</div><a href="06-data-ai-strategy.html" class="js-link">Start here →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ff7b72">Phase 1</div><div class="js-title">Data & AI Foundations</div><a href="p1-m6-data-foundations.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ff7b72">Phase 2</div><div class="js-title">Building the Data Capability</div><a href="p2-m6-data-applied.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ff7b72">Phase 3</div><div class="js-title">Architecture × Data & AI</div><a href="p3-m2-arch-data-ai.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#ff7b72">Phase 4</div><div class="js-title">Agentic AI in the Enterprise</div><a href="p4-m1-agentic-ai.html" class="js-link">Module →</a></div></div>
+        </div>
+        <div class="segue-box"><strong>Next domain: IT Sourcing & Vendors →</strong> Building a data platform requires vendor decisions — cloud providers, data tools, AI APIs. Understanding sourcing strategy determines whether your data investments compound or get locked in.</div>
+      </div>
+    </div>
+
+    <!-- SOURCING -->
+    <div class="domain-card" id="card-src">
+      <div class="dc-header" onclick="toggleCard('src')">
+        <div class="dc-num">Domain 07</div>
+        <div class="dc-icon">🔗</div>
+        <div class="dc-info">
+          <div class="dc-name" style="color:#e3b341">IT Sourcing & Vendors</div>
+          <div class="dc-desc">Outsourcing strategy, GCC setup, vendor selection, hyperscalers</div>
+          <div class="dc-modules"><span class="dc-mod">Overview</span><span class="dc-mod">Foundations</span><span class="dc-mod">Applied</span><span class="dc-mod">Cross-Domain</span></div>
+        </div>
+        <div class="dc-cta">
+          <a href="07-it-sourcing.html" class="dc-start" style="background:rgba(227,179,65,.15);color:#e3b341;border:1px solid rgba(227,179,65,.3)">Start Journey →</a>
+          <div class="dc-time">~4 hrs total</div>
+        </div>
+      </div>
+      <div class="dc-journey" id="journey-src">
+        <div class="journey-steps">
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#e3b341">Overview</div><div class="js-title">IT sourcing landscape</div><a href="07-it-sourcing.html" class="js-link">Start here →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#e3b341">Phase 1</div><div class="js-title">IT Sourcing Foundations</div><a href="p1-m7-sourcing-foundations.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#e3b341">Phase 2</div><div class="js-title">Negotiating & Managing Contracts</div><a href="p2-m7-sourcing-applied.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#e3b341">Phase 3</div><div class="js-title">Sourcing + Cost + Op Model</div><a href="p3-m4-sourcing-cost.html" class="js-link">Module →</a></div></div>
+        </div>
+        <div class="segue-box"><strong>Next domain: Program Delivery →</strong> Sourcing tells you who builds and runs your technology. Program Delivery tells you how you manage the work of building it. Every major sourcing change is also a major programme.</div>
+      </div>
+    </div>
+
+    <!-- DELIVERY -->
+    <div class="domain-card" id="card-del">
+      <div class="dc-header" onclick="toggleCard('del')">
+        <div class="dc-num">Domain 08</div>
+        <div class="dc-icon">🚀</div>
+        <div class="dc-info">
+          <div class="dc-name" style="color:#58a6ff">Program Delivery</div>
+          <div class="dc-desc">Governance, delivery models, benefits realisation, change management</div>
+          <div class="dc-modules"><span class="dc-mod">Overview</span><span class="dc-mod">Foundations</span><span class="dc-mod">Applied</span><span class="dc-mod">Cross-Domain</span></div>
+        </div>
+        <div class="dc-cta">
+          <a href="08-program-delivery.html" class="dc-start" style="background:rgba(88,166,255,.15);color:#58a6ff;border:1px solid rgba(88,166,255,.3)">Start Journey →</a>
+          <div class="dc-time">~5 hrs total</div>
+        </div>
+      </div>
+      <div class="dc-journey" id="journey-del">
+        <div class="journey-steps">
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#58a6ff">Overview</div><div class="js-title">Program delivery landscape</div><a href="08-program-delivery.html" class="js-link">Start here →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#58a6ff">Phase 1</div><div class="js-title">Program Delivery Foundations</div><a href="p1-m8-delivery-foundations.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#58a6ff">Phase 2</div><div class="js-title">Running Complex Programmes</div><a href="p2-m8-delivery-applied.html" class="js-link">Module →</a></div></div>
+          <div class="js-step"><div class="js-inner"><div class="js-phase" style="color:#58a6ff">Phase 3</div><div class="js-title">CX × Delivery + Full Simulation</div><a href="p3-m5-full-simulation.html" class="js-link">Module →</a></div></div>
+        </div>
+        <div class="segue-box"><strong>🎉 You've completed all 8 domains.</strong> Now try the <a href="p3-m5-full-simulation.html">Full Engagement Simulation</a> — a realistic client scenario that activates all 8 domains simultaneously. Then explore the <a href="learning-plan.html">Phase 4 Cutting Edge</a> modules to stay current.</div>
+      </div>
+    </div>
+
+  </div><!-- end domain-list -->
+
+  <div class="path-b-note">
+    Prefer to learn across all domains phase-by-phase? <a href="learning-plan.html">Switch to Path B →</a>
+  </div>
+
+</div>
+
+<script>
+function toggleCard(id) {
+  const card = document.getElementById('card-' + id);
+  const journey = document.getElementById('journey-' + id);
+  const isOpen = journey.style.display === 'block';
+  // Close all
+  document.querySelectorAll('.dc-journey').forEach(j => j.style.display = 'none');
+  // Open this one if it was closed
+  if (!isOpen) journey.style.display = 'block';
+}
+</script>
+</body>
+</html>
